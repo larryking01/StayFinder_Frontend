@@ -1,4 +1,4 @@
-import styles from './bookedHotels.module.scss'
+import styles from './myBookings.module.scss'
 import BookingCard from '../../components/bookingCard/bookingCard'
 import Empty from '../../components/empty/empty'
 
@@ -13,7 +13,7 @@ import Empty from '../../components/empty/empty'
 
 
 
-const BookedHotels = () => {
+const MyBookings = () => {
 
 
     let bookedHotels: number[] = [0, 1]
@@ -44,4 +44,4 @@ const BookedHotels = () => {
 
 
 
-export default BookedHotels
+export default MyBookings

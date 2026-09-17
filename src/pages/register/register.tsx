@@ -68,24 +68,24 @@ const Register = () => {
                 <form onSubmit={ handleRegister }>
                     <div className={ styles.nameContainer }>
                         <div className={ styles.inputContainer }>
-                            <input type="text" placeholder='First name' onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                            <input type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
                         </div>
 
                         <div className={ styles.inputContainer }>
-                            <input type="text" placeholder='Last name' onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                            <input type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
                         </div>
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="text" placeholder='E-mail' onChange={(e) => setEmail(e.target.value)} value={ email } />
+                        <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="text" placeholder='Password' onChange={(e) => setPassword(e.target.value)} value={ password } />
+                        <input type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="text" placeholder='Confirm password' onChange={(e) => setConfirmPassword(e.target.value)} value={ confirmPassword } />
+                        <input type="password" placeholder='Confirm password' required onChange={(e) => setConfirmPassword(e.target.value)} value={ confirmPassword } />
                     </div>
 
                     <div className={ styles.inputContainer }>
@@ -110,17 +110,17 @@ const Register = () => {
             </section>
 
 
-            <section className={ styles.register__OrDividerContainer }>
+            {/* <section className={ styles.register__OrDividerContainer }>
                 <p>OR</p>
-            </section>
+            </section> */}
 
 
-            <section className={ styles.register__googleLoginContainer }>
+            {/* <section className={ styles.register__googleLoginContainer }>
                 <button type="submit">
                     <FcGoogle size={ 24 } />                   
                     <p>Join with google </p>
                 </button>
-            </section>
+            </section> */}
         </main>
     )
 }

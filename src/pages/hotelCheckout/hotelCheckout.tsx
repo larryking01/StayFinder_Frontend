@@ -161,27 +161,27 @@ const HotelCheckout = () => {
                             <p className={ styles.nameRequirement }>Guest names must match the valid ID which will be used at check-in.</p>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='First name' onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                                <input type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Last name' onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                                <input type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="email" placeholder='E-mail' onChange={(e) => setEmail(e.target.value)} value={ email }  />
+                                <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Country code' className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
+                                    <input type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='Phone number' className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
+                                    <input type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
                                 </div>
                             </article>
 
@@ -195,22 +195,22 @@ const HotelCheckout = () => {
                             <h3>Payment details</h3>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Cardholder name' onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
+                                <input type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Card number' onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
+                                <input type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Expiry date' className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
+                                    <input type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='CVV/CVC' className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
+                                    <input type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
                                 </div>
                             </article>
 

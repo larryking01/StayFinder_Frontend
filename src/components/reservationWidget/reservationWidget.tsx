@@ -132,6 +132,7 @@ const ReservationWidget = () => {
                         onClick={ displayLocationSuggestions } 
                         onChange={ handleUpdateSearchTerm }
                         value={ searchDestination! } 
+                        required
                     />
                     <MapPin className={ styles.reservation__icon } />
                 </section>
