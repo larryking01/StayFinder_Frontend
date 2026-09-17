@@ -37,11 +37,11 @@ const Home = () => {
                 await dispatch(fetchHotels()).unwrap()
             }
             catch(error) {
-                alert("We couldn't load hotels right now. Please refresh the page to try again")
+                alert(error)
             }
         }
         loadHotels()
-        
+
     }, [ dispatch ])
     
 
