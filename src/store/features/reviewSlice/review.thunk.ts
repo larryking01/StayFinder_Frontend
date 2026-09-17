@@ -21,7 +21,10 @@ export const fetchHotelReviewsById = createAsyncThunk('reviews/fetchHotelReviews
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("axios error fetching hotel reviews: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 

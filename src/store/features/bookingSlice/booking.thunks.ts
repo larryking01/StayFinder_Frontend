@@ -18,7 +18,10 @@ export const addNewBooking = createAsyncThunk('bookings/addNewBooking', async (b
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("ADD/NEW/BOOKING axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
@@ -38,7 +41,10 @@ export const fetchUserBookings = createAsyncThunk('bookings/fetchUserBookings', 
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("FETCH/USER/BOOKINGS axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
@@ -58,7 +64,10 @@ export const fetchBookingById = createAsyncThunk('bookings/fetchBookingById', as
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("FETCH/BOOKING/BYID axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
@@ -78,7 +87,10 @@ export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (b
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("CANCEL/BOOKING axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
@@ -98,7 +110,10 @@ export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (b
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("DELETE/BOOKING axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
@@ -118,7 +133,10 @@ export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', 
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("DELETE/ALL/BOOKINGS axios error: ", error)
-            // check for specific axios error type and return descriptive messages
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
             return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
         }
 
