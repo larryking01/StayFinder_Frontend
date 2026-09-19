@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { DateRange } from "@daypicker/react";
 import { reservationInitialState } from "./reservation.initialState";
+
 
 
 
@@ -39,9 +39,13 @@ const reservationSlice = createSlice({
             let selectedDestination = action.payload
             state.searchDestination = selectedDestination
         },
-        setIntendedTripDates(state, action: PayloadAction<DateRange | undefined>) {
-            let selectedStayDuration = action.payload 
-            state.intendedTripDates = selectedStayDuration
+        setIntendedStartDate(state, action: PayloadAction<Date | undefined>) {
+            let selectedStartDate = action.payload 
+            state.intendedStartDate = selectedStartDate
+        },
+        setIntendedEndDate(state, action: PayloadAction<Date | undefined>) {
+            let selectedEndDate = action.payload 
+            state.intendedEndDate = selectedEndDate
         },
         incrementIntendedNumberOfChildTravellers(state) {
             state.intendedChildTravellers++ 
@@ -93,7 +97,8 @@ export const {
                 toggleOpenTravellersMenu, 
                 closeReservationControls,
                 setsearchDestination,
-                setIntendedTripDates,
+                setIntendedStartDate,
+                setIntendedEndDate,
                 incrementIntendedNumberOfChildTravellers,
                 decrementIntendedNumberOfChildTravellers,
                 incrementIntendedNumberOfAdultTravellers,

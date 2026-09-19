@@ -12,7 +12,7 @@ let api_base_url = import.meta.env.VITE_API_BASE_URL
 
 export const publicAxios = axios.create({
     baseURL: api_base_url,
-    timeout: 10000
+    timeout: 20000
 })
 
 

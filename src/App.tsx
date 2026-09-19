@@ -13,7 +13,7 @@ import AboutUs from './pages/aboutUs/aboutUs'
 import Register from './pages/register/register'
 import Login from './pages/login/login'
 import Support from './pages/support/support'
-import BookedHotels from './pages/bookedHotels/bookedHotels'
+import MyBookings from './pages/myBookings/myBookings'
 import Favourites from './pages/favouriteHotels/favouriteHotels'
 import SearchResults from './pages/searchResults/searchResults'
 import ListHotel from './pages/listHotel/listHotel'
@@ -80,7 +80,7 @@ function App() {
 
         {/* protected routes */}
         <Route element={ <ProtectedRoutesLayout /> }>
-            <Route path="my-bookings" element={ <BookedHotels /> } />
+            <Route path="my-bookings" element={ <MyBookings /> } />
             <Route path="list-your-hotel" element={ <ListHotel /> } />
             <Route path="favourites" element={ <Favourites /> } />
         </Route>

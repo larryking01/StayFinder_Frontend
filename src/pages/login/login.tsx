@@ -1,5 +1,4 @@
 import styles from './login.module.scss'
-import { FcGoogle } from "react-icons/fc";
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
 import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors';
@@ -59,11 +58,11 @@ const Login = () => {
             <section className={ styles.login__loginForm }>
                 <form onSubmit={ handleLogin }>
                     <div className={ styles.inputContainer }>
-                        <input type="text" placeholder='E-mail' onChange={(e) => setEmail(e.target.value)} value={ email } />
+                        <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="text" placeholder='Password' onChange={(e) => setPassword(e.target.value)} value={ password } />
+                        <input type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
                     </div>
 
                     <div className={ styles.inputContainer }>
@@ -88,17 +87,17 @@ const Login = () => {
             </section>
 
 
-            <section className={ styles.login__OrDividerContainer }>
+            {/* <section className={ styles.login__OrDividerContainer }>
                 <p>OR</p>
-            </section>
+            </section> */}
 
 
-            <section className={ styles.login__googleLoginContainer }>
+            {/* <section className={ styles.login__googleLoginContainer }>
                 <button type="submit">
                     <FcGoogle size={ 27 } />                   
                     Login with google
                 </button>
-            </section>
+            </section> */}
 
 
         </main>

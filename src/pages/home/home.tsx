@@ -32,7 +32,16 @@ const Home = () => {
 
     // fetch hotels from database and populate the store.
     useEffect(() => {
-        dispatch(fetchHotels())
+        const loadHotels = async () => {
+            try {
+                await dispatch(fetchHotels()).unwrap()
+            }
+            catch(error) {
+                alert(error)
+            }
+        }
+        loadHotels()
+
     }, [ dispatch ])
     
 
