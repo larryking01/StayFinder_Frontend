@@ -1,5 +1,4 @@
 import styles from './login.module.scss'
-import { FcGoogle } from "react-icons/fc";
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
 import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors';

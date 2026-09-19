@@ -1,5 +1,4 @@
 import styles from './register.module.scss'
-import { FcGoogle } from "react-icons/fc";
 import { NavLink } from 'react-router';
 import { useState } from 'react';
 import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
