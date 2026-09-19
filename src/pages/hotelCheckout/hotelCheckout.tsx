@@ -9,7 +9,6 @@ import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.th
 import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
 import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
 import { selectIntendedReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
-import { setIntendedStartDate, setIntendedEndDate } from '../../store/features/reservationSlice/reservation.slice'
 import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import Loading from '../../components/loading/loading'
 import ReviewSummary from '../../components/reviewSummary/reviewSummary'
@@ -20,7 +19,6 @@ import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/booking.selectors'
 import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
-import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
 import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
 
 

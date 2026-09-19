@@ -1,7 +1,3 @@
-import type { DateRange } from "@daypicker/react"
-
-
-
 interface ReservationState {
     // component controls. 
     openLocationSuggestions: boolean,
@@ -10,7 +6,6 @@ interface ReservationState {
 
     // component data
     searchDestination: string,
-    // intendedTripDates: DateRange | undefined,
     intendedStartDate: Date | undefined,
     intendedEndDate: Date | undefined,
     intendedChildTravellers: number,

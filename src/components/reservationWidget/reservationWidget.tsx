@@ -9,9 +9,7 @@ import {
          toggleOpenLocationSuggestions, 
          toggleOpenTravellersMenu, 
          closeReservationControls,
-         setsearchDestination,
-         setIntendedStartDate, 
-         setIntendedEndDate
+         setsearchDestination
         } from '../../store/features/reservationSlice/reservation.slice'
 
 import { 
@@ -30,7 +28,7 @@ import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
-import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
+
 
 
 
@@ -68,7 +66,7 @@ const ReservationWidget = () => {
         }
 
         dispatch(initializeTripDates())
-        
+
     }, [ dispatch, intendedStartDate, intendedEndDate ])
 
 
