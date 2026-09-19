@@ -15,7 +15,9 @@ export const selectOpenTravellersMenu = (state: Rootstate) => state.reservation.
 
 export const selectSearchDestination = (state: Rootstate) => state.reservation.searchDestination
 
-export const selectIntendedTripDates = (state: Rootstate) => state.reservation.intendedTripDates
+export const selectIntendedStartDate = (state: Rootstate) => state.reservation.intendedStartDate 
+
+export const selectIntendedEndDate = (state: Rootstate) => state.reservation.intendedEndDate 
 
 export const selectIntendedChildTravellers = (state: Rootstate) => state.reservation.intendedChildTravellers
 
@@ -27,15 +29,17 @@ export const selectIntendedNumberOfRooms = (state: Rootstate) => state.reservati
 export const selectIntendedReservationDetails = createSelector(
     [
      selectSearchDestination, 
-     selectIntendedTripDates, 
+     selectIntendedStartDate, 
+     selectIntendedEndDate,
      selectIntendedChildTravellers, 
      selectIntendedAdultTravellers, 
      selectIntendedNumberOfRooms
     ],
-    ((searchDestination, intendedTripDates, intendedChildTravellers, intendedAdultTravellers, intendedNumberOfRooms) => {
+    ((searchDestination, intendedStartDate, intendedEndDate, intendedChildTravellers, intendedAdultTravellers, intendedNumberOfRooms) => {
         let reservationDetails = {
             searchDestination,
-            intendedTripDates,
+            intendedStartDate,
+            intendedEndDate,
             intendedChildTravellers,
             intendedAdultTravellers,
             intendedNumberOfRooms

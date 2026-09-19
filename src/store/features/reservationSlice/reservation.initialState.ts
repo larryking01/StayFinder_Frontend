@@ -10,7 +10,9 @@ interface ReservationState {
 
     // component data
     searchDestination: string,
-    intendedTripDates: DateRange | undefined,
+    // intendedTripDates: DateRange | undefined,
+    intendedStartDate: Date | undefined,
+    intendedEndDate: Date | undefined,
     intendedChildTravellers: number,
     intendedAdultTravellers: number,
     intendedNumberOfRooms: number
@@ -26,7 +28,8 @@ export const reservationInitialState: ReservationState = {
 
     // component data
     searchDestination: "",
-    intendedTripDates: undefined,
+    intendedStartDate: undefined,
+    intendedEndDate: undefined,
     intendedChildTravellers: 0,
     intendedAdultTravellers: 1,
     intendedNumberOfRooms: 1

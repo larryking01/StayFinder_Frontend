@@ -1,14 +1,16 @@
 import styles from './reservationWidget.module.scss'
 import { MapPin, User, CalendarDays } from 'lucide-react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-
 import { 
          toggleOpenDayPicker, 
          toggleOpenLocationSuggestions, 
          toggleOpenTravellersMenu, 
          closeReservationControls,
-         setsearchDestination
+         setsearchDestination,
+         setIntendedStartDate, 
+         setIntendedEndDate
         } from '../../store/features/reservationSlice/reservation.slice'
 
 import { 
@@ -16,7 +18,8 @@ import {
          selectOpenLocationSuggestions, 
          selectOpenTravellersMenu,
          selectSearchDestination, 
-         selectIntendedTripDates, 
+         selectIntendedStartDate, 
+         selectIntendedEndDate,
          selectIntendedAdultTravellers,
          selectIntendedChildTravellers, 
          selectIntendedNumberOfRooms 
@@ -26,6 +29,9 @@ import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
+import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
+
+
 
 
 
@@ -41,17 +47,36 @@ import { formatTripDates } from '../../utils/formatTripDates'
 const ReservationWidget = () => {
 
 
+    const navigate = useNavigate()
     const dispatch = useAppDispatch()
     const showLocationSuggestions = useAppSelector( selectOpenLocationSuggestions )
     const showDayPicker = useAppSelector( selectOpenDayPicker )
     const showTravellersMenu = useAppSelector( selectOpenTravellersMenu )
     const searchDestination = useAppSelector( selectSearchDestination )
-    const intendedTripDates = useAppSelector( selectIntendedTripDates )
+    const intendedStartDate = useAppSelector( selectIntendedStartDate )
+    const intendedEndDate = useAppSelector( selectIntendedEndDate )
     const intendedChildTravellers = useAppSelector( selectIntendedChildTravellers )
     const intendedAdultTravellers = useAppSelector( selectIntendedAdultTravellers )
     const intendedRooms = useAppSelector( selectIntendedNumberOfRooms )
-    const navigate = useNavigate()
 
+
+
+    useEffect(() => {
+        if( intendedStartDate && intendedEndDate ) {
+            return
+        }
+
+        const storedStartDate = getStoredStartDate()
+        const storedEndDate = getStoredEndDate() 
+
+        if(!storedStartDate || !storedEndDate ) {
+            return
+        }
+
+        dispatch(setIntendedStartDate( storedStartDate ))
+        dispatch(setIntendedEndDate( storedEndDate ))
+
+    }, [ dispatch ])
 
 
     const handleUpdateSearchTerm = (event: any) => {
@@ -74,10 +99,15 @@ const ReservationWidget = () => {
     }
 
 
-    const renderedTripDates = intendedTripDates ? 
-        formatTripDates( intendedTripDates.from, intendedTripDates.to)
-        :
-        ''
+    // const renderedTripDates = intendedTripDates ? 
+    //     formatTripDates( intendedStartDate, intendedEndDate)
+    //     :
+    //     formatTripDates(getStoredStartDate(), getStoredEndDate())
+
+
+    const renderedTripDates = (startDate: Date | undefined, endDate: Date | undefined) => {
+        return formatTripDates(startDate, endDate)
+    }
 
 
     const renderedTravellersAndRooms = () => {
@@ -143,7 +173,7 @@ const ReservationWidget = () => {
                         placeholder="Check in - Check out"                        
                         className={ styles.reservation__options } 
                         onClick={ displayDatePicker } 
-                        value={ renderedTripDates }
+                        value={renderedTripDates(intendedStartDate, intendedEndDate)}
                      />
                     <CalendarDays className={ styles.reservation__icon } />
                 </section>
