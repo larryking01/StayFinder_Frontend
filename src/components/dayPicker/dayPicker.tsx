@@ -35,11 +35,6 @@ const DayPickerComponent = () => {
     }   
 
 
-    // const renderedTripDates = intendedTripDates ? 
-    //     formatTripDatesAndCalculateNumberOfNights(intendedTripDates.from, intendedTripDates.to)      
-    //     :
-    //     ''
-
     const renderedTripDates = (startDate: Date | undefined, endDate: Date | undefined) => {
         return formatTripDatesAndCalculateNumberOfNights( startDate, endDate )
     }

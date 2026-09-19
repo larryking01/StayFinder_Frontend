@@ -3,6 +3,7 @@ import { MapPin, User, CalendarDays } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
+import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
 import { 
          toggleOpenDayPicker, 
          toggleOpenLocationSuggestions, 
@@ -66,17 +67,9 @@ const ReservationWidget = () => {
             return
         }
 
-        const storedStartDate = getStoredStartDate()
-        const storedEndDate = getStoredEndDate() 
-
-        if(!storedStartDate || !storedEndDate ) {
-            return
-        }
-
-        dispatch(setIntendedStartDate( storedStartDate ))
-        dispatch(setIntendedEndDate( storedEndDate ))
-
-    }, [ dispatch ])
+        dispatch(initializeTripDates())
+        
+    }, [ dispatch, intendedStartDate, intendedEndDate ])
 
 
     const handleUpdateSearchTerm = (event: any) => {
@@ -97,12 +90,6 @@ const ReservationWidget = () => {
     const displayTravellersMenu = () => {
         dispatch(toggleOpenTravellersMenu())
     }
-
-
-    // const renderedTripDates = intendedTripDates ? 
-    //     formatTripDates( intendedStartDate, intendedEndDate)
-    //     :
-    //     formatTripDates(getStoredStartDate(), getStoredEndDate())
 
 
     const renderedTripDates = (startDate: Date | undefined, endDate: Date | undefined) => {

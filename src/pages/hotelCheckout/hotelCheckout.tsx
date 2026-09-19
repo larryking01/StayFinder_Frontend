@@ -9,6 +9,7 @@ import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.th
 import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
 import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
 import { selectIntendedReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
+import { setIntendedStartDate, setIntendedEndDate } from '../../store/features/reservationSlice/reservation.slice'
 import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import Loading from '../../components/loading/loading'
 import ReviewSummary from '../../components/reviewSummary/reviewSummary'
@@ -19,6 +20,8 @@ import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/booking.selectors'
 import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
+import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
+import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
 
 
 
@@ -69,13 +72,22 @@ const HotelCheckout = () => {
     },[ dispatch, selectedHotel, hotelId ])
 
 
-
     useEffect(() => {
         if(!selectedRoom) {
             dispatch(fetchRoomById( roomId as string ))
         }
 
     }, [dispatch, roomId, selectedRoom])
+
+
+    useEffect(() => {
+        if( reservationDetails.intendedStartDate && reservationDetails.intendedEndDate ) {
+            return
+        }
+
+        dispatch(initializeTripDates())
+
+    }, [ dispatch, reservationDetails.intendedStartDate, reservationDetails.intendedEndDate ])
 
 
 
@@ -111,9 +123,9 @@ const HotelCheckout = () => {
                 hotelCoverImage: selectedHotel!.coverImageURL,
                 roomId: selectedRoom!.id,
                 roomType: selectedRoom!.roomType,
-                startDate: reservationDetails.intendedTripDates!.from!,
-                endDate: reservationDetails.intendedTripDates!.to!,
-                numberOfNights: calculateNumberOfNights(reservationDetails.intendedTripDates?.from, reservationDetails.intendedTripDates?.to )!,
+                startDate: reservationDetails.intendedStartDate!,
+                endDate: reservationDetails.intendedEndDate!,
+                numberOfNights: calculateNumberOfNights(reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )!,
                 numberOfAdults: reservationDetails.intendedAdultTravellers,
                 numberOfChildren: reservationDetails.intendedChildTravellers,
                 numberOfRooms: reservationDetails.intendedNumberOfRooms,
@@ -295,7 +307,9 @@ const HotelCheckout = () => {
                         </div>
 
                         <div className={ styles.lengthOfStay }>
-                            <p className={ styles.tripDuration }>{formatTripDatesAndCalculateNumberOfNights( reservationDetails.intendedTripDates?.from, reservationDetails.intendedTripDates?.to )}</p>
+                            <p className={ styles.tripDuration }>
+                                {formatTripDatesAndCalculateNumberOfNights( reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )}
+                            </p>
                         </div>
 
 
