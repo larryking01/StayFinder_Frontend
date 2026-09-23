@@ -3,7 +3,7 @@ import { MapPin, User, CalendarDays } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
 import { 
          toggleOpenDayPicker, 
          toggleOpenLocationSuggestions, 
@@ -28,7 +28,11 @@ import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
-import { storeIntendedTripDates } from '../../utils/persistReservationDetails'
+import { storeIntendedTripDates, 
+         storeNumberOfAdultGuests, 
+         storeNumberOfChildGuests, 
+         storeNumberOfRooms
+        } from '../../utils/persistReservationDetails'
 
 
 
@@ -60,6 +64,7 @@ const ReservationWidget = () => {
 
 
 
+    // initialize reservation details 
     useEffect(() => {
         if( intendedStartDate && intendedEndDate ) {
             return
@@ -68,6 +73,14 @@ const ReservationWidget = () => {
         dispatch(initializeTripDates())
 
     }, [ dispatch, intendedStartDate, intendedEndDate ])
+
+
+    useEffect(() => {
+        dispatch(initializeAdultGuests())
+        dispatch(initializeChildGuests())
+        dispatch(initializeRooms())
+    },[])
+
 
 
     const handleUpdateSearchTerm = (event: any) => {
@@ -127,8 +140,12 @@ const ReservationWidget = () => {
             return
         }
 
-        // persist selected check in and check out dates in local storage
+        // persist reservation details in local storage
         storeIntendedTripDates( intendedStartDate, intendedEndDate )
+        storeNumberOfAdultGuests( intendedAdultTravellers )
+        storeNumberOfChildGuests( intendedChildTravellers )
+        storeNumberOfRooms( intendedRooms )
+
 
         // pass the intended destination to the query parameter
         const searchParams = new URLSearchParams({

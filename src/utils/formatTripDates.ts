@@ -1,6 +1,6 @@
 export const formatTripDates = (startDate: Date | undefined, endDate: Date | undefined) => {
     if( !startDate || !endDate ) {
-        return 'Invalid dates provided'
+        return 'Start date - End date'
     }
 
     let formattedStartDate = ''

@@ -9,7 +9,10 @@ import { setIntendedStartDate, setIntendedEndDate } from '../../store/features/r
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { selectIntendedStartDate, selectIntendedEndDate } from '../../store/features/reservationSlice/reservation.selectors'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
-// import { storeIntendedTripDates } from '../../utils/persistReservationDetails'
+
+
+
+
 
 
 
@@ -31,7 +34,6 @@ const DayPickerComponent = () => {
         setSelectedDate( value )
         dispatch(setIntendedStartDate( value?.from ))
         dispatch(setIntendedEndDate(value?.to))
-        // storeIntendedTripDates(value?.from, value?.to)
     }   
 
 
