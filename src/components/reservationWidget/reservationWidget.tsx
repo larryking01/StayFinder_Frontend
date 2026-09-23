@@ -28,7 +28,7 @@ import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
-
+import { storeIntendedTripDates } from '../../utils/persistReservationDetails'
 
 
 
@@ -126,6 +126,9 @@ const ReservationWidget = () => {
             alert("Enter a destination to start searching...")
             return
         }
+
+        // persist selected check in and check out dates in local storage
+        storeIntendedTripDates( intendedStartDate, intendedEndDate )
 
         // pass the intended destination to the query parameter
         const searchParams = new URLSearchParams({
