@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
 import { getStoredStartDate, getStoredEndDate, getStoredAdultGuests, getStoredChildGuests, getStoredRooms } from "../../../utils/persistReservationDetails"
-import { setIntendedStartDate, setIntendedEndDate, setNumberOfAdultGuests, setNumberOfChildGuests, setNumberOfRooms } from "./reservation.slice"
+import { setStartDate, setEndDate, setNumberOfAdultGuests, setNumberOfChildGuests, setNumberOfRooms } from "./reservation.slice"
 
 
 
@@ -18,8 +18,8 @@ export const initializeTripDates = createAsyncThunk("reservation/initializeTripD
         return
     }
 
-    dispatch(setIntendedStartDate(storedStartDate))
-    dispatch(setIntendedEndDate(storedEndDate))
+    dispatch(setStartDate(storedStartDate))
+    dispatch(setEndDate(storedEndDate))
 })
 
 

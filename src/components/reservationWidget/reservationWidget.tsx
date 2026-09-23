@@ -17,11 +17,11 @@ import {
          selectOpenLocationSuggestions, 
          selectOpenTravellersMenu,
          selectSearchDestination, 
-         selectIntendedStartDate, 
-         selectIntendedEndDate,
-         selectIntendedAdultTravellers,
-         selectIntendedChildTravellers, 
-         selectIntendedNumberOfRooms 
+         selectStartDate, 
+         selectEndDate,
+         selectAdultGuests,
+         selectChildGuests, 
+         selectNumberOfRooms 
         } from '../../store/features/reservationSlice/reservation.selectors'
 
 import LocationSuggestions from '../locationSuggestions/locationSuggestions'
@@ -56,23 +56,24 @@ const ReservationWidget = () => {
     const showDayPicker = useAppSelector( selectOpenDayPicker )
     const showTravellersMenu = useAppSelector( selectOpenTravellersMenu )
     const searchDestination = useAppSelector( selectSearchDestination )
-    const intendedStartDate = useAppSelector( selectIntendedStartDate )
-    const intendedEndDate = useAppSelector( selectIntendedEndDate )
-    const intendedChildTravellers = useAppSelector( selectIntendedChildTravellers )
-    const intendedAdultTravellers = useAppSelector( selectIntendedAdultTravellers )
-    const intendedRooms = useAppSelector( selectIntendedNumberOfRooms )
+    const startDate = useAppSelector( selectStartDate )
+    const endDate = useAppSelector( selectEndDate )
+    const childGuests = useAppSelector( selectChildGuests )
+    const adultGuests = useAppSelector( selectAdultGuests )
+    const numberOfRooms = useAppSelector( selectNumberOfRooms )
 
 
 
+    
     // initialize reservation details 
     useEffect(() => {
-        if( intendedStartDate && intendedEndDate ) {
+        if( startDate && endDate ) {
             return
         }
 
         dispatch(initializeTripDates())
 
-    }, [ dispatch, intendedStartDate, intendedEndDate ])
+    }, [ dispatch, startDate, endDate ])
 
 
     useEffect(() => {
@@ -114,19 +115,19 @@ const ReservationWidget = () => {
         let roomsText = 'rooms'
 
 
-        if( intendedAdultTravellers === 1 ) {
+        if( adultGuests === 1 ) {
             adultTravellersText = 'adult'
         }
 
-        if( intendedChildTravellers === 1 ) {
+        if( childGuests === 1 ) {
             childTravellersText = 'child'
         }
 
-        if( intendedRooms === 1 ) {
+        if( numberOfRooms === 1 ) {
             roomsText = 'room'
         }
 
-        let renderedText = `${ intendedRooms } ${ roomsText }, ${ intendedAdultTravellers } ${ adultTravellersText }, ${ intendedChildTravellers } ${ childTravellersText }`
+        let renderedText = `${ numberOfRooms } ${ roomsText }, ${ adultGuests } ${ adultTravellersText }, ${ childGuests } ${ childTravellersText }`
         return renderedText
     }
 
@@ -141,10 +142,10 @@ const ReservationWidget = () => {
         }
 
         // persist reservation details in local storage
-        storeIntendedTripDates( intendedStartDate, intendedEndDate )
-        storeNumberOfAdultGuests( intendedAdultTravellers )
-        storeNumberOfChildGuests( intendedChildTravellers )
-        storeNumberOfRooms( intendedRooms )
+        storeIntendedTripDates( startDate, endDate )
+        storeNumberOfAdultGuests( adultGuests )
+        storeNumberOfChildGuests( childGuests )
+        storeNumberOfRooms( numberOfRooms )
 
 
         // pass the intended destination to the query parameter
@@ -178,7 +179,7 @@ const ReservationWidget = () => {
                         placeholder="Check in - Check out"                        
                         className={ styles.reservation__options } 
                         onClick={ displayDatePicker } 
-                        value={renderedTripDates(intendedStartDate, intendedEndDate)}
+                        value={renderedTripDates(startDate, endDate)}
                      />
                     <CalendarDays className={ styles.reservation__icon } />
                 </section>

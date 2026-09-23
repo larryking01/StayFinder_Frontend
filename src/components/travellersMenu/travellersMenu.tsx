@@ -1,13 +1,13 @@
 import styles from './travellersMenu.module.scss'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { 
-        incrementIntendedNumberOfAdultTravellers, decrementIntendedNumberOfAdultTravellers,
-        incrementIntendedNumberOfChildTravellers, decrementIntendedNumberOfChildTravellers,
-        incrementIntendedNumberOfRooms, decrementIntendedNumberOfRooms, toggleOpenTravellersMenu         
+        increaseAdultGuests, decreaseAdultGuests,
+        increaseChildGuests, decreaseChildGuests,
+        increaseRooms, decreaseRooms, toggleOpenTravellersMenu         
         } from '../../store/features/reservationSlice/reservation.slice'
 
-import { selectIntendedAdultTravellers, selectIntendedChildTravellers, 
-         selectIntendedNumberOfRooms } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectAdultGuests, selectChildGuests, 
+         selectNumberOfRooms } from '../../store/features/reservationSlice/reservation.selectors'
 
 
 
@@ -22,9 +22,9 @@ const TravellersMenu = () => {
 
 
     const dispatch = useAppDispatch()
-    const intendedChildTravellers = useAppSelector( selectIntendedChildTravellers )
-    const intendedAdultTravellers = useAppSelector( selectIntendedAdultTravellers )
-    const intendedRooms = useAppSelector( selectIntendedNumberOfRooms )
+    const childGuests = useAppSelector( selectChildGuests )
+    const adultGuests = useAppSelector( selectAdultGuests )
+    const numberOfRooms = useAppSelector( selectNumberOfRooms )
 
 
     const handleCloseTravellersMenu = () => {
@@ -32,27 +32,27 @@ const TravellersMenu = () => {
     }
 
     const handleChildTravellerIncrement = () => {
-        dispatch(incrementIntendedNumberOfChildTravellers())
+        dispatch(increaseChildGuests())
     }
 
     const handleChildTravellerDecrement = () => {
-        dispatch(decrementIntendedNumberOfChildTravellers())
+        dispatch(decreaseChildGuests())
     }
 
     const handleAdultTravellerIncrement = () => {
-        dispatch(incrementIntendedNumberOfAdultTravellers())
+        dispatch(increaseAdultGuests())
     }
 
     const handleAdultTravellerDecrement = () => {
-        dispatch(decrementIntendedNumberOfAdultTravellers())
+        dispatch(decreaseAdultGuests())
     }
 
     const handleRoomsIncrement = () => {
-        dispatch(incrementIntendedNumberOfRooms())
+        dispatch(increaseRooms())
     }
 
     const handleRoomsDecrement = () => {
-        dispatch(decrementIntendedNumberOfRooms())
+        dispatch(decreaseRooms())
     }
 
 
@@ -67,7 +67,7 @@ const TravellersMenu = () => {
                     <h3>Adults</h3>
                     <div className={ styles.controls }>
                         <button onClick={ handleAdultTravellerDecrement }>-</button>
-                        <p>{ intendedAdultTravellers }</p>
+                        <p>{ adultGuests }</p>
                         <button onClick={ handleAdultTravellerIncrement }>+</button>
                     </div>
                 </article>
@@ -77,7 +77,7 @@ const TravellersMenu = () => {
                     <h3>Children</h3>
                     <div className={ styles.controls }>
                         <button onClick={ handleChildTravellerDecrement }>-</button>
-                        <p>{ intendedChildTravellers }</p>
+                        <p>{ childGuests }</p>
                         <button onClick={ handleChildTravellerIncrement }>+</button>
                     </div>
                 </article>
@@ -87,7 +87,7 @@ const TravellersMenu = () => {
                     <h3>Rooms</h3>
                     <div className={ styles.controls }>
                         <button onClick={ handleRoomsDecrement }>-</button>
-                        <p>{ intendedRooms }</p>
+                        <p>{ numberOfRooms }</p>
                         <button onClick={ handleRoomsIncrement }>+</button>
                     </div>
                 </article>

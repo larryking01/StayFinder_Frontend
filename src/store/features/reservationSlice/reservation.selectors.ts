@@ -15,34 +15,34 @@ export const selectOpenTravellersMenu = (state: Rootstate) => state.reservation.
 
 export const selectSearchDestination = (state: Rootstate) => state.reservation.searchDestination
 
-export const selectIntendedStartDate = (state: Rootstate) => state.reservation.intendedStartDate 
+export const selectStartDate = (state: Rootstate) => state.reservation.startDate 
 
-export const selectIntendedEndDate = (state: Rootstate) => state.reservation.intendedEndDate 
+export const selectEndDate = (state: Rootstate) => state.reservation.endDate 
 
-export const selectIntendedChildTravellers = (state: Rootstate) => state.reservation.intendedChildTravellers
+export const selectChildGuests = (state: Rootstate) => state.reservation.childGuests
 
-export const selectIntendedAdultTravellers = (state: Rootstate) => state.reservation.intendedAdultTravellers
+export const selectAdultGuests = (state: Rootstate) => state.reservation.adultGuests
 
-export const selectIntendedNumberOfRooms = (state: Rootstate) => state.reservation.intendedNumberOfRooms
+export const selectNumberOfRooms = (state: Rootstate) => state.reservation.numberOfRooms
 
 // use memoized selector to return aggregate reservation details to avoid unnecessary re-rendering inside component.
 export const selectIntendedReservationDetails = createSelector(
     [
      selectSearchDestination, 
-     selectIntendedStartDate, 
-     selectIntendedEndDate,
-     selectIntendedChildTravellers, 
-     selectIntendedAdultTravellers, 
-     selectIntendedNumberOfRooms
+     selectStartDate, 
+     selectEndDate,
+     selectAdultGuests, 
+     selectChildGuests, 
+     selectNumberOfRooms
     ],
-    ((searchDestination, intendedStartDate, intendedEndDate, intendedChildTravellers, intendedAdultTravellers, intendedNumberOfRooms) => {
+    ((searchDestination, startDate, endDate, adultGuests, childGuests, numberOfRooms) => {
         let reservationDetails = {
             searchDestination,
-            intendedStartDate,
-            intendedEndDate,
-            intendedChildTravellers,
-            intendedAdultTravellers,
-            intendedNumberOfRooms
+            startDate,
+            endDate,
+            adultGuests,
+            childGuests,
+            numberOfRooms
         }
 
         return reservationDetails

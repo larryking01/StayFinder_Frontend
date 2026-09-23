@@ -79,13 +79,13 @@ const HotelCheckout = () => {
 
 
     useEffect(() => {
-        if( reservationDetails.intendedStartDate && reservationDetails.intendedEndDate ) {
+        if( reservationDetails.startDate && reservationDetails.endDate ) {
             return
         }
 
         dispatch(initializeTripDates())
 
-    }, [ dispatch, reservationDetails.intendedStartDate, reservationDetails.intendedEndDate ])
+    }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
 
 
@@ -121,12 +121,12 @@ const HotelCheckout = () => {
                 hotelCoverImage: selectedHotel!.coverImageURL,
                 roomId: selectedRoom!.id,
                 roomType: selectedRoom!.roomType,
-                startDate: reservationDetails.intendedStartDate!,
-                endDate: reservationDetails.intendedEndDate!,
-                numberOfNights: calculateNumberOfNights(reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )!,
-                numberOfAdults: reservationDetails.intendedAdultTravellers,
-                numberOfChildren: reservationDetails.intendedChildTravellers,
-                numberOfRooms: reservationDetails.intendedNumberOfRooms,
+                startDate: reservationDetails.startDate!,
+                endDate: reservationDetails.endDate!,
+                numberOfNights: calculateNumberOfNights(reservationDetails.startDate, reservationDetails.endDate )!,
+                numberOfAdults: reservationDetails.adultGuests,
+                numberOfChildren: reservationDetails.childGuests,
+                numberOfRooms: reservationDetails.numberOfRooms,
                 pricePerNight: selectedRoom!.price,
                 totalPrice: selectedRoom!.price,
                 currency: 'GHS',
@@ -289,9 +289,9 @@ const HotelCheckout = () => {
                             <h3>{ selectedHotel?.hotelName }</h3>
                             <div className={ styles.roomDetail }>
                                 <p className={ styles.roomTypeText }>{ selectedRoom?.roomType }</p> |
-                                <p>{ reservationDetails.intendedAdultTravellers } adult(s)</p> |
-                                <p>{ reservationDetails.intendedChildTravellers } children</p> |
-                                <p>{ reservationDetails.intendedNumberOfRooms } room(s)</p>
+                                <p>{ reservationDetails.adultGuests } adult(s)</p> |
+                                <p>{ reservationDetails.childGuests } children</p> |
+                                <p>{ reservationDetails.numberOfRooms } room(s)</p>
                             </div>
                         </div>
 
@@ -306,7 +306,7 @@ const HotelCheckout = () => {
 
                         <div className={ styles.lengthOfStay }>
                             <p className={ styles.tripDuration }>
-                                {formatTripDatesAndCalculateNumberOfNights( reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )}
+                                {formatTripDatesAndCalculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )}
                             </p>
                         </div>
 
