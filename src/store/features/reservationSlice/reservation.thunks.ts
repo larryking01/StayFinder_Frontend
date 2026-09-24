@@ -1,11 +1,40 @@
 import { createAsyncThunk } from "@reduxjs/toolkit"
-import { getStoredStartDate, getStoredEndDate, getStoredAdultGuests, getStoredChildGuests, getStoredRooms } from "../../../utils/persistReservationDetails"
-import { setStartDate, setEndDate, setNumberOfAdultGuests, setNumberOfChildGuests, setNumberOfRooms } from "./reservation.slice"
+import { getStoredStartDate, 
+         getStoredEndDate, 
+         getStoredAdultGuests, 
+         getStoredChildGuests, 
+         getStoredRooms, 
+         getStoredDestination
+        } from "../../../utils/persistReservationDetails"
+
+import { setStartDate, 
+         setEndDate, 
+         setNumberOfAdultGuests, 
+         setNumberOfChildGuests, 
+         setNumberOfRooms, 
+         setsearchDestination
+        } from "./reservation.slice"
 
 
 
 
 
+
+
+
+
+
+
+export const initializeSearchDestination = createAsyncThunk("reservation/initializeSearchDestination", async (_, { dispatch }) => {
+
+    const storedDestination = getStoredDestination()
+
+    if (!storedDestination ) {
+        return
+    }
+
+    dispatch(setsearchDestination(storedDestination))
+})
 
 
 

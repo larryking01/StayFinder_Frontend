@@ -3,7 +3,7 @@ import { MapPin, User, CalendarDays } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms, initializeSearchDestination } from '../../store/features/reservationSlice/reservation.thunks'
 import { 
          toggleOpenDayPicker, 
          toggleOpenLocationSuggestions, 
@@ -31,7 +31,8 @@ import { formatTripDates } from '../../utils/formatTripDates'
 import { storeIntendedTripDates, 
          storeNumberOfAdultGuests, 
          storeNumberOfChildGuests, 
-         storeNumberOfRooms
+         storeNumberOfRooms,
+         storeSearchDestination
         } from '../../utils/persistReservationDetails'
 
 
@@ -64,7 +65,7 @@ const ReservationWidget = () => {
 
 
 
-    
+
     // initialize reservation details 
     useEffect(() => {
         if( startDate && endDate ) {
@@ -77,6 +78,7 @@ const ReservationWidget = () => {
 
 
     useEffect(() => {
+        dispatch(initializeSearchDestination())
         dispatch(initializeAdultGuests())
         dispatch(initializeChildGuests())
         dispatch(initializeRooms())
@@ -146,6 +148,7 @@ const ReservationWidget = () => {
         storeNumberOfAdultGuests( adultGuests )
         storeNumberOfChildGuests( childGuests )
         storeNumberOfRooms( numberOfRooms )
+        storeSearchDestination( searchDestination )
 
 
         // pass the intended destination to the query parameter
