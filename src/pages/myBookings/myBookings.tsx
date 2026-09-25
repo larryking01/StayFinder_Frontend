@@ -1,7 +1,12 @@
 import styles from './myBookings.module.scss'
 import BookingCard from '../../components/bookingCard/bookingCard'
 import Empty from '../../components/empty/empty'
-
+import { useAppSelector, useAppDispatch } from '../../hooks/useStore'
+import { useEffect } from 'react'
+import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
+import { fetchUserBookings } from '../../store/features/bookingSlice/booking.thunks'
+import { selectUserBookings, selectIsLoadingBookings } from '../../store/features/bookingSlice/booking.selectors'
+import Loading from '../../components/loading/loading'
 
 
 
@@ -16,11 +21,28 @@ import Empty from '../../components/empty/empty'
 const MyBookings = () => {
 
 
-    let bookedHotels: number[] = [0, 1]
+
+    const dispatch = useAppDispatch()
+    const authenticatedUser = useAppSelector(selectCurrentUser)
+    const isLoading = useAppSelector( selectIsLoadingBookings )
+    const bookedHotels = useAppSelector( selectUserBookings )
 
 
 
-    
+
+    useEffect(() => {
+        if(!authenticatedUser) return 
+        dispatch(fetchUserBookings( authenticatedUser.id ))
+
+    }, [ dispatch ])
+
+
+
+    if( isLoading ) {
+        return (
+            <Loading />
+        )
+    }
 
 
     return (
@@ -29,15 +51,17 @@ const MyBookings = () => {
                 <h3>Upcoming bookings</h3>
             </section>
 
-            {
-                bookedHotels.length > 0 ?
-                bookedHotels.map( booking => <BookingCard key={ booking } /> )
-                :
-                <Empty emptyCardInfo={{
-                    title: 'No bookings to show',
-                    content: "You don't have any upcoming stays yet. Start exploring and find the perfect place for your next trip."
-                }} />
-            }
+            <section className={ styles.bookings__list }>
+                {
+                    bookedHotels.length > 0 ?
+                    bookedHotels.map( booking => <BookingCard key={ booking.id } booking={ booking } /> )
+                    :
+                    <Empty emptyCardInfo={{
+                        title: 'No bookings to show',
+                        content: "You don't have any upcoming stays yet. Start exploring and find the perfect place for your next trip."
+                    }} />
+                }
+            </section>
         </main>
     )
 }

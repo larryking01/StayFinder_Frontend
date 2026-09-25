@@ -2,6 +2,9 @@ import styles from './bookingCard.module.scss'
 import cover1 from '../../assets/images/hero_4.jpg'
 import { useEffect, useState } from 'react'
 import { CircleCheck, CircleX, CircleDashed, EllipsisVertical } from 'lucide-react'
+import type { BookingCardProps } from '../../types/componentProps/bookingCardProps'
+import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
+import type { Booking } from '../../types/booking.model'
 
 
 
@@ -11,27 +14,24 @@ import { CircleCheck, CircleX, CircleDashed, EllipsisVertical } from 'lucide-rea
 
 
 
+const BookingCard = ({ booking }: BookingCardProps) => {
 
-const BookingCard = () => {
 
-
-    let bookingStatus = 'confirmed'
     const [ bookingStatusText, setBookingStatusText ] = useState<string>('Booking Pending')
 
 
-
     useEffect(() => {
-        if(bookingStatus === 'confirmed') {
+        if(booking.status === 'confirmed') {
             setBookingStatusText('Booking confirmed') 
         }
-        else if(bookingStatus === 'rejected') {
+        else if(booking.status === 'cancelled') {
             setBookingStatusText('Booking rejected')
         }
         else {
             setBookingStatusText('Booking pending')
         }
 
-    }, [ bookingStatus ])
+    }, [ booking.status ])
 
 
 
@@ -45,17 +45,17 @@ const BookingCard = () => {
                         </div>
 
                         <div className={ styles.bookingSummary }>
-                            <h3>Comfort Inn & Conference Centre, Toronto.</h3>
-                            <p>Booking reference: GYGRFQG3NZ8F </p>
-                            <p>Deluxe King Room</p>
-                            <p>October 5 - October 11 (6 nights)</p>
-                            <p>2 adults, 1 room</p>
-                            <div className={`${ styles.bookingStatusContainer } ${ styles[`booking--${ bookingStatus }`]}`}>
+                            <h3>{ booking.hotelName }</h3>
+                            <p>Booking reference: { booking?.id?.slice(0, 8) }...</p>
+                            <p>{ booking.roomType }</p>
+                            <p>{ formatTripDatesAndCalculateNumberOfNights(new Date(booking.startDate), new Date(booking.endDate)) }</p>
+                            <p>{ booking.numberOfAdults } adults, { booking.numberOfChildren } children, { booking.numberOfRooms } rooms</p>
+                            <div className={`${ styles.bookingStatusContainer } ${ styles[`booking--${ booking.status }`]}`}>
                                 { 
-                                    bookingStatus === 'confirmed' ? 
+                                    booking.status === 'confirmed' ? 
                                         <CircleCheck />
                                     : 
-                                    bookingStatus === 'rejected' ?
+                                    booking.status === 'cancelled' ?
                                         <CircleX />
                                     :
                                     <CircleDashed />
@@ -68,7 +68,7 @@ const BookingCard = () => {
                     </div>
 
                     <div className={ styles.pricingInfoAndCTA }>
-                       <h3>US$ 753.00</h3>
+                       <h3>{ booking.currency } { booking.totalPrice }</h3>
                        <div className={ styles.ellipsisIconContainer }>
                             <EllipsisVertical />
                        </div>

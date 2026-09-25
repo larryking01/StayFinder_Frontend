@@ -26,7 +26,7 @@ export const selectAdultGuests = (state: Rootstate) => state.reservation.adultGu
 export const selectNumberOfRooms = (state: Rootstate) => state.reservation.numberOfRooms
 
 // use memoized selector to return aggregate reservation details to avoid unnecessary re-rendering inside component.
-export const selectIntendedReservationDetails = createSelector(
+export const selectReservationDetails = createSelector(
     [
      selectSearchDestination, 
      selectStartDate, 

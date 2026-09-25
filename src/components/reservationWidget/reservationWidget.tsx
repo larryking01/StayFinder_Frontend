@@ -28,7 +28,7 @@ import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
-import { storeIntendedTripDates, 
+import { storeTripDates, 
          storeNumberOfAdultGuests, 
          storeNumberOfChildGuests, 
          storeNumberOfRooms,
@@ -144,7 +144,7 @@ const ReservationWidget = () => {
         }
 
         // persist reservation details in local storage
-        storeIntendedTripDates( startDate, endDate )
+        storeTripDates( startDate, endDate )
         storeNumberOfAdultGuests( adultGuests )
         storeNumberOfChildGuests( childGuests )
         storeNumberOfRooms( numberOfRooms )

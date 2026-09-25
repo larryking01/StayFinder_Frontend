@@ -10,7 +10,7 @@ export const getStoredDestination = () => {
 }
 
 
-export const storeIntendedTripDates = ( startDate: Date | undefined, endDate: Date | undefined ) => {
+export const storeTripDates = ( startDate: Date | undefined, endDate: Date | undefined ) => {
     if(!startDate || !endDate) {
         return
     }

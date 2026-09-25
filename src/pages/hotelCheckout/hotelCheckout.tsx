@@ -8,7 +8,7 @@ import { selectChosenHotel, selectHotelsLoadingState } from '../../store/feature
 import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.thunks'
 import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
 import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
-import { selectIntendedReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
 import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import Loading from '../../components/loading/loading'
 import ReviewSummary from '../../components/reviewSummary/reviewSummary'
@@ -19,7 +19,7 @@ import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/booking.selectors'
 import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
-import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
 
 
 
@@ -43,7 +43,7 @@ const HotelCheckout = () => {
     const selectedRoom = useAppSelector( selectChosenRoom )
     const isLoadingHotel = useAppSelector( selectHotelsLoadingState )
     const isLoadingRoom = useAppSelector( selectRoomsLoadingState )
-    const reservationDetails = useAppSelector( selectIntendedReservationDetails )
+    const reservationDetails = useAppSelector( selectReservationDetails )
     const authenticatedUser = useAppSelector( selectCurrentUser )
     const isSubmittingBooking = useAppSelector( selectIsSubmittingBooking )
 
@@ -80,13 +80,25 @@ const HotelCheckout = () => {
 
     useEffect(() => {
         if( reservationDetails.startDate && reservationDetails.endDate ) {
+            console.log("reservation dates exist")
             return
         }
 
+        console.log("no reservation dates exist")
+
         dispatch(initializeTripDates())
+        console.log("reservation start date ", reservationDetails.startDate)
+        console.log("reservation details = ", reservationDetails)
 
     }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
+
+
+    useEffect(() => {
+        dispatch(initializeAdultGuests())
+        dispatch(initializeChildGuests())
+        dispatch(initializeRooms())
+    },[])
 
 
     const handleSubmitBooking = async (e: React.SubmitEvent) => {
@@ -97,21 +109,6 @@ const HotelCheckout = () => {
                 alert("Almost there!, Please log in to continue with your booking. Once you're signed in, you'll be able to complete your reservation.")
                 return 
             }
-
-            // const bookingFormData: BookingFormData = {
-            //     firstName, 
-            //     lastName,
-            //     email, 
-            //     countryCode,
-            //     phoneNumber,
-            //     cardHolderName,
-            //     cardNumber,
-            //     expiryDate,
-            //     securityCode,
-            //     specialRequests,
-            //     couponCode
-            // }
-
 
             const bookingPayload: Booking = {
                 userId: authenticatedUser.id,
@@ -135,9 +132,13 @@ const HotelCheckout = () => {
             }
 
 
+            console.log("booking payload = ", bookingPayload)
+
+
             // initiate payment flow
 
             await dispatch(addNewBooking(bookingPayload)).unwrap()
+            alert("You're all booked! 🎉 Your reservation has been confirmed.")
             navigate("/my-bookings")
 
         }
