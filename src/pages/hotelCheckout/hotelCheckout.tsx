@@ -80,15 +80,10 @@ const HotelCheckout = () => {
 
     useEffect(() => {
         if( reservationDetails.startDate && reservationDetails.endDate ) {
-            console.log("reservation dates exist")
             return
         }
 
-        console.log("no reservation dates exist")
-
         dispatch(initializeTripDates())
-        console.log("reservation start date ", reservationDetails.startDate)
-        console.log("reservation details = ", reservationDetails)
 
     }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
@@ -132,7 +127,6 @@ const HotelCheckout = () => {
             }
 
 
-            console.log("booking payload = ", bookingPayload)
 
 
             // initiate payment flow
@@ -172,27 +166,27 @@ const HotelCheckout = () => {
                             <p className={ styles.nameRequirement }>Guest names must match the valid ID which will be used at check-in.</p>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                                <input id="firstName" name="firstName" type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                                <input id="lastName" name="lastName" type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
+                                <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
+                                    <input id="countryCode" name="countryCode" type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
+                                    <input id="phoneNumber" name="phoneNumber" type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
                                 </div>
                             </article>
 
@@ -206,22 +200,22 @@ const HotelCheckout = () => {
                             <h3>Payment details</h3>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
+                                <input id="cardHolderName" name="cardHolderName" type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
+                                <input id="cardNumber" name="cardNumber" type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
+                                    <input id="expiryDate" name="expiryDate" type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
+                                    <input id="securityCode" name="securityCode" type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
                                 </div>
                             </article>
 
@@ -235,7 +229,7 @@ const HotelCheckout = () => {
                             <article className={ styles.inputContainer }>
                                 <h3>Special requests (optional)</h3>
                                 <p>The property will do its best, but cannot guarantee to fulfill all requests.</p>
-                                <textarea placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
+                                <textarea id="specialRequests" name="specialRequests" placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
                             </article>
 
 
@@ -249,7 +243,7 @@ const HotelCheckout = () => {
                                 { showCouponForm &&
                                     <div className={ styles.couponControls }>
                                         <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>
-                                        <input type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
+                                        <input id="couponCode" name="couponCode" type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
                                         <button type="button">Apply</button>
                                     </div>
                                 }

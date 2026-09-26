@@ -41,7 +41,6 @@ const reservationSlice = createSlice({
         },
         setStartDate(state, action: PayloadAction<Date | undefined>) {
             let selectedStartDate = action.payload 
-            console.log("set start date to ", selectedStartDate)
             state.startDate = selectedStartDate
         },
         setEndDate(state, action: PayloadAction<Date | undefined>) {

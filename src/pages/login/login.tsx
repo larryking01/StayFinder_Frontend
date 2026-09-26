@@ -13,6 +13,11 @@ import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner';
 
 
 
+
+
+
+
+
 const Login = () => {
 
 
@@ -58,11 +63,11 @@ const Login = () => {
             <section className={ styles.login__loginForm }>
                 <form onSubmit={ handleLogin }>
                     <div className={ styles.inputContainer }>
-                        <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
+                        <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
+                        <input id="password" name="password" type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
                     </div>
 
                     <div className={ styles.inputContainer }>

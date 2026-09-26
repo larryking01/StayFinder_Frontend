@@ -166,6 +166,8 @@ const ReservationWidget = () => {
             <form onSubmit={ submitHotelPreferences } className={ styles.reservation__form }>
                 <section className={ styles.reservation__wrapper }>
                     <input 
+                        id="destination"
+                        name="destination"
                         type="text" 
                         placeholder='Where to?' 
                         onClick={ displayLocationSuggestions } 
@@ -178,6 +180,8 @@ const ReservationWidget = () => {
 
                 <section className={ styles.reservation__wrapper}>
                     <input 
+                        id="tripDates"
+                        name="tripDates"
                         type="text"
                         placeholder="Check in - Check out"                        
                         className={ styles.reservation__options } 
@@ -189,6 +193,8 @@ const ReservationWidget = () => {
 
                 <section className={ styles.reservation__wrapper }>
                     <input 
+                        id="guestsDistribution"
+                        name="guestsDistribution"
                         type="text"
                         placeholder="Guests & rooms"                        
                         className={ styles.reservation__options } 

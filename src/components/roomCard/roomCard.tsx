@@ -6,7 +6,6 @@ import { CircleSmall } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { setSelectedRoom } from '../../store/features/roomsSlice/rooms.slice'
 import { selectStartDate, selectEndDate } from '../../store/features/reservationSlice/reservation.selectors'
-import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
 
 
 
@@ -30,11 +29,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
 
 
     const navigateToCheckout = () => {
-        let storedStartDate = getStoredStartDate()
-        let storedEndDate = getStoredEndDate()
 
-        console.log("room card: start date = ", storedStartDate)
-        console.log("room card: end date = ", storedEndDate)
 
         dispatch(setSelectedRoom( roomItem ))
 

@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { CircleCheck, CircleX, CircleDashed, EllipsisVertical } from 'lucide-react'
 import type { BookingCardProps } from '../../types/componentProps/bookingCardProps'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
-import type { Booking } from '../../types/booking.model'
 
 
 
