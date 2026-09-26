@@ -79,7 +79,6 @@ const BookingCard = ({ booking }: BookingCardProps) => {
                        </div>
                     </div>
 
-
                     {
                         isBookingDialogOpen && 
                             <div className={ styles.bookingCard__dialog }>

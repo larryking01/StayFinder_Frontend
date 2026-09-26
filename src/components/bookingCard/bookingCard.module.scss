@@ -192,13 +192,13 @@
 
 
     &__dialog {
-        background-color: var(--ui-element-bg);
+        background-color: var(--white);
         position: absolute;
         right: 1rem;
         top: 5rem;
         width: 15rem;
         height: auto;
-        padding: 0.5rem;
+        // padding: 0.5rem;
         z-index: 9999;
         @include element-border-radius;
         @include box-shadow;
@@ -224,12 +224,13 @@
 
 
         .dialogItem {
-            padding: 0.5rem;
+            padding: 0.7rem 1rem;
             margin-bottom: 1rem;
             display: flex;
             justify-content: flex-start;
             gap: 1rem;
             cursor: pointer;
+            transition: backgroundColor 0.3s ease;
 
 
             &:last-child {
@@ -238,7 +239,7 @@
 
 
             &:hover {
-                background-color: var(--white);
+                background-color: var(--ui-element-bg);
             }
 
 
