@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { initialBookingState } from "./booking.initialState";
-import { addNewBooking, fetchUserBookings, cancelBooking, deleteBooking, fetchBookingById } from "./booking.thunks";
+import { addNewBooking, fetchUserBookings, cancelBooking, deleteBooking, findBookingById } from "./booking.thunks";
 import type { Booking } from "../../../types/booking.model";
 
 
@@ -72,16 +72,16 @@ export const bookingsSlice = createSlice({
                 state.error = action.payload as string
             })
 
-            .addCase(fetchBookingById.pending, (state) => {
+            .addCase(findBookingById.pending, (state) => {
                 state.loading = true
             })
-            .addCase(fetchBookingById.fulfilled, (state, action) => {
+            .addCase(findBookingById.fulfilled, (state, action) => {
                 const loadedBooking = action.payload 
                 state.loading = false 
                 state.error = null 
                 state.selectedBooking = loadedBooking
             })
-            .addCase(fetchBookingById.rejected, (state, action) => {
+            .addCase(findBookingById.rejected, (state, action) => {
                 state.loading = false 
                 state.error = action.payload as string 
                 state.selectedBooking = null

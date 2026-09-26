@@ -56,8 +56,8 @@ export const fetchUserBookings = createAsyncThunk('bookings/fetchUserBookings', 
 
 
 
-export const fetchBookingById = createAsyncThunk('bookings/fetchBookingById', async (bookingId: string, { rejectWithValue }) => {
-    const endpoint = `/bookings/find-by-id/:${ bookingId }`
+export const findBookingById = createAsyncThunk('bookings/findBookingById', async (bookingId: string, { rejectWithValue }) => {
+    const endpoint = `/bookings/find-by-id/${ bookingId }`
 
     try {
         let response = await authenticatedAxios.get(endpoint)
@@ -80,7 +80,7 @@ export const fetchBookingById = createAsyncThunk('bookings/fetchBookingById', as
 
 
 export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (bookingId: string, { rejectWithValue }) => {
-    const endpoint = `/bookings/cancel/:${ bookingId }`
+    const endpoint = `/bookings/cancel/${ bookingId }`
 
     try {
         let response = await authenticatedAxios.patch(endpoint)
@@ -103,7 +103,7 @@ export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (b
 
 
 export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (bookingId: string, { rejectWithValue }) => {
-    const endpoint = `/bookings/delete/:${ bookingId }`
+    const endpoint = `/bookings/delete/${ bookingId }`
 
     try {
         let response = await authenticatedAxios.delete(endpoint)
@@ -126,7 +126,7 @@ export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (b
 
 
 export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', async (userId: string, { rejectWithValue }) => {
-    const endpoint = `/bookings/delete-all/:${ userId }`
+    const endpoint = `/bookings/delete-all/${ userId }`
 
     try {
         let response = await authenticatedAxios.delete(endpoint)

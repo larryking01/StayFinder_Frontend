@@ -126,13 +126,13 @@
                         font-weight: 600;
                     }
 
-                    .booking--rejected {
+                    .booking--cancelled {
                         color: var(--alert-red-primary);
                         font-weight: 600;
                     }
 
-                    .booking--pending {
-                        color: var(--text-secondary);
+                    .booking--completed {
+                        color: var(--alert-blue-primary);
                         font-weight: 600;
                     }
 
@@ -198,8 +198,7 @@
         top: 5rem;
         width: 15rem;
         height: auto;
-        // padding: 0.5rem;
-        z-index: 9999;
+        z-index: 1000;
         @include element-border-radius;
         @include box-shadow;
 
@@ -224,8 +223,9 @@
 
 
         .dialogItem {
-            padding: 0.7rem 1rem;
-            margin-bottom: 1rem;
+            padding: 1rem;
+            // margin-bottom: 1rem;
+            border-bottom: 1px solid var(--ui-element-bg);
             display: flex;
             justify-content: flex-start;
             gap: 1rem;

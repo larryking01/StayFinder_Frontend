@@ -31,9 +31,9 @@ export interface Booking {
 }
 
 
-type BookingStatus = | "pending" | "confirmed" | "cancelled" | "completed";
+type BookingStatus = | "confirmed" | "cancelled" | "completed";
 
-type PaymentStatus = | "unpaid" | "paid" | "refunded";
+type PaymentStatus = | "paid" | "refunded";
 
 
 export interface BookingFormData {

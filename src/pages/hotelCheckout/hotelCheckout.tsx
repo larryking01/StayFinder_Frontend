@@ -122,7 +122,7 @@ const HotelCheckout = () => {
                 pricePerNight: selectedRoom!.price,
                 totalPrice: selectedRoom!.price,
                 currency: 'GHS',
-                status: 'pending',
+                status: 'confirmed',
                 paymentStatus: 'paid',
             }
 
