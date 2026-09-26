@@ -1,10 +1,16 @@
 import styles from './bookingCard.module.scss'
 import cover1 from '../../assets/images/hero_4.jpg'
 import { useEffect, useState } from 'react'
-import { CircleCheck, CircleX, CircleDashed, EllipsisVertical } from 'lucide-react'
+import { CircleCheck, CircleX, CheckCheck, EllipsisVertical } from 'lucide-react'
 import type { BookingCardProps } from '../../types/componentProps/bookingCardProps'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
 import { bookingDialogOptions } from '../../data/bookingDialog'
+import { useAppDispatch } from '../../hooks/useStore'
+import { cancelBooking, deleteBooking } from '../../store/features/bookingSlice/booking.thunks'
+import type { BookingDialogOption } from '../../types/booking.dialog.options.model'
+import type { Booking } from '../../types/booking.model'
+
+
 
 
 
@@ -19,8 +25,9 @@ import { bookingDialogOptions } from '../../data/bookingDialog'
 const BookingCard = ({ booking }: BookingCardProps) => {
 
 
-    const [ bookingStatusText, setBookingStatusText ] = useState<string>('Booking Pending')
+    const [ bookingStatusText, setBookingStatusText ] = useState<string>('')
     const [ isBookingDialogOpen, setIsBookingDialogOpen ] = useState<boolean>(false)
+    const dispatch = useAppDispatch()
 
 
 
@@ -30,13 +37,71 @@ const BookingCard = ({ booking }: BookingCardProps) => {
             setBookingStatusText('Booking confirmed') 
         }
         else if(booking.status === 'cancelled') {
-            setBookingStatusText('Booking rejected')
+            setBookingStatusText('Booking cancelled')
         }
         else {
-            setBookingStatusText('Booking pending')
+            setBookingStatusText('Stay completed')
         }
 
     }, [ booking.status ])
+
+
+
+    const handleCancelBooking = async (booking: Booking) => {
+        try {
+            if(booking.status === 'cancelled') {
+                alert("Booking is already cancelled")
+                return
+            }
+
+            if(booking.status === 'completed') {
+                alert("You cannot cancel a completed stay")
+                return
+            }
+
+            await dispatch(cancelBooking(booking.id as string)).unwrap()
+            alert("Booking cancelled successfully.....")
+        }
+        catch(error) {
+            alert("We could not cancel your booking at this time.")
+        }
+    }
+
+
+    const handleDeleteBooking = async (booking: Booking) => {
+        try {
+            if(booking.status === 'cancelled' || booking.status === 'completed') {
+                await dispatch(deleteBooking(booking.id as string)).unwrap()
+                alert("Booking deleted successfully.....")
+            }
+            else {
+                alert("You need to cancel a booking before you can delete it")
+                return
+            }
+        }
+        catch(error) {
+            alert("We could not delete your booking at this time.")
+        }
+    }
+
+
+    const handleDialogItemClicked = (option: BookingDialogOption, booking: Booking) => {
+        setIsBookingDialogOpen( false )
+
+        if(option.name === 'Cancel booking') {
+            handleCancelBooking(booking)
+            return
+        }
+        else if(option.name === 'Delete booking') {
+            handleDeleteBooking(booking)
+            return
+        }
+        else {
+            // go to customer care
+            return
+        }
+
+    }
 
 
 
@@ -63,7 +128,7 @@ const BookingCard = ({ booking }: BookingCardProps) => {
                                     booking.status === 'cancelled' ?
                                         <CircleX />
                                     :
-                                    <CircleDashed />
+                                    <CheckCheck />
                                 }
                                 <p>
                                     { bookingStatusText }
@@ -79,7 +144,6 @@ const BookingCard = ({ booking }: BookingCardProps) => {
                        </div>
                     </div>
 
-
                     {
                         isBookingDialogOpen && 
                             <div className={ styles.bookingCard__dialog }>
@@ -88,7 +152,7 @@ const BookingCard = ({ booking }: BookingCardProps) => {
                                         let Icon = option.icon 
 
                                         return (
-                                            <div className={ styles.dialogItem } key={ option.name } onClick={() => setIsBookingDialogOpen( false )}>
+                                            <div className={ styles.dialogItem } key={ option.name } onClick={() => handleDialogItemClicked(option, booking)}>
                                                 <Icon  />
                                                 <p>{ option.name }</p>
                                             </div>
