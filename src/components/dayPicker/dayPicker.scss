@@ -2,10 +2,10 @@
 .rdp-root {
     --rdp-accent-background-color: var(--footer-bg);
     --rdp-accent-color: var(--brand-primary);
-    // --rdp-today-color: red;
+    --rdp-today-color: var(--brand-primary);
     // --rdp-range_start-background: yellow; 
-    // --rdp-range_end-background: green; 
-    // --rdp-range_end-color: red;
+    // --rdp-range_end-background: var(--brand-primary); 
+    // --rdp-range_end-color: var(--brand-primary);
     // --rdp-range_middle-color: indigo; 
 }
 

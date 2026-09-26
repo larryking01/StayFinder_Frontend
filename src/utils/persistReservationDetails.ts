@@ -1,5 +1,16 @@
 
-export const storeIntendedTripDates = ( startDate: Date | undefined, endDate: Date | undefined ) => {
+export const storeSearchDestination = (destination: string) => {
+    localStorage.setItem("searchDestination", destination)
+}
+
+
+export const getStoredDestination = () => {
+    const destination = localStorage.getItem("searchDestination")
+    return destination
+}
+
+
+export const storeTripDates = ( startDate: Date | undefined, endDate: Date | undefined ) => {
     if(!startDate || !endDate) {
         return
     }
@@ -34,12 +45,49 @@ export const getStoredEndDate = () => {
 }
 
 
-export const storeSearchDestination = (destination: string) => {
-    localStorage.setItem("searchDestination", destination)
+export const storeNumberOfAdultGuests = (adultGuests: number) => {
+    localStorage.setItem("numberOfAdultGuests", adultGuests.toString())
 }
 
 
-export const getStoredDestination = () => {
-    const destination = localStorage.getItem("searchDestination")
-    return destination
+export const storeNumberOfChildGuests = (childGuests: number) => {
+    localStorage.setItem("numberOfChildGuests", childGuests.toString())
+}
+
+
+export const storeNumberOfRooms = (numberOfRooms: number) => {
+    localStorage.setItem("numberOfRooms", numberOfRooms.toString())
+}
+
+
+export const getStoredAdultGuests = () => {
+    const storedAdultGuests = localStorage.getItem("numberOfAdultGuests")
+    if(!storedAdultGuests) return 
+
+    const adultGuests = Number(storedAdultGuests)
+    if(Number.isNaN(adultGuests)) return
+
+    return adultGuests
+}
+
+
+export const getStoredChildGuests = () => {
+    const storedChildGuests = localStorage.getItem("numberOfChildGuests")
+    if(!storedChildGuests) return 
+
+    const childGuests = Number(storedChildGuests)
+    if(Number.isNaN(childGuests)) return
+
+    return childGuests
+}
+
+
+export const getStoredRooms = () => {
+    const storedRooms = localStorage.getItem("numberOfRooms")
+    if(!storedRooms) return 
+
+    const rooms = Number(storedRooms)
+    if(Number.isNaN(rooms)) return
+
+    return rooms
 }

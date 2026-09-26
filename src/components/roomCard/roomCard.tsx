@@ -5,8 +5,7 @@ import cover1 from '../../assets/images/hero_2.jpg'
 import { CircleSmall } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { setSelectedRoom } from '../../store/features/roomsSlice/rooms.slice'
-import { selectIntendedStartDate, selectIntendedEndDate } from '../../store/features/reservationSlice/reservation.selectors'
-import { getStoredStartDate, getStoredEndDate } from '../../utils/persistReservationDetails'
+import { selectStartDate, selectEndDate } from '../../store/features/reservationSlice/reservation.selectors'
 
 
 
@@ -24,22 +23,18 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
 
     const navigate = useNavigate()
     const dispatch = useAppDispatch()
-    const intendedStartDate = useAppSelector( selectIntendedStartDate )
-    const intendedEndDate = useAppSelector( selectIntendedEndDate )
+    const startDate = useAppSelector( selectStartDate )
+    const endDate = useAppSelector( selectEndDate )
     
 
 
     const navigateToCheckout = () => {
-        let storedStartDate = getStoredStartDate()
-        let storedEndDate = getStoredEndDate()
 
-        console.log("room card: start date = ", storedStartDate)
-        console.log("room card: end date = ", storedEndDate)
 
         dispatch(setSelectedRoom( roomItem ))
 
         // check if user has selected trip dates before navigating to checkout.
-        if(!intendedStartDate || !intendedEndDate || intendedStartDate.getTime() === intendedEndDate.getTime()) 
+        if(!startDate || !endDate || startDate.getTime() === endDate.getTime()) 
         {
             alert("Please select your start and end dates to continue.")
             window.scrollTo({

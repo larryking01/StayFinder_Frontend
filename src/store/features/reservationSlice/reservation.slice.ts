@@ -39,48 +39,56 @@ const reservationSlice = createSlice({
             let selectedDestination = action.payload
             state.searchDestination = selectedDestination
         },
-        setIntendedStartDate(state, action: PayloadAction<Date | undefined>) {
+        setStartDate(state, action: PayloadAction<Date | undefined>) {
             let selectedStartDate = action.payload 
-            state.intendedStartDate = selectedStartDate
+            state.startDate = selectedStartDate
         },
-        setIntendedEndDate(state, action: PayloadAction<Date | undefined>) {
+        setEndDate(state, action: PayloadAction<Date | undefined>) {
             let selectedEndDate = action.payload 
-            state.intendedEndDate = selectedEndDate
+            state.endDate = selectedEndDate
         },
-        incrementIntendedNumberOfChildTravellers(state) {
-            state.intendedChildTravellers++ 
+        setNumberOfChildGuests(state, action: PayloadAction<number>) {
+            state.childGuests = action.payload
         },
-        decrementIntendedNumberOfChildTravellers(state) {
-            let childTravellers = state.intendedChildTravellers 
-            if(childTravellers === 0) {
+        increaseChildGuests(state) {
+            state.childGuests++ 
+        },
+        decreaseChildGuests(state) {
+            let childGuests = state.childGuests 
+            if(childGuests === 0) {
                 return
             }
 
-            state.intendedChildTravellers--
+            state.childGuests--
         },
-        incrementIntendedNumberOfAdultTravellers(state) {
-            state.intendedAdultTravellers++
+        setNumberOfAdultGuests(state, action: PayloadAction<number>) {
+            state.adultGuests = action.payload
         },
-        decrementIntendedNumberOfAdultTravellers(state) {
-            let adultTravellers = state.intendedAdultTravellers 
-            if(adultTravellers === 1) {
+        increaseAdultGuests(state) {
+            state.adultGuests++
+        },
+        decreaseAdultGuests(state) {
+            let adultGuests = state.adultGuests 
+            if(adultGuests === 1) {
                 return
             }
 
-            state.intendedAdultTravellers--
+            state.adultGuests--
         },
-        incrementIntendedNumberOfRooms(state) {
-            state.intendedNumberOfRooms++
+        setNumberOfRooms(state, action: PayloadAction<number>) {
+            state.numberOfRooms = action.payload
         },
-        decrementIntendedNumberOfRooms(state) {
-            let numberOfRooms = state.intendedNumberOfRooms 
+        increaseRooms(state) {
+            state.numberOfRooms++
+        },
+        decreaseRooms(state) {
+            let numberOfRooms = state.numberOfRooms 
             if(numberOfRooms === 1) {
                 return
             }
 
-            state.intendedNumberOfRooms--
-        },
-
+            state.numberOfRooms--
+        }
     }
 })
 
@@ -97,14 +105,17 @@ export const {
                 toggleOpenTravellersMenu, 
                 closeReservationControls,
                 setsearchDestination,
-                setIntendedStartDate,
-                setIntendedEndDate,
-                incrementIntendedNumberOfChildTravellers,
-                decrementIntendedNumberOfChildTravellers,
-                incrementIntendedNumberOfAdultTravellers,
-                decrementIntendedNumberOfAdultTravellers,
-                incrementIntendedNumberOfRooms,
-                decrementIntendedNumberOfRooms
+                setStartDate,
+                setEndDate,
+                setNumberOfAdultGuests,
+                setNumberOfChildGuests,
+                setNumberOfRooms,
+                increaseChildGuests,
+                decreaseChildGuests,
+                increaseAdultGuests,
+                decreaseAdultGuests,
+                increaseRooms,
+                decreaseRooms
                 
              } = reservationSlice.actions
 

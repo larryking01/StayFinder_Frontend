@@ -3,7 +3,7 @@ import { MapPin, User, CalendarDays } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms, initializeSearchDestination } from '../../store/features/reservationSlice/reservation.thunks'
 import { 
          toggleOpenDayPicker, 
          toggleOpenLocationSuggestions, 
@@ -17,18 +17,23 @@ import {
          selectOpenLocationSuggestions, 
          selectOpenTravellersMenu,
          selectSearchDestination, 
-         selectIntendedStartDate, 
-         selectIntendedEndDate,
-         selectIntendedAdultTravellers,
-         selectIntendedChildTravellers, 
-         selectIntendedNumberOfRooms 
+         selectStartDate, 
+         selectEndDate,
+         selectAdultGuests,
+         selectChildGuests, 
+         selectNumberOfRooms 
         } from '../../store/features/reservationSlice/reservation.selectors'
 
 import LocationSuggestions from '../locationSuggestions/locationSuggestions'
 import DayPickerComponent from '../dayPicker/dayPicker'
 import TravellersMenu from '../travellersMenu/travellersMenu'
 import { formatTripDates } from '../../utils/formatTripDates'
-
+import { storeTripDates, 
+         storeNumberOfAdultGuests, 
+         storeNumberOfChildGuests, 
+         storeNumberOfRooms,
+         storeSearchDestination
+        } from '../../utils/persistReservationDetails'
 
 
 
@@ -52,22 +57,33 @@ const ReservationWidget = () => {
     const showDayPicker = useAppSelector( selectOpenDayPicker )
     const showTravellersMenu = useAppSelector( selectOpenTravellersMenu )
     const searchDestination = useAppSelector( selectSearchDestination )
-    const intendedStartDate = useAppSelector( selectIntendedStartDate )
-    const intendedEndDate = useAppSelector( selectIntendedEndDate )
-    const intendedChildTravellers = useAppSelector( selectIntendedChildTravellers )
-    const intendedAdultTravellers = useAppSelector( selectIntendedAdultTravellers )
-    const intendedRooms = useAppSelector( selectIntendedNumberOfRooms )
+    const startDate = useAppSelector( selectStartDate )
+    const endDate = useAppSelector( selectEndDate )
+    const childGuests = useAppSelector( selectChildGuests )
+    const adultGuests = useAppSelector( selectAdultGuests )
+    const numberOfRooms = useAppSelector( selectNumberOfRooms )
 
 
 
+
+    // initialize reservation details 
     useEffect(() => {
-        if( intendedStartDate && intendedEndDate ) {
+        if( startDate && endDate ) {
             return
         }
 
         dispatch(initializeTripDates())
 
-    }, [ dispatch, intendedStartDate, intendedEndDate ])
+    }, [ dispatch, startDate, endDate ])
+
+
+    useEffect(() => {
+        dispatch(initializeSearchDestination())
+        dispatch(initializeAdultGuests())
+        dispatch(initializeChildGuests())
+        dispatch(initializeRooms())
+    },[])
+
 
 
     const handleUpdateSearchTerm = (event: any) => {
@@ -101,19 +117,19 @@ const ReservationWidget = () => {
         let roomsText = 'rooms'
 
 
-        if( intendedAdultTravellers === 1 ) {
+        if( adultGuests === 1 ) {
             adultTravellersText = 'adult'
         }
 
-        if( intendedChildTravellers === 1 ) {
+        if( childGuests === 1 ) {
             childTravellersText = 'child'
         }
 
-        if( intendedRooms === 1 ) {
+        if( numberOfRooms === 1 ) {
             roomsText = 'room'
         }
 
-        let renderedText = `${ intendedRooms } ${ roomsText }, ${ intendedAdultTravellers } ${ adultTravellersText }, ${ intendedChildTravellers } ${ childTravellersText }`
+        let renderedText = `${ numberOfRooms } ${ roomsText }, ${ adultGuests } ${ adultTravellersText }, ${ childGuests } ${ childTravellersText }`
         return renderedText
     }
 
@@ -126,6 +142,14 @@ const ReservationWidget = () => {
             alert("Enter a destination to start searching...")
             return
         }
+
+        // persist reservation details in local storage
+        storeTripDates( startDate, endDate )
+        storeNumberOfAdultGuests( adultGuests )
+        storeNumberOfChildGuests( childGuests )
+        storeNumberOfRooms( numberOfRooms )
+        storeSearchDestination( searchDestination )
+
 
         // pass the intended destination to the query parameter
         const searchParams = new URLSearchParams({
@@ -142,6 +166,8 @@ const ReservationWidget = () => {
             <form onSubmit={ submitHotelPreferences } className={ styles.reservation__form }>
                 <section className={ styles.reservation__wrapper }>
                     <input 
+                        id="destination"
+                        name="destination"
                         type="text" 
                         placeholder='Where to?' 
                         onClick={ displayLocationSuggestions } 
@@ -154,17 +180,21 @@ const ReservationWidget = () => {
 
                 <section className={ styles.reservation__wrapper}>
                     <input 
+                        id="tripDates"
+                        name="tripDates"
                         type="text"
                         placeholder="Check in - Check out"                        
                         className={ styles.reservation__options } 
                         onClick={ displayDatePicker } 
-                        value={renderedTripDates(intendedStartDate, intendedEndDate)}
+                        value={renderedTripDates(startDate, endDate)}
                      />
                     <CalendarDays className={ styles.reservation__icon } />
                 </section>
 
                 <section className={ styles.reservation__wrapper }>
                     <input 
+                        id="guestsDistribution"
+                        name="guestsDistribution"
                         type="text"
                         placeholder="Guests & rooms"                        
                         className={ styles.reservation__options } 

@@ -13,6 +13,7 @@ import { supportItems } from '../../data/supportItems'
 
 const Support = () => {
 
+
     
     return (
         <main className={ styles.support }>
@@ -22,12 +23,14 @@ const Support = () => {
             </section>
 
 
-            <section className={ styles.support__searchSupport }>
-                <div className={ styles.inputWrapper }>
-                    <input type="text" placeholder="How can we help?" />
-                    <Search size={ 22 } className={ styles.icon }/>
-                </div>
-                <button type="button">Search</button>
+            <section>
+                <form className={ styles.support__searchSupport }>
+                    <div className={ styles.inputWrapper }>
+                        <input id="inquiry" name="inquiry" type="text" placeholder="How can we help?" />
+                        <Search size={ 22 } className={ styles.icon }/>
+                    </div>
+                    <button type="submit">Search</button>
+                </form>
             </section>
 
 

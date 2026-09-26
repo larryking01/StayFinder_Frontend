@@ -8,7 +8,7 @@ import { selectChosenHotel, selectHotelsLoadingState } from '../../store/feature
 import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.thunks'
 import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
 import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
-import { selectIntendedReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
 import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import Loading from '../../components/loading/loading'
 import ReviewSummary from '../../components/reviewSummary/reviewSummary'
@@ -19,7 +19,7 @@ import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/booking.selectors'
 import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
-import { initializeTripDates } from '../../store/features/reservationSlice/reservation.thunks'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
 
 
 
@@ -43,7 +43,7 @@ const HotelCheckout = () => {
     const selectedRoom = useAppSelector( selectChosenRoom )
     const isLoadingHotel = useAppSelector( selectHotelsLoadingState )
     const isLoadingRoom = useAppSelector( selectRoomsLoadingState )
-    const reservationDetails = useAppSelector( selectIntendedReservationDetails )
+    const reservationDetails = useAppSelector( selectReservationDetails )
     const authenticatedUser = useAppSelector( selectCurrentUser )
     const isSubmittingBooking = useAppSelector( selectIsSubmittingBooking )
 
@@ -79,14 +79,21 @@ const HotelCheckout = () => {
 
 
     useEffect(() => {
-        if( reservationDetails.intendedStartDate && reservationDetails.intendedEndDate ) {
+        if( reservationDetails.startDate && reservationDetails.endDate ) {
             return
         }
 
         dispatch(initializeTripDates())
 
-    }, [ dispatch, reservationDetails.intendedStartDate, reservationDetails.intendedEndDate ])
+    }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
+
+
+    useEffect(() => {
+        dispatch(initializeAdultGuests())
+        dispatch(initializeChildGuests())
+        dispatch(initializeRooms())
+    },[])
 
 
     const handleSubmitBooking = async (e: React.SubmitEvent) => {
@@ -98,21 +105,6 @@ const HotelCheckout = () => {
                 return 
             }
 
-            // const bookingFormData: BookingFormData = {
-            //     firstName, 
-            //     lastName,
-            //     email, 
-            //     countryCode,
-            //     phoneNumber,
-            //     cardHolderName,
-            //     cardNumber,
-            //     expiryDate,
-            //     securityCode,
-            //     specialRequests,
-            //     couponCode
-            // }
-
-
             const bookingPayload: Booking = {
                 userId: authenticatedUser.id,
                 userEmail: email,
@@ -121,12 +113,12 @@ const HotelCheckout = () => {
                 hotelCoverImage: selectedHotel!.coverImageURL,
                 roomId: selectedRoom!.id,
                 roomType: selectedRoom!.roomType,
-                startDate: reservationDetails.intendedStartDate!,
-                endDate: reservationDetails.intendedEndDate!,
-                numberOfNights: calculateNumberOfNights(reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )!,
-                numberOfAdults: reservationDetails.intendedAdultTravellers,
-                numberOfChildren: reservationDetails.intendedChildTravellers,
-                numberOfRooms: reservationDetails.intendedNumberOfRooms,
+                startDate: reservationDetails.startDate!,
+                endDate: reservationDetails.endDate!,
+                numberOfNights: calculateNumberOfNights(reservationDetails.startDate, reservationDetails.endDate )!,
+                numberOfAdults: reservationDetails.adultGuests,
+                numberOfChildren: reservationDetails.childGuests,
+                numberOfRooms: reservationDetails.numberOfRooms,
                 pricePerNight: selectedRoom!.price,
                 totalPrice: selectedRoom!.price,
                 currency: 'GHS',
@@ -135,9 +127,12 @@ const HotelCheckout = () => {
             }
 
 
+
+
             // initiate payment flow
 
             await dispatch(addNewBooking(bookingPayload)).unwrap()
+            alert("You're all booked! 🎉 Your reservation has been confirmed.")
             navigate("/my-bookings")
 
         }
@@ -171,27 +166,27 @@ const HotelCheckout = () => {
                             <p className={ styles.nameRequirement }>Guest names must match the valid ID which will be used at check-in.</p>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                                <input id="firstName" name="firstName" type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                                <input id="lastName" name="lastName" type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
+                                <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
+                                    <input id="countryCode" name="countryCode" type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
+                                    <input id="phoneNumber" name="phoneNumber" type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
                                 </div>
                             </article>
 
@@ -205,22 +200,22 @@ const HotelCheckout = () => {
                             <h3>Payment details</h3>
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
+                                <input id="cardHolderName" name="cardHolderName" type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
                             </article>
 
 
                             <article className={ styles.inputContainer }>
-                                <input type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
+                                <input id="cardNumber" name="cardNumber" type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
                             </article>
 
 
                             <article className={ styles.inputContainerFlex }>
                                 <div className={ styles.phoneRegionContainer }>
-                                    <input type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
+                                    <input id="expiryDate" name="expiryDate" type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
                                 </div>
 
                                 <div className={ styles.phoneNumberContainer }>
-                                    <input type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
+                                    <input id="securityCode" name="securityCode" type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
                                 </div>
                             </article>
 
@@ -234,7 +229,7 @@ const HotelCheckout = () => {
                             <article className={ styles.inputContainer }>
                                 <h3>Special requests (optional)</h3>
                                 <p>The property will do its best, but cannot guarantee to fulfill all requests.</p>
-                                <textarea placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
+                                <textarea id="specialRequests" name="specialRequests" placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
                             </article>
 
 
@@ -248,7 +243,7 @@ const HotelCheckout = () => {
                                 { showCouponForm &&
                                     <div className={ styles.couponControls }>
                                         <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>
-                                        <input type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
+                                        <input id="couponCode" name="couponCode" type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
                                         <button type="button">Apply</button>
                                     </div>
                                 }
@@ -289,9 +284,9 @@ const HotelCheckout = () => {
                             <h3>{ selectedHotel?.hotelName }</h3>
                             <div className={ styles.roomDetail }>
                                 <p className={ styles.roomTypeText }>{ selectedRoom?.roomType }</p> |
-                                <p>{ reservationDetails.intendedAdultTravellers } adult(s)</p> |
-                                <p>{ reservationDetails.intendedChildTravellers } children</p> |
-                                <p>{ reservationDetails.intendedNumberOfRooms } room(s)</p>
+                                <p>{ reservationDetails.adultGuests } adult(s)</p> |
+                                <p>{ reservationDetails.childGuests } children</p> |
+                                <p>{ reservationDetails.numberOfRooms } room(s)</p>
                             </div>
                         </div>
 
@@ -306,7 +301,7 @@ const HotelCheckout = () => {
 
                         <div className={ styles.lengthOfStay }>
                             <p className={ styles.tripDuration }>
-                                {formatTripDatesAndCalculateNumberOfNights( reservationDetails.intendedStartDate, reservationDetails.intendedEndDate )}
+                                {formatTripDatesAndCalculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )}
                             </p>
                         </div>
 

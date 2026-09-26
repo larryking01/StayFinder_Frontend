@@ -67,24 +67,24 @@ const Register = () => {
                 <form onSubmit={ handleRegister }>
                     <div className={ styles.nameContainer }>
                         <div className={ styles.inputContainer }>
-                            <input type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                            <input id="firstName" name="firstName" type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
                         </div>
 
                         <div className={ styles.inputContainer }>
-                            <input type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                            <input id="lastName" name="lastName" type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
                         </div>
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
+                        <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
+                        <input id="password" name="password" type="password" placeholder='Password' required onChange={(e) => setPassword(e.target.value)} value={ password } />
                     </div>
 
                     <div className={ styles.inputContainer }>
-                        <input type="password" placeholder='Confirm password' required onChange={(e) => setConfirmPassword(e.target.value)} value={ confirmPassword } />
+                        <input id="confirmPassword" name="confirmPassword" type="password" placeholder='Confirm password' required onChange={(e) => setConfirmPassword(e.target.value)} value={ confirmPassword } />
                     </div>
 
                     <div className={ styles.inputContainer }>

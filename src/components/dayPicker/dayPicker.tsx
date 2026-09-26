@@ -5,11 +5,14 @@ import type { DateRange } from '@daypicker/react'
 import '@daypicker/react/style.css'
 import './dayPicker.scss'   // override some default daypicker styling.
 import useMediaQuery from '../../hooks/useMediaQuery'
-import { setIntendedStartDate, setIntendedEndDate } from '../../store/features/reservationSlice/reservation.slice'
+import { setStartDate, setEndDate } from '../../store/features/reservationSlice/reservation.slice'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { selectIntendedStartDate, selectIntendedEndDate } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectStartDate, selectEndDate } from '../../store/features/reservationSlice/reservation.selectors'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
-import { storeIntendedTripDates } from '../../utils/persistReservationDetails'
+
+
+
+
 
 
 
@@ -23,15 +26,14 @@ const DayPickerComponent = () => {
     const [ selectedDate, setSelectedDate ] = useState<DateRange | undefined>()
     const isMobile = useMediaQuery("(max-width: 973px)")
     const dispatch = useAppDispatch()
-    const intendedStartDate = useAppSelector( selectIntendedStartDate )
-    const intendedEndDate = useAppSelector( selectIntendedEndDate )
+    const startDate = useAppSelector( selectStartDate )
+    const endDate = useAppSelector( selectEndDate )
 
 
     const handleSelectedDate = (value: DateRange | undefined) => {
         setSelectedDate( value )
-        dispatch(setIntendedStartDate( value?.from ))
-        dispatch(setIntendedEndDate(value?.to))
-        storeIntendedTripDates(value?.from, value?.to)
+        dispatch(setStartDate( value?.from ))
+        dispatch(setEndDate(value?.to))
     }   
 
 
@@ -51,7 +53,7 @@ const DayPickerComponent = () => {
                 navLayout="around"
                 numberOfMonths={ isMobile ? 1 : 2 }
                 captionLayout="label"
-                footer={renderedTripDates( intendedStartDate, intendedEndDate )}
+                footer={renderedTripDates( startDate, endDate )}
             />
         </main>
     )

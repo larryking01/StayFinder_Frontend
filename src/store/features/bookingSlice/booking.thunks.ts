@@ -1,7 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { Booking } from "../../../types/booking.model";
-import { publicAxios } from "../../../api/axios.public.instance";
+import { authenticatedAxios } from "../../../api/axios.auth.instance";
 import { isAxiosError } from "axios";
+
+
 
 
 
@@ -12,7 +14,7 @@ export const addNewBooking = createAsyncThunk('bookings/addNewBooking', async (b
     const endpoint = '/bookings/add-new'
 
     try {
-        let response = await publicAxios.post(endpoint, bookingPayload)
+        let response = await authenticatedAxios.post(endpoint, bookingPayload)
         return response.data.data[0]
     }
     catch( error ) {
@@ -32,10 +34,10 @@ export const addNewBooking = createAsyncThunk('bookings/addNewBooking', async (b
 
 
 export const fetchUserBookings = createAsyncThunk('bookings/fetchUserBookings', async (userId: string, { rejectWithValue }) => {
-    const endpoint = `/bookings/find-by-user/:${ userId }`
+    const endpoint = `/bookings/find-by-user/${ userId }`
 
     try {
-        let response = await publicAxios.get(endpoint)
+        let response = await authenticatedAxios.get(endpoint)
         return response.data.data
     }
     catch( error ) {
@@ -58,7 +60,7 @@ export const fetchBookingById = createAsyncThunk('bookings/fetchBookingById', as
     const endpoint = `/bookings/find-by-id/:${ bookingId }`
 
     try {
-        let response = await publicAxios.get(endpoint)
+        let response = await authenticatedAxios.get(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -81,7 +83,7 @@ export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (b
     const endpoint = `/bookings/cancel/:${ bookingId }`
 
     try {
-        let response = await publicAxios.patch(endpoint)
+        let response = await authenticatedAxios.patch(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -104,7 +106,7 @@ export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (b
     const endpoint = `/bookings/delete/:${ bookingId }`
 
     try {
-        let response = await publicAxios.delete(endpoint)
+        let response = await authenticatedAxios.delete(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -127,7 +129,7 @@ export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', 
     const endpoint = `/bookings/delete-all/:${ userId }`
 
     try {
-        let response = await publicAxios.delete(endpoint)
+        let response = await authenticatedAxios.delete(endpoint)
         return response.data.data
     }
     catch( error ) {
