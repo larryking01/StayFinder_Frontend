@@ -6,6 +6,9 @@ import { CircleX, Trash, BadgeQuestionMark }  from 'lucide-react'
 
 
 
+
+
+
 export const bookingDialogOptions: BookingDialogOption[] = [
     {
         name: 'Cancel booking',
