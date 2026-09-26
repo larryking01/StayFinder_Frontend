@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react'
 import { CircleCheck, CircleX, CircleDashed, EllipsisVertical } from 'lucide-react'
 import type { BookingCardProps } from '../../types/componentProps/bookingCardProps'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
+import { bookingDialogOptions } from '../../data/bookingDialog'
+
+
 
 
 
@@ -17,6 +20,9 @@ const BookingCard = ({ booking }: BookingCardProps) => {
 
 
     const [ bookingStatusText, setBookingStatusText ] = useState<string>('Booking Pending')
+    const [ isBookingDialogOpen, setIsBookingDialogOpen ] = useState<boolean>(false)
+
+
 
 
     useEffect(() => {
@@ -68,10 +74,29 @@ const BookingCard = ({ booking }: BookingCardProps) => {
 
                     <div className={ styles.pricingInfoAndCTA }>
                        <h3>{ booking.currency } { booking.totalPrice }</h3>
-                       <div className={ styles.ellipsisIconContainer }>
+                       <div className={ styles.ellipsisIconContainer } onClick={() => setIsBookingDialogOpen(!isBookingDialogOpen)}>
                             <EllipsisVertical />
                        </div>
                     </div>
+
+
+                    {
+                        isBookingDialogOpen && 
+                            <div className={ styles.bookingCard__dialog }>
+                                {
+                                    bookingDialogOptions.map(option => {
+                                        let Icon = option.icon 
+
+                                        return (
+                                            <div className={ styles.dialogItem } key={ option.name } onClick={() => setIsBookingDialogOpen( false )}>
+                                                <Icon  />
+                                                <p>{ option.name }</p>
+                                            </div>
+                                        )
+                                    })
+                                }
+                            </div>
+                    }
                 </article>
             </section>
         </main>

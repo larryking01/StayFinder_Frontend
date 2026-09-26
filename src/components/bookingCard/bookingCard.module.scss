@@ -17,6 +17,7 @@
 
 
         .bookingItem {
+            position: relative;
             @include element-border;
             @include element-border-radius;
             @include box-shadow;
@@ -184,6 +185,68 @@
                     }
                 }
 
+            }
+        }
+    }
+
+
+
+    &__dialog {
+        background-color: var(--ui-element-bg);
+        position: absolute;
+        right: 1rem;
+        top: 5rem;
+        width: 15rem;
+        height: auto;
+        padding: 0.5rem;
+        z-index: 9999;
+        @include element-border-radius;
+        @include box-shadow;
+
+
+        @include mini-mobile {
+            top: 18rem !important;
+            left: 1rem !important;
+        }
+
+
+        @include mobile {
+            top: 19rem !important;
+            left: 1rem !important;
+        }
+
+
+        @include tablet {
+            top: 4rem;
+            right: 1rem;
+        }
+
+
+
+        .dialogItem {
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+            cursor: pointer;
+
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+
+            &:hover {
+                background-color: var(--white);
+            }
+
+
+
+            p {
+                align-self: center;
+                @include font-regular('Poppins');
+                font-size: 0.9rem;
             }
         }
     }
