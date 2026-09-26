@@ -88,11 +88,7 @@ const BookingCard = ({ booking }: BookingCardProps) => {
     const handleDialogItemClicked = (option: BookingDialogOption, booking: Booking) => {
         setIsBookingDialogOpen( false )
 
-        if(option.name === 'View booking') {
-            // call view booking
-            return
-        }
-        else if(option.name === 'Cancel booking') {
+        if(option.name === 'Cancel booking') {
             handleCancelBooking(booking)
             return
         }

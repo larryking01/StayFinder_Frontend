@@ -83,11 +83,12 @@
 
 
     &__manageAccountDialog {
+        // background-color: var(--popover-bg);
+        background-color: var(--white);
         position: fixed;
         top: 75px;
         right: 30px;
         z-index: 1000;
-        background-color: var(--popover-bg);
         width: 14rem;
         height: auto;
         @include element-border-radius;
@@ -96,16 +97,24 @@
 
 
         .manageAccountItem {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--ui-element-bg);
             display: flex;
             justify-content: flex-start;
             gap: 1rem;
-            padding: 1rem;
-            margin: 0.2rem;
             cursor: pointer;
+            transition: backgroundColor 0.3s ease;
+
+
+
+            &:last-child {
+                margin-bottom: 0;
+                border-bottom: none;
+            }
 
 
             &:hover {
-                background-color: white;
+                background-color: var(--ui-element-bg);
             }
 
 

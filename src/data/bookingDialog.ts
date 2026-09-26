@@ -1,5 +1,5 @@
 import type { BookingDialogOption } from "../types/booking.dialog.options.model"
-import { Info, CircleX, Trash, BadgeQuestionMark }  from 'lucide-react'
+import { CircleX, Trash, BadgeQuestionMark }  from 'lucide-react'
 
 
 
@@ -7,10 +7,6 @@ import { Info, CircleX, Trash, BadgeQuestionMark }  from 'lucide-react'
 
 
 export const bookingDialogOptions: BookingDialogOption[] = [
-    {
-        name: 'View booking',
-        icon: Info
-    },
     {
         name: 'Cancel booking',
         icon: CircleX
