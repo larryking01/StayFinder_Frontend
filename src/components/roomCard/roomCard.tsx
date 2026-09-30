@@ -92,7 +92,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
                     <p className={ styles.priceIndicator }>$181</p>
                 </div>
 
-                <div className={ styles.pricingItem }>
+                {/* <div className={ styles.pricingItem }>
                     <p className={ styles.flexParagraph }>15% VAT</p>
                     <p className={ styles.priceIndicator }>$181</p>
                 </div>
@@ -105,7 +105,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
                 <div className={ styles.pricingItem }>
                     <p className={ styles.flexParagraph }>2.5% GETFUND</p>
                     <p className={ styles.priceIndicator }>$181</p>
-                </div>
+                </div> */}
 
 
 
@@ -118,7 +118,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
                 </div> */}
 
                 <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>Total</p>
+                    <p className={ styles.flexParagraph }>Total (incl. taxes)</p>
                     <p className={ styles.priceTotal }>$3500</p>
                 </div>
 

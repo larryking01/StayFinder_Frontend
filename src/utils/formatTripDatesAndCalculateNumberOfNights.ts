@@ -12,7 +12,7 @@ export const formatTripDatesAndCalculateNumberOfNights = (startDate: Date | unde
 
     const formattedTripDates = formatTripDates(startDate, endDate)
     const numberOfNights = calculateNumberOfNights(startDate, endDate)
-    const tripDatesAndNumberOfNights = `${ formattedTripDates } (${ numberOfNights } days)`
+    const tripDatesAndNumberOfNights = `${ formattedTripDates } (${ numberOfNights } nights)`
 
     return tripDatesAndNumberOfNights
 }
