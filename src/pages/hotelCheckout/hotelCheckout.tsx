@@ -387,22 +387,22 @@ const HotelCheckout = () => {
                             <p>Taxes & fees</p>
                         </div>
 
-                        <div className={ styles.priceItem }>
+                        <div className={ styles.taxItem }>
                             <p>15% VAT</p>
                             <p>${ totalBookingFee.vat }</p>
                         </div>
 
-                        <div className={ styles.priceItem }>
+                        <div className={ styles.taxItem }>
                             <p>2.5% NHIL</p>
                             <p>${ totalBookingFee.nhil }</p>
                         </div>
 
-                        <div className={ styles.priceItem }>
+                        <div className={ styles.taxItem }>
                             <p>2.5% GETFUND</p>
                             <p>${ totalBookingFee.nhil }</p>
                         </div>
 
-                        <div className={ styles.priceItem }>
+                        <div className={ styles.taxItem }>
                             <p>Total Tax</p>
                             <p>${ totalBookingFee.totalTax }</p>
                         </div>

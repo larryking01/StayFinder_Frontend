@@ -400,6 +400,14 @@
                     .total {
                         @include font-sub-title('Poppins');
                     }
+                    
+                }
+
+
+                .taxItem {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
                 }
 
 

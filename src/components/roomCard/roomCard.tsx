@@ -34,6 +34,9 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
     const [ totalBookingFee, setTotalBookingFee ] = useState<BookingTotalWithTax>({ vat: 0, nhil: 0, getFundLevy: 0, totalBeforeTax: 0, totalTax: 0, total: 0 })
     
 
+
+
+    // Updates the number of nights text on room card based on the selected start and end dates.
     useEffect(() => {
         let numberOfNights = calculateNumberOfNights( startDate, endDate )
 
@@ -51,11 +54,12 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
     }, [ startDate, endDate ])
 
 
-
+    // Recalculates the total booking fee, including taxes, whenever the selected dates or number of rooms changes.
     useEffect(() => {
         const numberOfNights = calculateNumberOfNights( startDate, endDate )
 
         if(!numberOfNights) {
+            console.log("number of nights = ", numberOfNights)
             // invalid booking dates
             return
         }
@@ -63,6 +67,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
         setTotalBookingFee(calculateBookingTotalWithTax( roomItem.price, numberOfNights, numberOfRooms ))
 
     }, [ startDate, endDate, numberOfRooms ])
+
 
 
     const navigateToCheckout = () => {
@@ -129,12 +134,12 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
                         <span>x</span>
                         <span>{ calculateNumberOfNights( startDate, endDate) } { numbeOfNightsText  }</span>
                     </p>
-                    <p className={ styles.priceIndicator }>${ totalBookingFee.totalBeforeTax }</p>
+                    <p className={ styles.priceIndicator }>GHS { totalBookingFee.totalBeforeTax }</p>
                 </div>
 
                 <div className={ styles.pricingItem }>
                     <p className={ styles.flexParagraph }>Total (incl. taxes)</p>
-                    <p className={ styles.priceTotal }>${ totalBookingFee.total }</p>
+                    <p className={ styles.priceTotal }>GHS { totalBookingFee.total }</p>
                 </div>
 
                 <div className={ styles.pricingItem }>

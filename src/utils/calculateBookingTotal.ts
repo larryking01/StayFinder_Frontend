@@ -1,9 +1,14 @@
 import type { BookingTotalWithTax } from "../types/bookingTotal.model"
 
-export const calculateBookingTotal = ( pricePerNight: number, numberOfNights: number, numberOfRooms: number ) => {
-    return pricePerNight * numberOfNights * numberOfRooms
-}
 
+
+
+
+
+
+export const calculateBookingTotal = ( pricePerNight: number, numberOfNights: number, numberOfRooms: number ) => {
+  return pricePerNight * numberOfNights * numberOfRooms
+}
 
 
 export const calculateBookingTotalWithTax = ( pricePerNight: number, numberOfNights: number, numberOfRooms: number ) => {
