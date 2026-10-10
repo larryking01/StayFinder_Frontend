@@ -99,6 +99,7 @@ const HotelCheckout = () => {
         dispatch(initializeAdultGuests())
         dispatch(initializeChildGuests())
         dispatch(initializeRooms())
+
     },[])
 
 
@@ -129,7 +130,7 @@ const HotelCheckout = () => {
 
         setTotalBookingFee(calculateBookingTotalWithTax( selectedRoom?.price!, numberOfNights, numberOfRooms ))
 
-    }, [ reservationDetails.startDate, reservationDetails.endDate, numberOfRooms ])
+    }, [ reservationDetails.startDate, reservationDetails.endDate, numberOfRooms, selectedRoom ])
 
 
 

@@ -6,14 +6,13 @@ import cover1 from '../../assets/images/hero_2.jpg'
 import { CircleSmall } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { setSelectedRoom } from '../../store/features/roomsSlice/rooms.slice'
-import { selectStartDate, selectEndDate, selectNumberOfRooms } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectStartDate, selectEndDate, selectNumberOfRooms, selectAdultGuests, selectChildGuests } from '../../store/features/reservationSlice/reservation.selectors'
 import { formatNumberOfRoomsText } from '../../utils/formatNumberOfRoomsText'
 import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
 import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
 
-
-
+import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms, storeSearchDestination } from '../../utils/persistReservationDetails'
 
 
 
@@ -30,6 +29,8 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
     const startDate = useAppSelector( selectStartDate )
     const endDate = useAppSelector( selectEndDate )
     const numberOfRooms = useAppSelector( selectNumberOfRooms )
+    const adultGuests = useAppSelector( selectAdultGuests )
+    const childGuests = useAppSelector( selectChildGuests )
     const [ numbeOfNightsText, setNumberOfNightsText ] = useState('nights')
     const [ totalBookingFee, setTotalBookingFee ] = useState<BookingTotalWithTax>({ vat: 0, nhil: 0, getFundLevy: 0, totalBeforeTax: 0, totalTax: 0, total: 0 })
     
@@ -59,7 +60,6 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
         const numberOfNights = calculateNumberOfNights( startDate, endDate )
 
         if(!numberOfNights) {
-            console.log("number of nights = ", numberOfNights)
             // invalid booking dates
             return
         }
@@ -67,6 +67,17 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
         setTotalBookingFee(calculateBookingTotalWithTax( roomItem.price, numberOfNights, numberOfRooms ))
 
     }, [ startDate, endDate, numberOfRooms ])
+
+
+
+    // persist reservation details in local storage
+    const persistReservationDetails = () => {
+        storeTripDates( startDate, endDate )
+        storeNumberOfAdultGuests( adultGuests )
+        storeNumberOfChildGuests( childGuests )
+        storeNumberOfRooms( numberOfRooms )
+        // storeSearchDestination( searchDestination )
+    }
 
 
 
@@ -85,6 +96,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
             return
         }
 
+        persistReservationDetails();
         navigate(`/checkout/${ roomItem.hotelName }/${ roomItem.hotelId }/${ roomItem.id }`)
     }
 
@@ -127,7 +139,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
             
 
             <section className={ styles.roomInfo }>
-                <h3>Pricing ~ GHS { roomItem.price } per night</h3>
+                <h3>Pricing - GHS { roomItem.price } per night</h3>
                 <div className={ styles.pricingItem }>
                     <p className={ styles.flexParagraph }>
                         <span>{ formatNumberOfRoomsText( numberOfRooms ) }</span>
