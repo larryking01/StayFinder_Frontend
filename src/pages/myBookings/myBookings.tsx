@@ -29,7 +29,7 @@ const MyBookings = () => {
 
 
 
-
+    // Fetches the authenticated user's bookings if a user is logged in.
     useEffect(() => {
         if(!authenticatedUser) return 
         dispatch(fetchUserBookings( authenticatedUser.id ))

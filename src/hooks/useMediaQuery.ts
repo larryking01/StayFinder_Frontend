@@ -15,6 +15,7 @@ const useMediaQuery = (query: string) => {
     const [ matches, setMatches ] = useState<boolean>(() => window.matchMedia(query).matches)
 
 
+    // Tracks changes to the specified media query and updates the matching state whenever the screen size or device conditions change, removing the event listener during cleanup.
     useEffect(() => {
         // get the media query list object
         const mediaQuery = window.matchMedia(query) 
@@ -33,7 +34,6 @@ const useMediaQuery = (query: string) => {
         }
 
     }, [ query ])
-
 
     // return final value of mobile status, true or false
     return matches

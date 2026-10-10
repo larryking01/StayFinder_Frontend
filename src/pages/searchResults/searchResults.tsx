@@ -32,7 +32,7 @@ const SearchResults = () => {
     const matchingHotels = useAppSelector(state => selectHotelsBySearchQuery(state, destination as string))
 
 
-
+    // Fetches the hotel listings if no matching hotels are available.
     useEffect(() => {
         if(matchingHotels.length === 0) {
             dispatch(fetchHotels())

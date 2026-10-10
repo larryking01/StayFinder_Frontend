@@ -31,7 +31,7 @@ const BookingCard = ({ booking }: BookingCardProps) => {
 
 
 
-
+    // Updates the booking status text based on the current booking status.
     useEffect(() => {
         if(booking.status === 'confirmed') {
             setBookingStatusText('Booking confirmed') 

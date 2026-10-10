@@ -68,6 +68,7 @@ const HotelCheckout = () => {
 
 
 
+    // Fetches the selected hotel's details by ID if no hotel is currently selected.
     useEffect(() => {
         if(!selectedHotel) {
             dispatch(fetchSelectedHotelById( hotelId as string ))
@@ -76,6 +77,7 @@ const HotelCheckout = () => {
     },[ dispatch, selectedHotel, hotelId ])
 
 
+    // Fetches the selected room's details by ID if no room is currently selected.
     useEffect(() => {
         if(!selectedRoom) {
             dispatch(fetchRoomById( roomId as string ))
@@ -84,6 +86,7 @@ const HotelCheckout = () => {
     }, [dispatch, roomId, selectedRoom])
 
 
+    // Initializes the trip dates in the Redux store if either the start date or end date is missing.
     useEffect(() => {
         if( reservationDetails.startDate && reservationDetails.endDate ) {
             return
@@ -94,7 +97,7 @@ const HotelCheckout = () => {
     }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
 
-
+    // Initializes the adult guest count, child guest count, and room count in the Redux store when the component mounts.
     useEffect(() => {
         dispatch(initializeAdultGuests())
         dispatch(initializeChildGuests())
@@ -103,6 +106,7 @@ const HotelCheckout = () => {
     },[])
 
 
+    // Updates the night label to singular when the selected trip dates span exactly one night.
     useEffect(() => {
         let numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
 
@@ -120,6 +124,7 @@ const HotelCheckout = () => {
     }, [ reservationDetails.startDate, reservationDetails.endDate ])
 
 
+    // Recalculates the total booking fee, including taxes, whenever the trip dates, number of rooms, or selected room changes, skipping the calculation if the booking dates are invalid.
     useEffect(() => {
         const numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
 
