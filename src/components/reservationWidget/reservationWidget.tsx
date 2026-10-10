@@ -77,6 +77,7 @@ const ReservationWidget = () => {
     }, [ dispatch, startDate, endDate ])
 
 
+    // Initializes the search destination, adult guests, child guests, and room count in the Redux store when the component mounts.
     useEffect(() => {
         dispatch(initializeSearchDestination())
         dispatch(initializeAdultGuests())

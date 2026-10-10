@@ -8,7 +8,7 @@ import { selectChosenHotel, selectHotelsLoadingState } from '../../store/feature
 import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.thunks'
 import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
 import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
-import { selectReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectNumberOfRooms, selectReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
 import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import Loading from '../../components/loading/loading'
 import ReviewSummary from '../../components/reviewSummary/reviewSummary'
@@ -20,7 +20,9 @@ import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/boo
 import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
 import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
-
+import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
+import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
+import { formatNumberOfRoomsText } from '../../utils/formatNumberOfRoomsText'
 
 
 
@@ -46,6 +48,10 @@ const HotelCheckout = () => {
     const reservationDetails = useAppSelector( selectReservationDetails )
     const authenticatedUser = useAppSelector( selectCurrentUser )
     const isSubmittingBooking = useAppSelector( selectIsSubmittingBooking )
+    const numberOfRooms = useAppSelector( selectNumberOfRooms )
+    const [ totalBookingFee, setTotalBookingFee ] = useState<BookingTotalWithTax>({ vat: 0, nhil: 0, getFundLevy: 0, totalBeforeTax: 0, totalTax: 0, total: 0 })
+    const [ numbeOfNightsText, setNumberOfNightsText ] = useState('nights')
+
 
     // booking form data
     const [ firstName, setFirstName ] = useState<string>('')
@@ -62,6 +68,7 @@ const HotelCheckout = () => {
 
 
 
+    // Fetches the selected hotel's details by ID if no hotel is currently selected.
     useEffect(() => {
         if(!selectedHotel) {
             dispatch(fetchSelectedHotelById( hotelId as string ))
@@ -70,6 +77,7 @@ const HotelCheckout = () => {
     },[ dispatch, selectedHotel, hotelId ])
 
 
+    // Fetches the selected room's details by ID if no room is currently selected.
     useEffect(() => {
         if(!selectedRoom) {
             dispatch(fetchRoomById( roomId as string ))
@@ -78,6 +86,7 @@ const HotelCheckout = () => {
     }, [dispatch, roomId, selectedRoom])
 
 
+    // Initializes the trip dates in the Redux store if either the start date or end date is missing.
     useEffect(() => {
         if( reservationDetails.startDate && reservationDetails.endDate ) {
             return
@@ -88,12 +97,46 @@ const HotelCheckout = () => {
     }, [ dispatch, reservationDetails.startDate, reservationDetails.endDate ])
 
 
-
+    // Initializes the adult guest count, child guest count, and room count in the Redux store when the component mounts.
     useEffect(() => {
         dispatch(initializeAdultGuests())
         dispatch(initializeChildGuests())
         dispatch(initializeRooms())
+
     },[])
+
+
+    // Updates the night label to singular when the selected trip dates span exactly one night.
+    useEffect(() => {
+        let numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
+
+        if(!numberOfNights) {
+           return
+        } 
+        else if(numberOfNights > 1 || numberOfNights === 0) {
+            return
+        }
+        else {
+            setNumberOfNightsText('night')
+            return
+        }
+
+    }, [ reservationDetails.startDate, reservationDetails.endDate ])
+
+
+    // Recalculates the total booking fee, including taxes, whenever the trip dates, number of rooms, or selected room changes, skipping the calculation if the booking dates are invalid.
+    useEffect(() => {
+        const numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
+
+        if(!numberOfNights) {
+            // invalid booking dates
+            return
+        }
+
+        setTotalBookingFee(calculateBookingTotalWithTax( selectedRoom?.price!, numberOfNights, numberOfRooms ))
+
+    }, [ reservationDetails.startDate, reservationDetails.endDate, numberOfRooms, selectedRoom ])
+
 
 
     const handleSubmitBooking = async (e: React.SubmitEvent) => {
@@ -336,18 +379,44 @@ const HotelCheckout = () => {
                         <h3>Price details</h3>
 
                         <div className={ styles.priceItem }>
-                            <p>1 night x 1 room x $115.74</p>
-                            <p>$115.74</p>
+                            <p className={ styles.bookingSummary }>
+                                <span>${ selectedRoom?.price }</span>
+                                <span>x</span>
+                                <span>{ formatNumberOfRoomsText( numberOfRooms )}</span>
+                                <span>x</span>
+                                <span>{ calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate)} { numbeOfNightsText }</span>
+                            </p>
+                            <p>${ totalBookingFee.totalBeforeTax }</p>
                         </div>
 
                         <div className={ styles.priceItem }>
                             <p>Taxes & fees</p>
-                            <p>$26.16</p>
                         </div>
 
+                        <div className={ styles.taxItem }>
+                            <p>15% VAT</p>
+                            <p>${ totalBookingFee.vat }</p>
+                        </div>
+
+                        <div className={ styles.taxItem }>
+                            <p>2.5% NHIL</p>
+                            <p>${ totalBookingFee.nhil }</p>
+                        </div>
+
+                        <div className={ styles.taxItem }>
+                            <p>2.5% GETFUND</p>
+                            <p>${ totalBookingFee.nhil }</p>
+                        </div>
+
+                        <div className={ styles.taxItem }>
+                            <p>Total Tax</p>
+                            <p>${ totalBookingFee.totalTax }</p>
+                        </div>
+                        
+
                         <div className={ styles.priceItem }>
-                            <p className={ styles.total }>Total</p>
-                            <p className={ styles.total }>$26.16</p>
+                            <p className={ styles.total }>SUM Total</p>
+                            <p className={ styles.total }>${ totalBookingFee.total }</p>
                         </div>
 
                         <div className={ styles.priceItem }>

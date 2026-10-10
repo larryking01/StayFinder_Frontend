@@ -15,15 +15,14 @@ const ScrollToTop = () => {
     const [ showScrollToTop, setShowScrollToTop ] = useState( false )
 
 
+    // Toggles the visibility of the scroll-to-top button based on the current scroll position and removes the scroll event listener during cleanup.    
     useEffect(() => {
-
         const handleScroll = () => {
             const scrollThreshold = 800 
             setShowScrollToTop( window.scrollY > scrollThreshold )
         }
 
         window.addEventListener('scroll', handleScroll)
-
 
         // effect cleanup
         return () => {

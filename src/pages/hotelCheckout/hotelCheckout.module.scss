@@ -392,9 +392,22 @@
                     }
 
 
+                    .bookingSummary {
+                        display: flex;
+                        gap: 0.5rem;
+                    }
+
                     .total {
                         @include font-sub-title('Poppins');
                     }
+                    
+                }
+
+
+                .taxItem {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
                 }
 
 

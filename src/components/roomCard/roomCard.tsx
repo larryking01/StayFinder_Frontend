@@ -1,15 +1,18 @@
 import styles from './roomCard.module.scss'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { RoomCardProp } from '../../types/componentProps/roomCardProps'
 import cover1 from '../../assets/images/hero_2.jpg'
 import { CircleSmall } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { setSelectedRoom } from '../../store/features/roomsSlice/rooms.slice'
-import { selectStartDate, selectEndDate } from '../../store/features/reservationSlice/reservation.selectors'
+import { selectStartDate, selectEndDate, selectNumberOfRooms, selectAdultGuests, selectChildGuests } from '../../store/features/reservationSlice/reservation.selectors'
+import { formatNumberOfRoomsText } from '../../utils/formatNumberOfRoomsText'
+import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
+import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
+import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
 
-
-
-
+import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms } from '../../utils/persistReservationDetails'
 
 
 
@@ -25,11 +28,60 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
     const dispatch = useAppDispatch()
     const startDate = useAppSelector( selectStartDate )
     const endDate = useAppSelector( selectEndDate )
+    const numberOfRooms = useAppSelector( selectNumberOfRooms )
+    const adultGuests = useAppSelector( selectAdultGuests )
+    const childGuests = useAppSelector( selectChildGuests )
+    const [ numbeOfNightsText, setNumberOfNightsText ] = useState('nights')
+    const [ totalBookingFee, setTotalBookingFee ] = useState<BookingTotalWithTax>({ vat: 0, nhil: 0, getFundLevy: 0, totalBeforeTax: 0, totalTax: 0, total: 0 })
     
 
 
-    const navigateToCheckout = () => {
 
+    // Updates the number of nights text on room card based on the selected start and end dates.
+    useEffect(() => {
+        let numberOfNights = calculateNumberOfNights( startDate, endDate )
+
+        if(!numberOfNights) {
+           return
+        } 
+        else if(numberOfNights > 1 || numberOfNights === 0) {
+            return
+        }
+        else {
+            setNumberOfNightsText('night')
+            return
+        }
+
+    }, [ startDate, endDate ])
+
+
+    // Recalculates the total booking fee, including taxes, whenever the selected dates or number of rooms changes.
+    useEffect(() => {
+        const numberOfNights = calculateNumberOfNights( startDate, endDate )
+
+        if(!numberOfNights) {
+            // invalid booking dates
+            return
+        }
+
+        setTotalBookingFee(calculateBookingTotalWithTax( roomItem.price, numberOfNights, numberOfRooms ))
+
+    }, [ startDate, endDate, numberOfRooms ])
+
+
+
+    // persist reservation details in local storage
+    const persistReservationDetails = () => {
+        storeTripDates( startDate, endDate )
+        storeNumberOfAdultGuests( adultGuests )
+        storeNumberOfChildGuests( childGuests )
+        storeNumberOfRooms( numberOfRooms )
+        // storeSearchDestination( searchDestination )
+    }
+
+
+
+    const navigateToCheckout = () => {
 
         dispatch(setSelectedRoom( roomItem ))
 
@@ -44,6 +96,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
             return
         }
 
+        persistReservationDetails();
         navigate(`/checkout/${ roomItem.hotelName }/${ roomItem.hotelId }/${ roomItem.id }`)
     }
 
@@ -86,40 +139,19 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
             
 
             <section className={ styles.roomInfo }>
-                <h3>Pricing ~ GHS { roomItem.price } per night</h3>
+                <h3>Pricing - GHS { roomItem.price } per night</h3>
                 <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>1 room × 16 nights</p>
-                    <p className={ styles.priceIndicator }>$181</p>
+                    <p className={ styles.flexParagraph }>
+                        <span>{ formatNumberOfRoomsText( numberOfRooms ) }</span>
+                        <span>x</span>
+                        <span>{ calculateNumberOfNights( startDate, endDate) } { numbeOfNightsText  }</span>
+                    </p>
+                    <p className={ styles.priceIndicator }>GHS { totalBookingFee.totalBeforeTax }</p>
                 </div>
 
                 <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>15% VAT</p>
-                    <p className={ styles.priceIndicator }>$181</p>
-                </div>
-
-                <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>2.5% NHIL</p>
-                    <p className={ styles.priceIndicator }>$181</p>
-                </div>
-
-                <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>2.5% GETFUND</p>
-                    <p className={ styles.priceIndicator }>$181</p>
-                </div>
-
-
-
-                {/* <div className={ styles.extraItem }>
-                    <div className={ styles.extraSelection }>
-                        <input type='checkbox' />
-                        <p className={ styles.flexParagraph }>No Extras</p>
-                    </div>
-                    <p className={ styles.priceIndicator }>+ $0</p>
-                </div> */}
-
-                <div className={ styles.pricingItem }>
-                    <p className={ styles.flexParagraph }>Total</p>
-                    <p className={ styles.priceTotal }>$3500</p>
+                    <p className={ styles.flexParagraph }>Total (incl. taxes)</p>
+                    <p className={ styles.priceTotal }>GHS { totalBookingFee.total }</p>
                 </div>
 
                 <div className={ styles.pricingItem }>

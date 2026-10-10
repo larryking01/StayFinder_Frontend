@@ -1,24 +1,16 @@
 export const calculateNumberOfNights = (startDate: Date | undefined, endDate: Date | undefined) => {
     if(!startDate || !endDate ) {
-        return
+        return 0
     }
 
-
-    // let nightText = 'nights'
     const millisecondsPerDay = 1000 * 60 * 60 * 24 
     const differenceInMilliseconds = endDate.getTime() - startDate.getTime()
 
-    // guard against case where end date comes before the start date
-    if( differenceInMilliseconds < 0 ) {
-        return -1
+    // Ensure end date is later than start date, rejecting same-day and earlier end dates.
+    if( differenceInMilliseconds <= 0 ) {
+        return 0
     }
 
     const numberOfNights = differenceInMilliseconds / millisecondsPerDay
-
-    // if( numberOfNights === 1 ) {
-    //     nightText = 'night'
-    // }
-
-    // let numberOfNightsText = `${ numberOfNights } ${ nightText }`
     return numberOfNights
 }

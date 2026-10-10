@@ -44,7 +44,7 @@ const HotelInfo = () => {
 
 
 
-
+    // Fetches the selected hotel's details by ID if no hotel is currently selected.
     useEffect(() => {
         if(!selectedHotel) {
             dispatch(fetchSelectedHotelById( hotelId as string ))
@@ -53,7 +53,7 @@ const HotelInfo = () => {
     },[ dispatch, selectedHotel, hotelId ])
 
 
-
+    // Fetches the selected hotel's available rooms and reviews whenever the selected hotel changes.
     useEffect(() => {
         if (selectedHotel) {
             dispatch(fetchRoomsByHotelId(selectedHotel.id))

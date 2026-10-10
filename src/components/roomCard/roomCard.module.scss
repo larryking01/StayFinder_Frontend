@@ -92,27 +92,6 @@
         }
 
 
-        .extraItem {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-
-
-            .extraSelection {
-                display: flex;
-                justify-content: flex-start;
-                gap: 0.5rem;
-
-
-                input {
-                    @include checkBox-default(0.9rem, 0.9rem);
-                    align-self: center;
-                }
-            }
-
-        }
-
-
         .pricingItem {
             display: flex;
             justify-content: space-between;
