@@ -12,7 +12,7 @@ import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
 import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
 
-import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms, storeSearchDestination } from '../../utils/persistReservationDetails'
+import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms } from '../../utils/persistReservationDetails'
 
 
 
