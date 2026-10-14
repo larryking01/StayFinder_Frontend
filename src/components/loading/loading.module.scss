@@ -16,7 +16,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    @include modal-bg;
+    @include loading-bg;
 
 
 
@@ -28,23 +28,21 @@
     margin-bottom: 2rem;
 
 
-    .pulseDiv--blue {
-        @include pulseDiv(var(--alert-blue-primary))
-    }
+        .pulseDiv--blue {
+            @include pulseDiv(var(--alert-blue-primary))
+        }
 
-    .pulseDiv--red {
-        @include pulseDiv(var(--alert-red-primary))
-    }
+        .pulseDiv--red {
+            @include pulseDiv(var(--alert-red-primary))
+        }
 
-    .pulseDiv--green {
-        @include pulseDiv(var(--alert-green-primary))
-    }
+        .pulseDiv--green {
+            @include pulseDiv(var(--alert-green-primary))
+        }
 
-    .pulseDiv--yellow {
-        @include pulseDiv(var(--brand-accent))
-    }
-
-
+        .pulseDiv--yellow {
+            @include pulseDiv(var(--brand-accent))
+        }
     }
 
 
