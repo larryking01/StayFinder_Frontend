@@ -13,7 +13,7 @@ import type { LoadingProp } from '../../types/componentProps/loading.props'
 
 
 
-const Loading = ({ description }: LoadingProp) => {
+const Loading = ({ description = "Just a moment! We're getting things ready for you..." }: LoadingProp) => {
 
 
     

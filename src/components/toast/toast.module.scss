@@ -18,7 +18,7 @@
     top: 2rem;
     right: 1rem;
     transform: translateX(110%);   // ensure the toast starts offscreen right
-    animation: toastDisplay 5s ease forwards;
+    animation: toastDisplay 8s ease forwards;
 
 
     @keyframes toastDisplay {
@@ -108,7 +108,7 @@
 
 
             @include mini-mobile {
-                font-size: 1rem;
+                font-size: 0.7rem;
             }
         }
 
@@ -116,7 +116,7 @@
             @include font-regular('Poppins');
 
             @include mini-mobile {
-                font-size: 0.85rem;
+                font-size: 0.5rem;
             }
         }
     }

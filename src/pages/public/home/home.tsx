@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../../hooks/useStore'
 import { selectAllHotels, selectHotelsLoadingState, selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
 import { fetchHotels } from '../../../store/features/hotelSlice/hotel.thunks'
 import { useEffect } from 'react'
+import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
 import HotelCard from '../../../components/hotelCard/hotelCard'
@@ -37,7 +38,14 @@ const Home = () => {
                 await dispatch(fetchHotels()).unwrap()
             }
             catch(error) {
-                alert(error)
+                // alert(error)
+                dispatch(showToast({
+                    type: 'error',
+                    title: 'Failed to load hotels',
+                    description: 'We could not load hotels at this moment. Please try again later'
+                }))
+                console.error("Sorry, error fetching hotels, ", error)
+
             }
         }
         loadHotels()
@@ -74,7 +82,14 @@ const Home = () => {
 
                 <article className={ styles.mainContent }>
                     <section className={ styles.marginBottom }>
-                        <h3 className={ styles.titleText }>Get away for a while</h3>
+                        <h3 className={ styles.titleText } onClick={() => {
+                            console.log("get away clicked");
+                            dispatch(showToast({
+                                type: 'error',
+                                title: 'Error',
+                                description: 'Could not fetch hotels'
+                            }))
+                        }}>Get away for a while</h3>
                         <p className={ styles.regularText }>Whether for business, vacation or pleasure, { appName } can help you find the best hotel for your needs right here.</p>
                     </section>
 

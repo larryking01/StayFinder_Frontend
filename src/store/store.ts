@@ -5,6 +5,10 @@ import reservationReducer from './features/reservationSlice/reservation.slice'
 import roomsReducer from './features/roomsSlice/rooms.slice'
 import bookingReducer from './features/bookingSlice/booking.slice'
 import userReducer from './features/userSlice/user.slice'
+import toastReducer from './features/toastSlice/toast.slice'
+
+
+
 
 
 
@@ -16,7 +20,8 @@ export const store = configureStore({
         reservation: reservationReducer,
         rooms: roomsReducer,
         bookings: bookingReducer,
-        user: userReducer
+        user: userReducer,
+        toast: toastReducer
     }
 })
 

@@ -4,6 +4,8 @@ import { useEffect } from 'react'
 import { onAuthStateChange } from './services/supabase/supabaseAuthService'
 import { setAuthenticatedUser, clearAuthenticatedUser } from './store/features/userSlice/user.slice'
 import { initializeAuth } from './store/features/userSlice/user.thunks'
+import { useAppDispatch, useAppSelector } from './hooks/useStore'
+import { getToastVisibility } from './store/features/toastSlice/toast.selectors'
 import Layout from './layouts/layout/layout'
 import Home from './pages/public/home/home'
 import HotelInfo from './pages/public/hotelInfo/hotelInfo'
@@ -19,7 +21,7 @@ import SearchResults from './pages/public/searchResults/searchResults'
 import ListHotel from './pages/client/listHotel/listHotel'
 import AuthLayout from './layouts/authLayout/authLayout'
 import ProtectedRoutesLayout from './layouts/protectedRoutes/protectedRoutes'
-import { useAppDispatch } from './hooks/useStore'
+import Toast from './components/toast/toast'
 
 
 
@@ -35,6 +37,7 @@ import { useAppDispatch } from './hooks/useStore'
 function App() {
 
   const dispatch = useAppDispatch() 
+  const toastVisible = useAppSelector( getToastVisibility )
 
 
   // What is the authentication state when the application first loads?
@@ -66,6 +69,8 @@ function App() {
 
   return (
     <Router>
+      { toastVisible && <Toast /> }
+
       <Routes>
         {/* public routes */}
         <Route path='/' element={ <Layout /> }>
