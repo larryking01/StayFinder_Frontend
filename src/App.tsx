@@ -70,7 +70,6 @@ function App() {
         {/* public routes */}
         <Route path='/' element={ <Layout /> }>
           <Route index element={ <Home /> } />
-          <Route path='home' element={ <Home /> } />
           <Route path=':hotelName/:hotelId' element={ <HotelInfo /> } />
           <Route path='search-results' element={ <SearchResults /> } />
           <Route path="checkout/:hotelName/:hotelId/:roomId" element={ <HotelCheckout /> } /> 

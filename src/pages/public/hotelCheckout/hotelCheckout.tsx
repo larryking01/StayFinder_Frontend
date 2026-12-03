@@ -190,7 +190,7 @@ const HotelCheckout = () => {
 
     if( isLoadingHotel || isLoadingRoom ) {
         return (
-            <Loading />
+            <Loading description='Preparing your booking details...' />
         )
     }
 

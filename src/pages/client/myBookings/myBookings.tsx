@@ -40,7 +40,7 @@ const MyBookings = () => {
 
     if( isLoading ) {
         return (
-            <Loading />
+            <Loading description='Loading your reservations...' />
         )
     }
 

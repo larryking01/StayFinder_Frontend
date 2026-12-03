@@ -73,7 +73,7 @@ const HotelInfo = () => {
 
     if(isLoading) {
         return (
-            <Loading />
+            <Loading description='Getting the details of this hotel...' />
         )
     }
 

@@ -48,7 +48,7 @@ const Home = () => {
 
     if( isLoadingHotels ) {
         return (
-            <Loading />
+            <Loading description='Getting the latest hotel listings....' />
         )
     }
 

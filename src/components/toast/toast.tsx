@@ -9,17 +9,15 @@ import { X, Check } from 'lucide-react'
 
 
 
-const Toast = () => {
 
+
+
+const Toast = () => {
 
     let type = "success"
 
-
-
     return (
         <main className={ `${ styles.toast } ${ styles[`toast--${ type }`]} `}>
-
-
             <section className={ `${ styles.toast__iconWrapper } ${ styles[`toast__iconWrapper--${ type }`]}`}>
                 <Check />
             </section>
