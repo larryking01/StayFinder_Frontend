@@ -1,12 +1,12 @@
 import styles from './login.module.scss'
 import { NavLink, useLocation, useNavigate } from 'react-router';
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
-import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors';
-import { loginUser } from '../../store/features/userSlice/user.thunks';
-import { selectIsAuthenticating } from '../../store/features/userSlice/user.selectors';
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore';
+import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors';
+import { loginUser } from '../../../store/features/userSlice/user.thunks';
+import { selectIsAuthenticating } from '../../../store/features/userSlice/user.selectors';
 import { useState } from 'react'
-import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner';
-
+import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner';
+import { showToast } from '../../../store/features/toastSlice/toast.slice';
 
 
 
@@ -45,7 +45,11 @@ const Login = () => {
             }
         }
         catch(error) {
-            alert("Hmm, we couldn't sign you in. We couldn't verify your email and password. Please check your details and try again.")
+            dispatch(showToast({
+                type: 'error',
+                title: 'Login Failed',
+                description: "Hmm, we couldn't sign you in. We couldn't verify your email and password. Please check your details and try again."
+            }))
         }
     }
 

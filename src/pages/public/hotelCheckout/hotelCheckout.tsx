@@ -3,27 +3,27 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { Check, TrendingUp, X, Info } from 'lucide-react'
 
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore'
-import { selectChosenHotel, selectHotelsLoadingState } from '../../store/features/hotelSlice/hotel.selectors'
-import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.thunks'
-import { fetchRoomById } from '../../store/features/roomsSlice/rooms.thunk'
-import { selectChosenRoom, selectRoomsLoadingState } from '../../store/features/roomsSlice/rooms.selectors'
-import { selectNumberOfRooms, selectReservationDetails } from '../../store/features/reservationSlice/reservation.selectors'
-import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
-import Loading from '../../components/loading/loading'
-import ReviewSummary from '../../components/reviewSummary/reviewSummary'
-import { BookingFlowStepper } from '../../components/bookingFlowStepper/bookingFlowStepper'
-import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
-import type { Booking } from '../../types/booking.model'
-import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
-import { selectIsSubmittingBooking } from '../../store/features/bookingSlice/booking.selectors'
-import { addNewBooking } from '../../store/features/bookingSlice/booking.thunks'
-import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner'
-import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../store/features/reservationSlice/reservation.thunks'
-import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
-import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
-import { formatNumberOfRoomsText } from '../../utils/formatNumberOfRoomsText'
-
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore'
+import { selectChosenHotel, selectHotelsLoadingState } from '../../../store/features/hotelSlice/hotel.selectors'
+import { fetchSelectedHotelById } from '../../../store/features/hotelSlice/hotel.thunks'
+import { fetchRoomById } from '../../../store/features/roomsSlice/rooms.thunk'
+import { selectChosenRoom, selectRoomsLoadingState } from '../../../store/features/roomsSlice/rooms.selectors'
+import { selectNumberOfRooms, selectReservationDetails } from '../../../store/features/reservationSlice/reservation.selectors'
+import { selectCurrentUser } from '../../../store/features/userSlice/user.selectors'
+import Loading from '../../../components/loading/loading'
+import ReviewSummary from '../../../components/reviewSummary/reviewSummary'
+import { BookingFlowStepper } from '../../../components/bookingFlowStepper/bookingFlowStepper'
+import { formatTripDatesAndCalculateNumberOfNights } from '../../../utils/formatTripDatesAndCalculateNumberOfNights'
+import type { Booking } from '../../../types/booking.model'
+import { calculateNumberOfNights } from '../../../utils/calculateNumberOfNights'
+import { selectIsSubmittingBooking } from '../../../store/features/bookingSlice/booking.selectors'
+import { addNewBooking } from '../../../store/features/bookingSlice/booking.thunks'
+import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner'
+import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../../store/features/reservationSlice/reservation.thunks'
+import { calculateBookingTotalWithTax } from '../../../utils/calculateBookingTotal'
+import type { BookingTotalWithTax } from '../../../types/bookingTotal.model'
+import { formatNumberOfRoomsText } from '../../../utils/formatNumberOfRoomsText'
+import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 
 
@@ -144,7 +144,11 @@ const HotelCheckout = () => {
             e.preventDefault()
 
             if(!authenticatedUser) {
-                alert("Almost there!, Please log in to continue with your booking. Once you're signed in, you'll be able to complete your reservation.")
+                dispatch(showToast({
+                    type: 'info',
+                    title: 'Login Required',
+                    description: "Almost there! Please log in to continue with your booking. Once you're signed in, you'll be able to complete your reservation."
+                }))
                 return 
             }
 
@@ -175,12 +179,20 @@ const HotelCheckout = () => {
             // initiate payment flow
 
             await dispatch(addNewBooking(bookingPayload)).unwrap()
-            alert("You're all booked! 🎉 Your reservation has been confirmed.")
+            dispatch(showToast({
+                type: 'success',
+                title: "You're All Booked! 🎉",
+                description: 'Your reservation has been confirmed successfully. We look forward to hosting you!'
+            }))
             navigate("/my-bookings")
 
         }
         catch(error) {
-            alert("Hmm, we couldn't complete your booking at this time.")
+            dispatch(showToast({
+                type: 'error',
+                title: 'Booking Failed',
+                description: "Hmm, we couldn't complete your booking at this time. Please try again in a moment."
+            }))
         }
     }
 
@@ -190,7 +202,7 @@ const HotelCheckout = () => {
 
     if( isLoadingHotel || isLoadingRoom ) {
         return (
-            <Loading />
+            <Loading description='Preparing your booking details...' />
         )
     }
 

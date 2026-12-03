@@ -1,5 +1,5 @@
 import styles from './notFound.module.scss'
-import not_found_img from '../../assets/images/not_found_3.png'
+import not_found_img from '../../../assets/images/not_found_3.png'
 
 
 

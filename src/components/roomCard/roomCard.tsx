@@ -13,6 +13,10 @@ import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
 import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
 
 import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms } from '../../utils/persistReservationDetails'
+import { showToast } from '../../store/features/toastSlice/toast.slice'
+
+
+
 
 
 
@@ -88,7 +92,11 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
         // check if user has selected trip dates before navigating to checkout.
         if(!startDate || !endDate || startDate.getTime() === endDate.getTime()) 
         {
-            alert("Please select your start and end dates to continue.")
+            dispatch(showToast({
+                type: 'info',
+                title: 'Travel Dates Required',
+                description: 'Please select your check-in and check-out dates to continue.'
+            }))
             window.scrollTo({
                 top: 0,
                 behavior: 'smooth'

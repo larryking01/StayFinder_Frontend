@@ -1,15 +1,16 @@
 import styles from './home.module.scss'
-import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { selectAllHotels, selectHotelsLoadingState, selectAppName } from '../../store/features/hotelSlice/hotel.selectors'
-import { fetchHotels } from '../../store/features/hotelSlice/hotel.thunks'
+import { useAppDispatch, useAppSelector } from '../../../hooks/useStore'
+import { selectAllHotels, selectHotelsLoadingState, selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
+import { fetchHotels } from '../../../store/features/hotelSlice/hotel.thunks'
 import { useEffect } from 'react'
+import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
-import ReservationWidget from '../../components/reservationWidget/reservationWidget'
-import HotelCard from '../../components/hotelCard/hotelCard'
-import TrendingDestination from '../../components/trendingDestination/trendingDestination'
-import Loading from '../../components/loading/loading'
-import { whoAreWeImages } from '../../data/whoAreWe'
-import { partnerIcons } from '../../data/partnerIcons'
+import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
+import HotelCard from '../../../components/hotelCard/hotelCard'
+import TrendingDestination from '../../../components/trendingDestination/trendingDestination'
+import Loading from '../../../components/loading/loading'
+import { whoAreWeImages } from '../../../data/whoAreWe'
+import { partnerIcons } from '../../../data/partnerIcons'
 
 
 
@@ -37,7 +38,11 @@ const Home = () => {
                 await dispatch(fetchHotels()).unwrap()
             }
             catch(error) {
-                alert(error)
+                dispatch(showToast({
+                    type: 'error',
+                    title: 'Failed to load hotels',
+                    description: 'We could not load hotels at this moment. Please try again later'
+                }))
             }
         }
         loadHotels()
@@ -48,7 +53,7 @@ const Home = () => {
 
     if( isLoadingHotels ) {
         return (
-            <Loading />
+            <Loading description='Getting the latest hotel listings....' />
         )
     }
 

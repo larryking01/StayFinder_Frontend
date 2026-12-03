@@ -27,7 +27,7 @@ const ProtectedRoutesLayout = () => {
     // return loading if supabase has not finished checking whether a user session exists or not
     if(!authInitialized) {
         return (
-            <Loading />
+            <Loading description="Verifying your sign-in status..." />
         )
     }
 

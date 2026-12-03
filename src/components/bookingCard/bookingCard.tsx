@@ -6,10 +6,10 @@ import type { BookingCardProps } from '../../types/componentProps/bookingCardPro
 import { formatTripDatesAndCalculateNumberOfNights } from '../../utils/formatTripDatesAndCalculateNumberOfNights'
 import { bookingDialogOptions } from '../../data/bookingDialog'
 import { useAppDispatch } from '../../hooks/useStore'
+import { showToast } from '../../store/features/toastSlice/toast.slice'
 import { cancelBooking, deleteBooking } from '../../store/features/bookingSlice/booking.thunks'
 import type { BookingDialogOption } from '../../types/booking.dialog.options.model'
 import type { Booking } from '../../types/booking.model'
-
 
 
 
@@ -50,20 +50,31 @@ const BookingCard = ({ booking }: BookingCardProps) => {
     const handleCancelBooking = async (booking: Booking) => {
         try {
             if(booking.status === 'cancelled') {
-                alert("Booking is already cancelled")
+                dispatch(showToast({
+                    type: 'info',
+                    title: 'Already Cancelled',
+                    description: 'This booking has already been cancelled.'
+                }))
                 return
             }
 
             if(booking.status === 'completed') {
-                alert("You cannot cancel a completed stay")
+                dispatch(showToast({
+                    type: 'info',
+                    title: 'Stay Completed',
+                    description: 'This stay is already completed and can no longer be cancelled.'
+                }))
                 return
             }
 
             await dispatch(cancelBooking(booking.id as string)).unwrap()
-            alert("Booking cancelled successfully.....")
         }
         catch(error) {
-            alert("We could not cancel your booking at this time.")
+            dispatch(showToast({
+                type: 'error',
+                title: 'Cancellation Failed',
+                description: "We couldn't cancel your booking. Please try again in a moment."
+            }))
         }
     }
 
@@ -72,15 +83,27 @@ const BookingCard = ({ booking }: BookingCardProps) => {
         try {
             if(booking.status === 'cancelled' || booking.status === 'completed') {
                 await dispatch(deleteBooking(booking.id as string)).unwrap()
-                alert("Booking deleted successfully.....")
+                dispatch(showToast({
+                    type: 'success',
+                    title: 'Booking Deleted',
+                    description: 'Your booking has been successfully removed.'
+                }))
             }
             else {
-                alert("You need to cancel a booking before you can delete it")
+                dispatch(showToast({
+                    type: 'info',
+                    title: 'Cancellation Required',
+                    description: 'Please cancel this booking before attempting to delete it.'
+                }))
                 return
             }
         }
         catch(error) {
-            alert("We could not delete your booking at this time.")
+            dispatch(showToast({
+                type: 'error',
+                title: 'Deletion Failed',
+                description: "We couldn't delete your booking. Please try again in a moment."
+            }))
         }
     }
 

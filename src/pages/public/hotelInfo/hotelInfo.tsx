@@ -1,22 +1,22 @@
 import styles from './hotelInfo.module.scss'
 import { MapPin, CircleSmall, Info } from 'lucide-react'
 import { useParams } from 'react-router'
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore'
-import { fetchSelectedHotelById } from '../../store/features/hotelSlice/hotel.thunks'
-import { selectChosenHotel, selectHotelsLoadingState } from '../../store/features/hotelSlice/hotel.selectors'
-import { fetchHotelReviewsById } from '../../store/features/reviewSlice/review.thunk'
-import { selectHotelReviews } from '../../store/features/reviewSlice/review.selectors'
-import { fetchRoomsByHotelId } from '../../store/features/roomsSlice/rooms.thunk'
-import { selectRooms } from '../../store/features/roomsSlice/rooms.selectors'
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore'
+import { fetchSelectedHotelById } from '../../../store/features/hotelSlice/hotel.thunks'
+import { selectChosenHotel, selectHotelsLoadingState } from '../../../store/features/hotelSlice/hotel.selectors'
+import { fetchHotelReviewsById } from '../../../store/features/reviewSlice/review.thunk'
+import { selectHotelReviews } from '../../../store/features/reviewSlice/review.selectors'
+import { fetchRoomsByHotelId } from '../../../store/features/roomsSlice/rooms.thunk'
+import { selectRooms } from '../../../store/features/roomsSlice/rooms.selectors'
 import { useEffect, useRef } from 'react'
 
-import { paymentOptions } from '../../data/paymentOptions'
-import ReviewCard from '../../components/reviewCard/reviewCard'
-import ReviewSummary from '../../components/reviewSummary/reviewSummary'
-import Loading from '../../components/loading/loading'
-import Empty from '../../components/empty/empty'
-import RoomCard from '../../components/roomCard/roomCard'
-import ReservationWidget from '../../components/reservationWidget/reservationWidget'
+import { paymentOptions } from '../../../data/paymentOptions'
+import ReviewCard from '../../../components/reviewCard/reviewCard'
+import ReviewSummary from '../../../components/reviewSummary/reviewSummary'
+import Loading from '../../../components/loading/loading'
+import Empty from '../../../components/empty/empty'
+import RoomCard from '../../../components/roomCard/roomCard'
+import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
 
 
 
@@ -73,7 +73,7 @@ const HotelInfo = () => {
 
     if(isLoading) {
         return (
-            <Loading />
+            <Loading description='Getting the details of this hotel...' />
         )
     }
 

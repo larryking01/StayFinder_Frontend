@@ -1,4 +1,5 @@
 import styles from './loading.module.scss'
+import type { LoadingProp } from '../../types/componentProps/loading.props'
 
 
 
@@ -10,7 +11,9 @@ import styles from './loading.module.scss'
 
 
 
-const Loading = () => {
+
+
+const Loading = ({ description = "Just a moment! We're getting things ready for you..." }: LoadingProp) => {
 
 
     
@@ -27,9 +30,9 @@ const Loading = () => {
                         <div className={ styles['pulseDiv--yellow'] }></div>
                 </section>
 
-                {/* <section className={ styles.loading__description }>
-                    <p>loading...</p>
-                </section> */}
+                <section className={ styles.loading__description }>
+                    <p>{ description }</p>
+                </section>
             </article>
         </main>
     )

@@ -1,12 +1,12 @@
 import styles from './myBookings.module.scss'
-import BookingCard from '../../components/bookingCard/bookingCard'
-import Empty from '../../components/empty/empty'
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore'
+import BookingCard from '../../../components/bookingCard/bookingCard'
+import Empty from '../../../components/empty/empty'
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore'
 import { useEffect } from 'react'
-import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
-import { fetchUserBookings } from '../../store/features/bookingSlice/booking.thunks'
-import { selectUserBookings, selectIsLoadingBookings } from '../../store/features/bookingSlice/booking.selectors'
-import Loading from '../../components/loading/loading'
+import { selectCurrentUser } from '../../../store/features/userSlice/user.selectors'
+import { fetchUserBookings } from '../../../store/features/bookingSlice/booking.thunks'
+import { selectUserBookings, selectIsLoadingBookings } from '../../../store/features/bookingSlice/booking.selectors'
+import Loading from '../../../components/loading/loading'
 
 
 
@@ -40,7 +40,7 @@ const MyBookings = () => {
 
     if( isLoading ) {
         return (
-            <Loading />
+            <Loading description='Loading your reservations...' />
         )
     }
 

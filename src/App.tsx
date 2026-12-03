@@ -4,22 +4,24 @@ import { useEffect } from 'react'
 import { onAuthStateChange } from './services/supabase/supabaseAuthService'
 import { setAuthenticatedUser, clearAuthenticatedUser } from './store/features/userSlice/user.slice'
 import { initializeAuth } from './store/features/userSlice/user.thunks'
+import { useAppDispatch, useAppSelector } from './hooks/useStore'
+import { getToastVisibility } from './store/features/toastSlice/toast.selectors'
 import Layout from './layouts/layout/layout'
-import Home from './pages/home/home'
-import HotelInfo from './pages/hotelInfo/hotelInfo'
-import NotFound from './pages/notFound/notFound'
-import HotelCheckout from './pages/hotelCheckout/hotelCheckout'
-import AboutUs from './pages/aboutUs/aboutUs'
-import Register from './pages/register/register'
-import Login from './pages/login/login'
-import Support from './pages/support/support'
-import MyBookings from './pages/myBookings/myBookings'
-import Favourites from './pages/favouriteHotels/favouriteHotels'
-import SearchResults from './pages/searchResults/searchResults'
-import ListHotel from './pages/listHotel/listHotel'
+import Home from './pages/public/home/home'
+import HotelInfo from './pages/public/hotelInfo/hotelInfo'
+import NotFound from './pages/public/notFound/notFound'
+import HotelCheckout from './pages/public/hotelCheckout/hotelCheckout'
+import AboutUs from './pages/public/aboutUs/aboutUs'
+import Register from './pages/public/register/register'
+import Login from './pages/public/login/login'
+import Support from './pages/public/support/support'
+import MyBookings from './pages/client/myBookings/myBookings'
+import Favourites from './pages/client/favouriteHotels/favouriteHotels'
+import SearchResults from './pages/public/searchResults/searchResults'
+import ListHotel from './pages/client/listHotel/listHotel'
 import AuthLayout from './layouts/authLayout/authLayout'
 import ProtectedRoutesLayout from './layouts/protectedRoutes/protectedRoutes'
-import { useAppDispatch } from './hooks/useStore'
+import Toast from './components/toast/toast'
 
 
 
@@ -35,6 +37,7 @@ import { useAppDispatch } from './hooks/useStore'
 function App() {
 
   const dispatch = useAppDispatch() 
+  const toastVisible = useAppSelector( getToastVisibility )
 
 
   // What is the authentication state when the application first loads?
@@ -66,11 +69,12 @@ function App() {
 
   return (
     <Router>
+      { toastVisible && <Toast /> }
+
       <Routes>
         {/* public routes */}
         <Route path='/' element={ <Layout /> }>
           <Route index element={ <Home /> } />
-          <Route path='home' element={ <Home /> } />
           <Route path=':hotelName/:hotelId' element={ <HotelInfo /> } />
           <Route path='search-results' element={ <SearchResults /> } />
           <Route path="checkout/:hotelName/:hotelId/:roomId" element={ <HotelCheckout /> } /> 
