@@ -1,6 +1,6 @@
 import styles from './toast.module.scss'
 import { useEffect } from 'react'
-import { X, Check } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { clearToast } from '../../store/features/toastSlice/toast.slice'
 import { getToastTitle, getToastType, getToastDescription } from '../../store/features/toastSlice/toast.selectors'

@@ -44,7 +44,7 @@ const SearchResults = () => {
     
     if(isLoadingHotels) {
         return (
-            <Loading />
+            <Loading description="Finding the perfect stay for you..." />
         )
     }
 
