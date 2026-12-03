@@ -1,11 +1,11 @@
 import styles from './login.module.scss'
 import { NavLink, useLocation, useNavigate } from 'react-router';
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
-import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors';
-import { loginUser } from '../../store/features/userSlice/user.thunks';
-import { selectIsAuthenticating } from '../../store/features/userSlice/user.selectors';
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore';
+import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors';
+import { loginUser } from '../../../store/features/userSlice/user.thunks';
+import { selectIsAuthenticating } from '../../../store/features/userSlice/user.selectors';
 import { useState } from 'react'
-import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner';
+import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner';
 
 
 

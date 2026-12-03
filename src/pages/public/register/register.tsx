@@ -1,12 +1,12 @@
 import styles from './register.module.scss'
 import { NavLink } from 'react-router';
 import { useState } from 'react';
-import { useAppSelector, useAppDispatch } from '../../hooks/useStore';
-import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors';
-import { registerUser } from '../../store/features/userSlice/user.thunks';
-import { selectIsAuthenticating } from '../../store/features/userSlice/user.selectors';
-import type { CreateUserPayload } from '../../types/user.model';
-import LoadingSpinner from '../../components/loadingSpinner/loadingSpinner';
+import { useAppSelector, useAppDispatch } from '../../../hooks/useStore';
+import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors';
+import { registerUser } from '../../../store/features/userSlice/user.thunks';
+import { selectIsAuthenticating } from '../../../store/features/userSlice/user.selectors';
+import type { CreateUserPayload } from '../../../types/user.model';
+import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner';
 
 
 

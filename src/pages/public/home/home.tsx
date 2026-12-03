@@ -1,15 +1,15 @@
 import styles from './home.module.scss'
-import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
-import { selectAllHotels, selectHotelsLoadingState, selectAppName } from '../../store/features/hotelSlice/hotel.selectors'
-import { fetchHotels } from '../../store/features/hotelSlice/hotel.thunks'
+import { useAppDispatch, useAppSelector } from '../../../hooks/useStore'
+import { selectAllHotels, selectHotelsLoadingState, selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
+import { fetchHotels } from '../../../store/features/hotelSlice/hotel.thunks'
 import { useEffect } from 'react'
 
-import ReservationWidget from '../../components/reservationWidget/reservationWidget'
-import HotelCard from '../../components/hotelCard/hotelCard'
-import TrendingDestination from '../../components/trendingDestination/trendingDestination'
-import Loading from '../../components/loading/loading'
-import { whoAreWeImages } from '../../data/whoAreWe'
-import { partnerIcons } from '../../data/partnerIcons'
+import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
+import HotelCard from '../../../components/hotelCard/hotelCard'
+import TrendingDestination from '../../../components/trendingDestination/trendingDestination'
+import Loading from '../../../components/loading/loading'
+import { whoAreWeImages } from '../../../data/whoAreWe'
+import { partnerIcons } from '../../../data/partnerIcons'
 
 
 

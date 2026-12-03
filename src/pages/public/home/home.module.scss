@@ -1,6 +1,6 @@
-@use '../../style/fonts' as *;
-@use '../../style/mixins' as *;
-@use '../../style/breakpoints' as *;
+@use '../../../style/fonts' as *;
+@use '../../../style/mixins' as *;
+@use '../../../style/breakpoints' as *;
 
 
 
@@ -31,7 +31,7 @@
   // element styling
   &__hero {
       height: 27rem;
-      background-image: url('../../assets/images/hero_2.jpg');
+      background-image: url('../../../assets/images/hero_2.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;

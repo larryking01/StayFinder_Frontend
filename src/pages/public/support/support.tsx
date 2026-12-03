@@ -1,6 +1,6 @@
 import styles from './support.module.scss'
 import { Search, ChevronRight } from 'lucide-react'
-import { supportItems } from '../../data/supportItems'
+import { supportItems } from '../../../data/supportItems'
 
 
 
