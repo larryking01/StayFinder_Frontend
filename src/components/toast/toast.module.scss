@@ -8,7 +8,7 @@
 
 
 .toast {
-    width: 30rem;
+    width: 25rem;
     padding: 1rem;
     display: flex;
     justify-content: space-between;
@@ -100,23 +100,32 @@
     }
 
 
+    &__contentContainer {
+        display: flex;
+        gap: 1rem;
+    }
+
+
 
     &__content {
         
         h3 {
             @include font-sub-title('Poppins');
+            font-size: 1rem;
 
 
             @include mini-mobile {
-                font-size: 0.7rem;
+                font-size: 1rem;
             }
         }
 
         p {
             @include font-regular('Poppins');
+            font-size: 0.9rem;
+
 
             @include mini-mobile {
-                font-size: 0.5rem;
+                font-size: 0.85rem;
             }
         }
     }

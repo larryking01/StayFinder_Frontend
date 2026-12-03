@@ -35,9 +35,7 @@ import { storeTripDates,
          storeSearchDestination
         } from '../../utils/persistReservationDetails'
 
-
-
-
+import { showToast } from '../../store/features/toastSlice/toast.slice'
 
 
 
@@ -140,7 +138,11 @@ const ReservationWidget = () => {
         dispatch(closeReservationControls())
 
         if(!searchDestination) {
-            alert("Enter a destination to start searching...")
+            dispatch(showToast({
+                type: 'info',
+                title: 'Destination Required',
+                description: 'Please enter a destination to start your hotel search.'
+            }))
             return
         }
 

@@ -1,9 +1,9 @@
 import styles from './toast.module.scss'
 import { useEffect } from 'react'
 import { X, Check } from 'lucide-react'
-import { useAppDispatch } from '../../hooks/useStore'
+import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { clearToast } from '../../store/features/toastSlice/toast.slice'
-
+import { getToastTitle, getToastType, getToastDescription } from '../../store/features/toastSlice/toast.selectors'
 
 
 
@@ -16,16 +16,23 @@ import { clearToast } from '../../store/features/toastSlice/toast.slice'
 const Toast = () => {
 
     const dispatch = useAppDispatch()
-    let type = "success"
+    const type = useAppSelector( getToastType )
+    const title = useAppSelector( getToastTitle )
+    const description = useAppSelector( getToastDescription)
 
 
 
-    // useEffect(() => {
+    // clear toast after 7 seconds and cleanup after unmount.
+    useEffect(() => {
+        let timeoutId = window.setTimeout(() => {
+            dispatch(clearToast())
+        }, 7000)
 
-    //     return () => {
-    //         dispatch(clearToast())
-    //     }
-    // }, [ ])
+        return () => {
+            window.clearTimeout( timeoutId )
+        }
+
+    }, [dispatch, type, title, description ])
 
 
 
@@ -33,17 +40,22 @@ const Toast = () => {
 
     return (
         <main className={ `${ styles.toast } ${ styles[`toast--${ type }`]} `}>
-            <section className={ `${ styles.toast__iconWrapper } ${ styles[`toast__iconWrapper--${ type }`]}`}>
-                <Check />
+            <section className={styles.toast__contentContainer}>
+                {/* <div className={ `${ styles.toast__iconWrapper } ${ styles[`toast__iconWrapper--${ type }`]}`}>
+                    <Check />
+                </div> */}
+
+                <div className={ styles.toast__content }>
+                    <h3>{ title }</h3>
+                    <p>{ description }</p>
+                </div>
             </section>
 
-            <section className={ styles.toast__content }>
-                <h3>Success</h3>
-                <p>You can access all the files in this folder.</p>
-            </section>
 
-            <section className={ styles.toast__closeWrapper } onClick={() => dispatch(clearToast())}>
-                <X />
+            <section>
+                <div className={ styles.toast__closeWrapper } onClick={() => dispatch(clearToast())}>
+                    <X />
+                </div>
             </section>
         </main>
     )

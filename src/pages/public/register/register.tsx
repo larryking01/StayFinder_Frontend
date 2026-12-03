@@ -7,6 +7,11 @@ import { registerUser } from '../../../store/features/userSlice/user.thunks';
 import { selectIsAuthenticating } from '../../../store/features/userSlice/user.selectors';
 import type { CreateUserPayload } from '../../../types/user.model';
 import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner';
+import { showToast } from '../../../store/features/toastSlice/toast.slice';
+
+
+
+
 
 
 
@@ -46,7 +51,11 @@ const Register = () => {
             await dispatch(registerUser(user)).unwrap()
         }
         catch( error ) {
-            alert("Hmm, we couldn't create your account. Please check your details and try again.")
+            dispatch(showToast({
+                type: 'error',
+                title: 'Registration Failed',
+                description: "Hmm, we couldn't create your account. Please check your details and try again."
+            }))
         }
 
     }
