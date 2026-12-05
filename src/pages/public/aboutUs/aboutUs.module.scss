@@ -1,0 +1,214 @@
+@use '../../../style/fonts' as *;
+@use '../../../style/mixins' as *;
+@use '../../../style/breakpoints' as *;
+
+
+
+
+
+
+.aboutUs {
+    &__hero {
+        min-height: 18rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        background-image: linear-gradient(
+            rgba(15, 118, 110, 0.72),
+            rgba(15, 118, 110, 0.85)
+        ),
+        url('../../../assets/images/hero_1.jpg');
+        background-size: cover;
+        background-position: center;
+
+        h1 {
+            @include font-title('Poppins');
+            color: var(--white);
+            font-size: 2.75rem;
+            margin: 0 0 1rem;
+
+            @include mini-mobile {
+                font-size: 2rem;
+            }
+
+            @include mobile {
+                font-size: 2rem;
+            }
+        }
+    }
+
+    &__heroEyebrow {
+        @include font-small('Poppins');
+        color: var(--brand-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 0.75rem;
+    }
+
+    &__heroLead {
+        @include font-regular('Poppins');
+        color: var(--white);
+        max-width: 36rem;
+        margin: 0;
+        line-height: 1.65;
+        opacity: 0.95;
+    }
+
+    &__content {
+        @include base-padding(4rem);
+
+        @include mini-mobile {
+            @include base-padding(4rem, 2rem);
+        }
+
+        @include mobile {
+            @include base-padding(4rem, 2rem);
+        }
+    }
+
+    &__section {
+        margin-bottom: 3.5rem;
+    }
+
+    &__title {
+        @include font-title('Poppins');
+        color: var(--text-heading);
+        margin: 0 0 1rem;
+    }
+
+    &__body {
+        @include font-regular('Poppins');
+        color: var(--text-primary);
+        line-height: 1.7;
+        margin: 0 0 1rem;
+        max-width: 52rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__valuesGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    &__valueCard {
+        padding: 1.5rem;
+        background-color: var(--card-bg);
+        @include element-border;
+        @include element-border-radius;
+
+        h3 {
+            @include font-sub-title('Poppins');
+            color: var(--text-heading);
+            font-size: 1.05rem;
+            margin: 0.75rem 0 0.5rem;
+        }
+
+        p {
+            @include font-regular('Poppins');
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+    }
+
+    &__valueIcon {
+        color: var(--brand-primary);
+    }
+
+    &__gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+
+        @include mini-mobile {
+            grid-template-columns: 1fr;
+        }
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+
+        @include tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &__galleryImage {
+        width: 100%;
+        height: 12rem;
+        object-fit: cover;
+        @include element-border-radius;
+    }
+
+    &__partners {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+        padding: 2rem;
+        background-color: var(--popover-bg);
+        @include element-border-radius;
+        @include element-border;
+
+        img {
+            max-height: 2.5rem;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(20%);
+            opacity: 0.9;
+        }
+    }
+
+    &__cta {
+        margin-top: 1rem;
+        padding: 2rem;
+        text-align: center;
+        background-color: var(--footer-bg);
+        @include element-border-radius;
+        border: 1px solid var(--border-default);
+    }
+
+    &__ctaActions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+
+    &__btnPrimary {
+        @include button-primary(auto, 3rem);
+        padding: 0 1.75rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__btnSecondary {
+        @include button-secondary(auto, 3rem);
+        padding: 0 1.75rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__contact {
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        margin: 0;
+    }
+}
