@@ -17,7 +17,7 @@ const TrendingDestinationCard = ({ location }: TrendingDestinationProps) => {
 
 
     const navigateToSearchResults = () => {
-        navigate('/searchResults/Holiday Inn Hotel')
+        navigate(`/searchResults/${ location.destination }`)
     }
 
 
