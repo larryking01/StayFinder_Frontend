@@ -15,6 +15,7 @@ import AboutUs from './pages/public/aboutUs/aboutUs'
 import Register from './pages/public/register/register'
 import Login from './pages/public/login/login'
 import Support from './pages/public/support/support'
+import RefundsAndCharges from './pages/public/refundsAndCharges/refundsAndCharges'
 import MyBookings from './pages/client/myBookings/myBookings'
 import Favourites from './pages/client/favouriteHotels/favouriteHotels'
 import SearchResults from './pages/public/searchResults/searchResults'
@@ -75,11 +76,14 @@ function App() {
         {/* public routes */}
         <Route path='/' element={ <Layout /> }>
           <Route index element={ <Home /> } />
-          <Route path=':hotelName/:hotelId' element={ <HotelInfo /> } />
           <Route path='search-results' element={ <SearchResults /> } />
           <Route path="checkout/:hotelName/:hotelId/:roomId" element={ <HotelCheckout /> } /> 
           <Route path="about-us" element={ <AboutUs /> } />
-          <Route path="support" element={ <Support /> } />
+          <Route path="support">
+            <Route index element={ <Support /> } />
+            <Route path="refunds-and-charges" element={ <RefundsAndCharges /> } />
+          </Route>
+          <Route path=':hotelName/:hotelId' element={ <HotelInfo /> } />
         </Route>
 
         {/* protected routes */}

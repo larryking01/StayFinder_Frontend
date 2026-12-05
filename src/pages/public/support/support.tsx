@@ -1,4 +1,5 @@
 import styles from './support.module.scss'
+import { Link } from 'react-router'
 import { Search, ChevronRight } from 'lucide-react'
 import { supportItems } from '../../../data/supportItems'
 
@@ -39,16 +40,22 @@ const Support = () => {
                 <div className={ styles.supportsGrid }>
                     {
                         supportItems.map(item => {
-                            let Icon = item.icon 
+                            const Icon = item.icon
+                            const articlePath = `/support/${ item.articleSlug }`
 
                             return (
-                                <div className={ styles.supportItem } key={ item.name }>
+                                <Link
+                                    to={ articlePath }
+                                    className={ styles.supportItem }
+                                    key={ item.name }
+                                    aria-label={ `Open help article: ${ item.name }` }
+                                >
                                     <div className={ styles.supportNameAndIcon }>
                                         <Icon className={ styles.icon } size={ 22 }/>
                                         <p>{ item.name }</p>
                                     </div>
-                                    <ChevronRight size={ 25 } />
-                                </div>
+                                    <ChevronRight size={ 25 } aria-hidden />
+                                </Link>
                             )
                         })
                     }
