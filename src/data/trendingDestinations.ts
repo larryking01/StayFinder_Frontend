@@ -2,7 +2,7 @@ import type { trendingDestination } from "../types/trending.destination.type"
 import ghanaFlag from '../assets/images/ghanaFlag.png'
 import accra from '../assets/images/accra.jpg'
 import sunyani from '../assets/images/sunyani.jpg'
-import capeCoast from '../assets/images/capeCoast.jpg'
+import capecoast from '../assets/images/capecoast.jpg'
 import tamale from '../assets/images/tamale.jpg'
 import koforidua from '../assets/images/koforidua.jpg'
 import takoradi from '../assets/images/takoradi.jpg'
@@ -26,7 +26,7 @@ export const trendingDestinationsData: trendingDestination[] = [
     },
     {
         destination: 'Cape Coast',
-        image: capeCoast,
+        image: capecoast,
         flag: ghanaFlag
     },
     {
