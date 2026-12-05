@@ -7,11 +7,11 @@ import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
 import HotelCard from '../../../components/hotelCard/hotelCard'
-import TrendingDestination from '../../../components/trendingDestination/trendingDestination'
+import TrendingDestinationCard from '../../../components/trendingDestinationCard/trendingDestinationCard'
 import Loading from '../../../components/loading/loading'
 import { whoAreWeImages } from '../../../data/whoAreWe'
 import { partnerIcons } from '../../../data/partnerIcons'
-
+import { trendingDestinationsData } from '../../../data/trendingDestinations'
 
 
 
@@ -122,11 +122,11 @@ const Home = () => {
                         </p>
 
                         <div className={ styles.trendingGrid }>
-                            <TrendingDestination />
-                            <TrendingDestination />
-                            <TrendingDestination /> 
-                            <TrendingDestination />
-                            <TrendingDestination />
+                            {
+                                trendingDestinationsData.map(destination => (
+                                    <TrendingDestinationCard location={ destination } />
+                                ))
+                            }
                         </div>
                     </section>
 

@@ -143,6 +143,8 @@
                 align-items: center;
                 cursor: pointer;
                 background-color: var(--card-bg);
+                text-decoration: none;
+                color: inherit;
                 @include element-border;
                 @include element-border-radius;
                 @include element-border-transition;

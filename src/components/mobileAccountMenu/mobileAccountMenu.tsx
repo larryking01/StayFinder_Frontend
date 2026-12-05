@@ -6,6 +6,7 @@ import type { MobileNavMenuProps } from '../../types/componentProps/mobileNavMen
 import { useAppSelector, useAppDispatch } from '../../hooks/useStore'
 import { logoutUser } from '../../store/features/userSlice/user.thunks'
 import { selectAppName } from '../../store/features/hotelSlice/hotel.selectors'
+import { selectCurrentUser } from '../../store/features/userSlice/user.selectors'
 import { accountMenuItems } from '../../data/accountMenuItems'
 import UserAvatar from '../userAvatar/userAvatar'
 import { protectedRoutes } from '../../data/protectedRoutes'
@@ -23,6 +24,7 @@ const MobileAccountMenu = ({ toggleVisibility }: MobileNavMenuProps) => {
 
 
     const appName = useAppSelector( selectAppName )
+    const authenticatedUser = useAppSelector( selectCurrentUser )
     const navigate = useNavigate()
     const location = useLocation()
     const dispatch = useAppDispatch()
@@ -61,8 +63,12 @@ const MobileAccountMenu = ({ toggleVisibility }: MobileNavMenuProps) => {
             <article className={ styles.underLine }></article>
 
             <article className={ styles.avatar }>
-                <UserAvatar firstName='Larry' />
-                <p>Larry Williams</p>
+                <UserAvatar firstName={ authenticatedUser?.firstName ?? '' } />
+                <p>
+                    {[authenticatedUser?.firstName, authenticatedUser?.lastName].filter(Boolean).join(' ')
+                        || authenticatedUser?.email
+                        || 'Account'}
+                </p>
             </article>
 
             <article className={ styles.navLinks }>

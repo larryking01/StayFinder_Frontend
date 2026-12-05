@@ -1,1 +1,1 @@
-export const protectedRoutes = ["my-bookings", "list-your-hotel"]
+export const protectedRoutes = ["my-account", "my-bookings", "list-your-hotel", "favourites"]

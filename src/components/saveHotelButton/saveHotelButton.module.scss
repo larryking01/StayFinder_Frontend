@@ -1,0 +1,28 @@
+@use '../../style/mixins' as *;
+@use '../../style/fonts' as *;
+
+.saveHotelButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-default);
+    border-radius: 2rem;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    @include font-small('Poppins');
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+    }
+}
+
+.saveHotelButtonSaved {
+    border-color: var(--brand-primary);
+    background: var(--brand-secondary);
+    color: var(--brand-primary);
+}

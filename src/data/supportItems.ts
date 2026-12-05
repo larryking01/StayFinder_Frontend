@@ -6,7 +6,10 @@ import { CircleUser,
          ShieldCheck,
          BanknoteArrowDown
 } from 'lucide-react'
+
 import type { SupportItem } from '../types/supportItem.model'
+
+
 
 
 
@@ -15,30 +18,37 @@ import type { SupportItem } from '../types/supportItem.model'
 export const supportItems: SupportItem[] = [
     {
         name: 'Refunds & Charges',
-        icon: BanknoteArrowDown
+        icon: BanknoteArrowDown,
+        articleSlug: 'refunds-and-charges',
     },
     {
         name: 'Stays',
-        icon: BedDouble
+        icon: BedDouble,
+        articleSlug: 'stays',
     },
     {
         name: 'Account',
-        icon: CircleUser
+        icon: CircleUser,
+        articleSlug: 'account',
     },
     {
         name: 'Privacy',
-        icon: ShieldBan
+        icon: ShieldBan,
+        articleSlug: 'privacy',
     },
     {
         name: 'Travel Alerts',
-        icon: TriangleAlert
+        icon: TriangleAlert,
+        articleSlug: 'travel-alerts',
     },
     {
         name: 'Security',
-        icon: ShieldCheck
+        icon: ShieldCheck,
+        articleSlug: 'security',
     },
     {
         name: 'Loyalty & Rewards',
-        icon: Coins
+        icon: Coins,
+        articleSlug: 'loyalty-and-rewards',
     }
 ]

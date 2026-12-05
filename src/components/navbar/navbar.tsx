@@ -117,11 +117,11 @@ const Navbar = () => {
                         </NavLink>
                     </li>
 
-                    <li>
+                    {/* <li>
                         <NavLink to="/list-your-hotel" className={ activeRoute === '/list-your-hotel' ? 'nav-link-active' : 'nav-link-default' }>
                             List your hotel
                         </NavLink>
-                    </li>
+                    </li> */}
 
                     <li>
                         <NavLink to="/support" className={ activeRoute === '/support' ? 'nav-link-active' : 'nav-link-default' }>

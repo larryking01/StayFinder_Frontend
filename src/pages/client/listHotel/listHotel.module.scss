@@ -1,0 +1,225 @@
+@use '../../../style/fonts' as *;
+@use '../../../style/mixins' as *;
+@use '../../../style/breakpoints' as *;
+
+
+
+
+.listHotel {
+    @include base-padding(4rem);
+    max-width: 52rem;
+    margin: 0 auto;
+
+    @include mini-mobile {
+        @include base-padding(2rem, 1.25rem);
+    }
+
+    @include mobile {
+        @include base-padding(2rem, 1.25rem);
+    }
+
+    &__header {
+        margin-bottom: 2.5rem;
+
+        h1 {
+            @include font-title('Poppins');
+            color: var(--text-heading);
+            margin: 0 0 0.75rem;
+        }
+
+        p {
+            @include font-regular('Poppins');
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.65;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    &__section {
+        padding: 1.75rem;
+        background-color: var(--card-bg);
+        @include element-border;
+        @include element-border-radius;
+
+        h2 {
+            @include font-sub-title('Poppins');
+            color: var(--brand-primary);
+            margin: 0 0 1.5rem;
+            font-size: 1.15rem;
+        }
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 1rem;
+    }
+
+    &__field {
+        margin-bottom: 1.25rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            @include font-regular('Poppins');
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        input[type='text'],
+        input[type='url'],
+        input[type='email'],
+        input[type='tel'],
+        input[type='number'],
+        input[type='time'],
+        select,
+        textarea {
+            @include text-input-default(100%, auto);
+            @include font-regular('Poppins');
+            min-height: 3rem;
+
+            &:focus {
+                border-color: var(--text-input-focused);
+                outline: none;
+            }
+        }
+
+        textarea {
+            min-height: 6rem;
+            padding-top: 0.75rem;
+            resize: vertical;
+        }
+
+        code {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+    }
+
+    &__label {
+        display: block;
+        margin-bottom: 0.35rem;
+        @include font-regular('Poppins');
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    &__required {
+        color: var(--alert-red-primary);
+    }
+
+    &__hint {
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        margin: 0.35rem 0 0;
+        line-height: 1.5;
+    }
+
+    &__checks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    &__checkLabel {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        @include font-regular('Poppins');
+        color: var(--text-primary);
+
+        input {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var(--brand-primary);
+        }
+    }
+
+    &__fieldset {
+        border: none;
+        margin: 0 0 1.25rem;
+        padding: 0;
+
+        legend {
+            @include font-regular('Poppins');
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+    }
+
+    &__paymentGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+        gap: 0.75rem;
+    }
+
+    &__paymentOption {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.75rem;
+        cursor: pointer;
+        @include element-border;
+        @include element-border-radius;
+        @include font-small('Poppins');
+        text-align: center;
+        transition: border-color 0.2s ease;
+
+        &:has(input:checked) {
+            border-color: var(--brand-primary);
+            background-color: var(--popover-bg);
+        }
+
+        input {
+            accent-color: var(--brand-primary);
+        }
+
+        img {
+            max-height: 1.75rem;
+            width: auto;
+            object-fit: contain;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-bottom: 2rem;
+    }
+
+    &__submit {
+        @include button-primary(auto, 3rem);
+        padding: 0 2rem;
+        opacity: 0.65;
+        cursor: not-allowed;
+
+        &:not(:disabled) {
+            opacity: 1;
+            cursor: pointer;
+        }
+    }
+
+    &__reset {
+        @include button-secondary(auto, 2.75rem);
+        padding: 0 1.5rem;
+        background-color: transparent;
+        border: 1px solid var(--border-default);
+        color: var(--text-primary);
+    }
+}
