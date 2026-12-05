@@ -4,6 +4,17 @@ import { ArrowLeft, Coins } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
 
+
+
+
+
+
+
+
+
+
+
+
 const LoyaltyAndRewards = () => {
 
     const appName = useAppSelector(selectAppName)

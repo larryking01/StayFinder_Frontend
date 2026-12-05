@@ -4,6 +4,18 @@ import { ArrowLeft, ShieldBan } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
 
+
+
+
+
+
+
+
+
+
+
+
+
 const Privacy = () => {
 
     const appName = useAppSelector(selectAppName)

@@ -4,6 +4,18 @@ import { ArrowLeft, TriangleAlert } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
 
+
+
+
+
+
+
+
+
+
+
+
+
 const TravelAlerts = () => {
 
     const appName = useAppSelector(selectAppName)

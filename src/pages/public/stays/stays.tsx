@@ -1,8 +1,13 @@
-import './stays.scss'
+import '../../../style/helpArticle.scss'
 import { Link } from 'react-router'
 import { ArrowLeft, BedDouble } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
+
+
+
+
+
 
 
 
@@ -15,24 +20,24 @@ const Stays = () => {
 
 
     return (
-        <main className="stays">
-            <Link to="/support" className="stays__back">
+        <main className="helpArticle">
+            <Link to="/support" className="helpArticle__back">
                 <ArrowLeft size={20} aria-hidden />
                 Back to Help Centre
             </Link>
 
-            <header className="stays__header">
-                <div className="stays__headerIcon" aria-hidden>
+            <header className="helpArticle__header">
+                <div className="helpArticle__headerIcon" aria-hidden>
                     <BedDouble size={28} />
                 </div>
-                <p className="stays__eyebrow">Help article</p>
+                <p className="helpArticle__eyebrow">Help article</p>
                 <h1>Stays</h1>
-                <p className="stays__lead">
+                <p className="helpArticle__lead">
                     How to search, book, and make the most of your hotel stay with {appName}.
                 </p>
             </header>
 
-            <article className="stays__content">
+            <article className="helpArticle__content">
                 <section>
                     <h2>Finding a place to stay</h2>
                     <p>
@@ -106,7 +111,7 @@ const Stays = () => {
                     </ul>
                 </section>
 
-                <section className="stays__contact">
+                <section className="helpArticle__contact">
                     <h2>Still need help?</h2>
                     <p>
                         Browse more topics in the <Link to="/support">Help Centre</Link> or sign in to view upcoming stays in{' '}

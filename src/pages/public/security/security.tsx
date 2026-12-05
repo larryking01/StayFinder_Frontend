@@ -4,6 +4,21 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const Security = () => {
 
     const appName = useAppSelector(selectAppName)

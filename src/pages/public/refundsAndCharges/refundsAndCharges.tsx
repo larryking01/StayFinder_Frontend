@@ -1,4 +1,4 @@
-import './refundsAndCharges.scss'
+import '../../../style/helpArticle.scss'
 import { Link } from 'react-router'
 import { ArrowLeft, BanknoteArrowDown } from 'lucide-react'
 import { useAppSelector } from '../../../hooks/useStore'
@@ -22,24 +22,24 @@ const RefundsAndCharges = () => {
 
 
     return (
-        <main className="refundsAndCharges">
-            <Link to="/support" className="refundsAndCharges__back">
+        <main className="helpArticle">
+            <Link to="/support" className="helpArticle__back">
                 <ArrowLeft size={20} aria-hidden />
                 Back to Help Centre
             </Link>
 
-            <header className="refundsAndCharges__header">
-                <div className="refundsAndCharges__headerIcon" aria-hidden>
+            <header className="helpArticle__header">
+                <div className="helpArticle__headerIcon" aria-hidden>
                     <BanknoteArrowDown size={28} />
                 </div>
-                <p className="refundsAndCharges__eyebrow">Help article</p>
+                <p className="helpArticle__eyebrow">Help article</p>
                 <h1>Refunds &amp; Charges</h1>
-                <p className="refundsAndCharges__lead">
+                <p className="helpArticle__lead">
                     Understand how payments, taxes, and refunds work when you book through {appName}.
                 </p>
             </header>
 
-            <article className="refundsAndCharges__content">
+            <article className="helpArticle__content">
                 <section>
                     <h2>Overview</h2>
                     <p>
@@ -119,7 +119,7 @@ const RefundsAndCharges = () => {
                     </p>
                 </section>
 
-                <section className="refundsAndCharges__contact">
+                <section className="helpArticle__contact">
                     <h2>Still need help?</h2>
                     <p>
                         Visit <Link to="/support">Help Centre</Link> or review your booking details under{' '}
