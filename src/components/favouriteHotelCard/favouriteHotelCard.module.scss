@@ -1,0 +1,82 @@
+@use '../../style/mixins' as *;
+@use '../../style/fonts' as *;
+
+.favouriteHotelCard {
+    background-color: var(--card-bg);
+    width: 100%;
+    cursor: pointer;
+    @include element-border-radius;
+    @include elevation-shadow;
+    @include element-transform-transition;
+
+    &__coverImage {
+        position: relative;
+        width: 100%;
+        height: 15rem;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-top-left-radius: 0.625rem;
+            border-top-right-radius: 0.625rem;
+            filter: brightness(92%);
+        }
+    }
+
+    &__saveBtn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--brand-primary);
+        cursor: pointer;
+        @include elevation-shadow;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    &__details {
+        padding: 1rem 1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__nameLocation {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        h3 {
+            @include font-sub-title('Poppins');
+            font-size: 1.1rem;
+            color: var(--brand-primary);
+            margin: 0;
+        }
+
+        p {
+            @include font-small('Poppins');
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    }
+
+    &__price {
+        margin: 0;
+        @include font-sub-title('Poppins');
+        font-size: 0.85rem;
+        color: var(--brand-primary);
+    }
+}

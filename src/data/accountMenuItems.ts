@@ -8,7 +8,7 @@ export const accountMenuItems: AccountMenuItem[] = [
     {
         name: "My account",
         icon: UserRound,
-        routePath: "/"
+        routePath: "/my-account"
     },
     {
         name: "Bookings & trips",

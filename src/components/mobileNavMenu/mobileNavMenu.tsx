@@ -1,5 +1,5 @@
 import styles from './mobileNavMenu.module.scss'
-import { X, ArrowLeft, House, Info, ScrollText, UserCog } from 'lucide-react'
+import { X, ArrowLeft, House, Info, UserCog } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 import type { MobileNavMenuProps } from '../../types/componentProps/mobileNavMenuProps'
@@ -48,10 +48,10 @@ const MobileNavMenu = ({ toggleVisibility }: MobileNavMenuProps) => {
                         <p>Home</p>
                     </li>
 
-                    <li onClick={() => navigateToRoute('/list-your-hotel')}>
+                    {/* <li onClick={() => navigateToRoute('/list-your-hotel')}>
                         <ScrollText />
                         <p>List your hotel</p>
-                    </li>
+                    </li> */}
 
                     <li onClick={() => navigateToRoute('/support')}>
                         <UserCog />

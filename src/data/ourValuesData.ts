@@ -4,8 +4,6 @@ import { MapPin, Compass, ShieldCheck, Users } from 'lucide-react'
 
 
 
-
-
 export const ourValuesData = [
     {
         title: 'Curated stays',

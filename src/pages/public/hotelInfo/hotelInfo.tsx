@@ -17,6 +17,7 @@ import Loading from '../../../components/loading/loading'
 import Empty from '../../../components/empty/empty'
 import RoomCard from '../../../components/roomCard/roomCard'
 import ReservationWidget from '../../../components/reservationWidget/reservationWidget'
+import SaveHotelButton from '../../../components/saveHotelButton/saveHotelButton'
 
 
 
@@ -98,6 +99,10 @@ const HotelInfo = () => {
             <section className={ styles.hotelInfo__nameLocationCTA }>
                 <article className={ styles.nameAndCTA }>
                     <h3>{ selectedHotel?.hotelName }</h3>
+                    <SaveHotelButton
+                        hotelId={ selectedHotel.id }
+                        hotelName={ selectedHotel.hotelName }
+                    />
                 </article>
 
                 <article className={ styles.locationDisplay }>

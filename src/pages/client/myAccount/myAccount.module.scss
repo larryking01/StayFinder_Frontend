@@ -1,0 +1,491 @@
+@use '../../../style/fonts' as *;
+@use '../../../style/mixins' as *;
+@use '../../../style/breakpoints' as *;
+
+
+
+
+// Same input treatment as login.module.scss (.inputContainer input)
+.inputContainer {
+    position: relative;
+
+    input {
+        @include text-input-default(100%, 3rem);
+    }
+}
+
+.textareaContainer {
+    textarea {
+        @include text-input-default(100%, auto);
+        min-height: 6rem;
+        padding-top: 0.75rem;
+        resize: vertical;
+    }
+}
+
+.myAccount {
+    @include base-padding(2.5rem 4rem 4rem);
+    max-width: 72rem;
+    margin: 0 auto;
+
+    @include mini-mobile {
+        @include base-padding(1.5rem, 1rem);
+    }
+
+    @include mobile {
+        @include base-padding(1.5rem, 1rem);
+    }
+
+    &__breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        margin: 0 0 1.5rem;
+
+        span:last-child {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+    }
+
+    &__shell {
+        display: grid;
+        grid-template-columns: 16rem minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+
+        @include tablet {
+            grid-template-columns: 1fr;
+        }
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+
+        @include mini-mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__sidebar {
+        background: var(--card-bg);
+        border-radius: 0.75rem;
+        @include elevation-shadow;
+        padding: 1.25rem;
+        position: sticky;
+        top: 1rem;
+    }
+
+    &__sidebarUser {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.5rem 1rem;
+        margin-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-default);
+    }
+
+    &__avatar {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background: var(--brand-primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include font-sub-title('Poppins');
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    &__sidebarName {
+        @include font-regular('Poppins');
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    &__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    &__navItem {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: transparent;
+        text-decoration: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        text-align: left;
+        @include font-regular('Poppins');
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background: var(--popover-bg);
+        }
+    }
+
+    &__navItemActive {
+        background: var(--brand-secondary);
+        color: var(--brand-primary);
+        font-weight: 600;
+
+        &:hover {
+            background: var(--brand-secondary);
+        }
+    }
+
+    &__main {
+        background: var(--card-bg);
+        border-radius: 0.75rem;
+        @include elevation-shadow;
+        padding: 2rem 2.25rem;
+
+        @include mini-mobile {
+            padding: 1.25rem 1rem;
+        }
+    }
+
+    &__mainHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+
+        h1 {
+            @include font-title('Poppins');
+            color: var(--text-primary);
+            font-size: 1.65rem;
+            margin: 0 0 0.35rem;
+            font-weight: 700;
+        }
+
+        p {
+            @include font-regular('Poppins');
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    }
+
+    &__headerAvatar {
+        position: relative;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        background: var(--brand-primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include font-title('Poppins');
+        font-size: 1.5rem;
+        flex-shrink: 0;
+
+        @include mini-mobile {
+            display: none;
+        }
+    }
+
+    &__cameraBtn {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        border: 2px solid var(--white);
+        background: var(--brand-primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    &__photoBlock {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    &__avatarLarge {
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 50%;
+        background: var(--brand-primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include font-title('Poppins');
+        font-size: 2rem;
+    }
+
+    &__changePhotoBtn {
+        @include button-primary(auto, auto);
+        padding: 0.5rem 1.25rem;
+        border-radius: 2rem;
+        font-weight: 600;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+
+            &:hover {
+                opacity: 0.6;
+            }
+        }
+    }
+
+    &__privacyNote {
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin: 0 0 1.75rem;
+
+        strong {
+            color: var(--text-primary);
+        }
+    }
+
+    &__personalForm {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-default);
+    }
+
+    &__rows {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 9rem 1fr auto;
+        gap: 1rem 1.5rem;
+        align-items: start;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border-default);
+
+        @include mini-mobile {
+            grid-template-columns: 1fr;
+            gap: 0.35rem;
+        }
+
+        @include mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__rowLabel {
+        @include font-regular('Poppins');
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    &__rowValue {
+        @include font-regular('Poppins');
+        color: var(--text-primary);
+    }
+
+    &__rowValueCol {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        span:first-child {
+            @include font-regular('Poppins');
+            color: var(--text-primary);
+        }
+    }
+
+    &__rowHint {
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        margin: 0.25rem 0 0;
+        line-height: 1.5;
+    }
+
+    &__rowEdit {
+        border: none;
+        background: none;
+        color: var(--text-link);
+        font-weight: 600;
+        cursor: pointer;
+        @include font-regular('Poppins');
+        padding: 0;
+
+        &:hover {
+            color: var(--brand-primary);
+            text-decoration: underline;
+        }
+
+        @include mini-mobile {
+            justify-self: start;
+        }
+    }
+
+    &__verifiedBadge {
+        align-self: flex-start;
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.25rem;
+        background: var(--alert-green-secondary);
+        color: var(--alert-green-primary);
+        @include font-small('Poppins');
+        font-weight: 700;
+    }
+
+    &__rowEditor {
+        grid-column: 1 / -1;
+        padding: 0 0 0.5rem 9rem;
+        margin-top: -0.5rem;
+
+        @include mini-mobile {
+            padding-left: 0;
+        }
+
+        @include mobile {
+            padding-left: 0;
+        }
+    }
+
+    &__fieldGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+
+        @include mini-mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__field {
+        margin-bottom: 1rem;
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            @include font-small('Poppins');
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+    }
+
+    &__aboutField {
+        padding-top: 1.25rem;
+    }
+
+    &__charCount {
+        @include font-small('Poppins');
+        color: var(--text-secondary);
+        text-align: right;
+        margin: 0.35rem 0 0;
+    }
+
+    &__editorActions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    &__btnPrimary {
+        @include button-primary(auto, 2.75rem);
+        padding: 0 1.5rem;
+        border-radius: 0.35rem;
+        min-width: 5.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:disabled {
+            opacity: 0.75;
+            cursor: wait;
+        }
+    }
+
+    &__btnGhost {
+        @include button-base;
+        height: 2.75rem;
+        padding: 0 1.25rem;
+        border: 1px solid var(--border-default);
+        background: transparent;
+        @include font-regular('Poppins');
+        color: var(--text-primary);
+        border-radius: 0.35rem;
+
+        &:hover {
+            background: var(--popover-bg);
+        }
+    }
+
+    &__btnSpinner {
+        animation: myAccountSpin 0.8s linear infinite;
+    }
+
+    @keyframes myAccountSpin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    &__passwordWrap {
+        position: relative;
+
+        .inputContainer input {
+            padding-right: 2.75rem;
+        }
+    }
+
+    &__passwordToggle {
+        position: absolute;
+        right: 0.65rem;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: flex;
+        padding: 0.2rem;
+
+        &:hover {
+            color: var(--brand-primary);
+        }
+    }
+
+    &__securityForm {
+        max-width: 32rem;
+    }
+
+    &__securityHelp {
+        margin-top: 1.25rem;
+        @include font-small('Poppins');
+
+        a {
+            color: var(--text-link);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--brand-primary);
+            }
+        }
+    }
+}

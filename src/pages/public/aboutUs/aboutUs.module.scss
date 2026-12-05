@@ -101,8 +101,8 @@
     &__valueCard {
         padding: 1.5rem;
         background-color: var(--card-bg);
-        @include element-border;
         @include element-border-radius;
+        @include elevation-shadow;
 
         h3 {
             @include font-sub-title('Poppins');
@@ -158,9 +158,8 @@
         gap: 2rem;
         margin-top: 2rem;
         padding: 2rem;
-        background-color: var(--popover-bg);
         @include element-border-radius;
-        @include element-border;
+
 
         img {
             max-height: 2.5rem;
@@ -177,7 +176,7 @@
         text-align: center;
         background-color: var(--footer-bg);
         @include element-border-radius;
-        border: 1px solid var(--border-default);
+        @include elevation-shadow;
     }
 
     &__ctaActions {

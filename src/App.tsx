@@ -26,6 +26,7 @@ import MyBookings from './pages/client/myBookings/myBookings'
 import Favourites from './pages/client/favouriteHotels/favouriteHotels'
 import SearchResults from './pages/public/searchResults/searchResults'
 import ListHotel from './pages/client/listHotel/listHotel'
+import MyAccount from './pages/client/myAccount/myAccount'
 import AuthLayout from './layouts/authLayout/authLayout'
 import ProtectedRoutesLayout from './layouts/protectedRoutes/protectedRoutes'
 import Toast from './components/toast/toast'
@@ -100,6 +101,7 @@ function App() {
 
         {/* protected routes */}
         <Route element={ <ProtectedRoutesLayout /> }>
+            <Route path="my-account" element={ <MyAccount /> } />
             <Route path="my-bookings" element={ <MyBookings /> } />
             <Route path="list-your-hotel" element={ <ListHotel /> } />
             <Route path="favourites" element={ <Favourites /> } />
