@@ -16,6 +16,12 @@ import Register from './pages/public/register/register'
 import Login from './pages/public/login/login'
 import Support from './pages/public/support/support'
 import RefundsAndCharges from './pages/public/refundsAndCharges/refundsAndCharges'
+import Stays from './pages/public/stays/stays'
+import Account from './pages/public/account/account'
+import Privacy from './pages/public/privacy/privacy'
+import TravelAlerts from './pages/public/travelAlerts/travelAlerts'
+import Security from './pages/public/security/security'
+import LoyaltyAndRewards from './pages/public/loyaltyAndRewards/loyaltyAndRewards'
 import MyBookings from './pages/client/myBookings/myBookings'
 import Favourites from './pages/client/favouriteHotels/favouriteHotels'
 import SearchResults from './pages/public/searchResults/searchResults'
@@ -82,6 +88,12 @@ function App() {
           <Route path="support">
             <Route index element={ <Support /> } />
             <Route path="refunds-and-charges" element={ <RefundsAndCharges /> } />
+            <Route path="stays" element={ <Stays /> } />
+            <Route path="account" element={ <Account /> } />
+            <Route path="privacy" element={ <Privacy /> } />
+            <Route path="travel-alerts" element={ <TravelAlerts /> } />
+            <Route path="security" element={ <Security /> } />
+            <Route path="loyalty-and-rewards" element={ <LoyaltyAndRewards /> } />
           </Route>
           <Route path=':hotelName/:hotelId' element={ <HotelInfo /> } />
         </Route>
