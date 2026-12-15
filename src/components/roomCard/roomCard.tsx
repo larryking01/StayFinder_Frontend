@@ -10,7 +10,7 @@ import { selectStartDate, selectEndDate, selectNumberOfRooms, selectAdultGuests,
 import { formatNumberOfRoomsText } from '../../utils/formatNumberOfRoomsText'
 import { calculateNumberOfNights } from '../../utils/calculateNumberOfNights'
 import { calculateBookingTotalWithTax } from '../../utils/calculateBookingTotal'
-import type { BookingTotalWithTax } from '../../types/bookingTotal.model'
+import type { BookingTotalWithTax } from '../../types/bookingTotal.type'
 
 import { storeTripDates, storeNumberOfAdultGuests, storeNumberOfChildGuests, storeNumberOfRooms } from '../../utils/persistReservationDetails'
 import { showToast } from '../../store/features/toastSlice/toast.slice'

@@ -1,4 +1,4 @@
-import type { Booking } from "../../../types/booking.model";
+import type { Booking } from "../../../types/booking.type";
 
 
 

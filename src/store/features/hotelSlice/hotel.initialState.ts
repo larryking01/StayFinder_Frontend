@@ -1,4 +1,4 @@
-import type { Hotel } from "../../../types/hotel.model"; 
+import type { Hotel } from "../../../types/hotel.type"; 
 
 
 

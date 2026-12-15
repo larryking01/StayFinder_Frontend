@@ -8,8 +8,8 @@ import { bookingDialogOptions } from '../../data/bookingDialog'
 import { useAppDispatch } from '../../hooks/useStore'
 import { showToast } from '../../store/features/toastSlice/toast.slice'
 import { cancelBooking, deleteBooking } from '../../store/features/bookingSlice/booking.thunks'
-import type { BookingDialogOption } from '../../types/booking.dialog.options.model'
-import type { Booking } from '../../types/booking.model'
+import type { BookingDialogOption } from '../../types/booking.dialog.options.type'
+import type { Booking } from '../../types/booking.type'
 
 
 

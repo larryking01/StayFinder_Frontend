@@ -1,4 +1,4 @@
-import type { BookingDialogOption } from "../types/booking.dialog.options.model"
+import type { BookingDialogOption } from "../types/booking.dialog.options.type"
 import { CircleX, Trash, BadgeQuestionMark }  from 'lucide-react'
 
 

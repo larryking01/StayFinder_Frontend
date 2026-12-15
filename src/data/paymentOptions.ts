@@ -1,4 +1,4 @@
-import type { PaymentOption } from '../types/paymentOption.model'
+import type { PaymentOption } from '../types/paymentOption.type'
 import visaCardLogo from '../assets/images/visaCard.png'
 import masterCardLogo from '../assets/images/masterCard.png'
 import paypalLogo from '../assets/images/paypal.png'

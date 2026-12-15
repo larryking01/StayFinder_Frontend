@@ -1,4 +1,4 @@
-import type { Room } from "../../../types/room.model";
+import type { Room } from "../../../types/room.type";
 
 
 

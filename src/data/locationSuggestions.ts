@@ -1,4 +1,4 @@
-import type { LocationSuggestion } from "../types/locationSuggestion.model";
+import type { LocationSuggestion } from "../types/locationSuggestion.type";
 
 
 

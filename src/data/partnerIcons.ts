@@ -1,4 +1,4 @@
-import type { PaymentOption } from "../types/paymentOption.model";
+import type { PaymentOption } from "../types/paymentOption.type";
 import bookingDotCom from '../assets/images/bookingDotComLogo.webp'
 import expedia from '../assets/images/expediaLogo.webp'
 import hotelsDotCom from '../assets/images/hotelsDotComLogo.png'

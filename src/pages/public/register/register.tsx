@@ -5,7 +5,7 @@ import { useAppSelector, useAppDispatch } from '../../../hooks/useStore';
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors';
 import { registerUser } from '../../../store/features/userSlice/user.thunks';
 import { selectIsAuthenticating } from '../../../store/features/userSlice/user.selectors';
-import type { CreateUserPayload } from '../../../types/user.model';
+import type { CreateUserPayload } from '../../../types/user.type';
 import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner';
 import { showToast } from '../../../store/features/toastSlice/toast.slice';
 

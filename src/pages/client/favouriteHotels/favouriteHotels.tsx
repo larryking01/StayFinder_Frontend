@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../../hooks/useStore'
 import { selectCurrentUser } from '../../../store/features/userSlice/user.selectors'
 import { fetchHotels } from '../../../store/features/hotelSlice/hotel.thunks'
 import { showToast } from '../../../store/features/toastSlice/toast.slice'
-import type { Hotel } from '../../../types/hotel.model'
+import type { Hotel } from '../../../types/hotel.type'
 import {
     loadFavouriteHotelIds,
     removeFavouriteHotel,

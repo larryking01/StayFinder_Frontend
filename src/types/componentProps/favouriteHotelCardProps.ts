@@ -1,4 +1,4 @@
-import type { Hotel } from '../hotel.model'
+import type { Hotel } from '../hotel.type'
 
 export interface FavouriteHotelCardProps {
     hotel: Hotel

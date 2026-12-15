@@ -14,6 +14,7 @@
     justify-content: space-between;
     @include element-border;
     @include element-border-radius;
+    z-index: 5000;
     position: fixed;
     top: 2rem;
     right: 1rem;
@@ -54,21 +55,18 @@
     &--error {
         background-color: var(--alert-red-secondary);
         border-left: 3px solid var(--alert-red-primary);
-        border-bottom: 3px solid var(--alert-red-primary);
     }
 
 
     &--success {
         background-color: var(--alert-green-secondary);
         border-left: 3px solid var(--alert-green-primary);
-        border-bottom: 3px solid var(--alert-green-primary);
     }
 
 
     &--info {
         background-color: var(--alert-blue-secondary);
-        border-left: 3px solid var(--alert-blue-primary);
-        border-bottom: 3px solid var(--alert-blue-primary);
+        border-left: 4px solid var(--alert-blue-primary);
     }
 
 
@@ -78,9 +76,11 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 2rem;
-        height: 2rem;
+        padding: 0.3rem;
         border-radius: 50%;
+        // width: 3rem;
+        // height: 3rem;
+        // border-radius: 50%;
 
 
         &--error {
@@ -111,11 +111,11 @@
         
         h3 {
             @include font-sub-title('Poppins');
-            font-size: 1rem;
+            font-size: 0.9rem;
 
 
             @include mini-mobile {
-                font-size: 1rem;
+                font-size: 0.9rem;
             }
         }
 
@@ -125,7 +125,7 @@
 
 
             @include mini-mobile {
-                font-size: 0.85rem;
+                font-size: 0.8rem;
             }
         }
     }

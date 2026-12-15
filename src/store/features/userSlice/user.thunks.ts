@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { supabaseClient } from "../../../services/supabase/supabaseClient";
-import type { CreateUserPayload, LoginUserPayload, UpdateUserProfilePayload } from "../../../types/user.model";
+import type { CreateUserPayload, LoginUserPayload, UpdateUserProfilePayload } from "../../../types/user.type";
 import { getSession, getSupabaseCurrentUser } from "../../../services/supabase/supabaseAuthService";
 
 

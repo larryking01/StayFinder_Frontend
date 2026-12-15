@@ -1,4 +1,4 @@
-import type { AccountMenuItem } from "../types/accountMenuItem.model";
+import type { AccountMenuItem } from "../types/accountMenuItem.type";
 import { UserRound, BriefcaseBusiness, LogOut } from 'lucide-react'
 
 

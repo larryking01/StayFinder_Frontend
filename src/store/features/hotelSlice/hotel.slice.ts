@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 
-import type { Hotel } from "../../../types/hotel.model";
+import type { Hotel } from "../../../types/hotel.type";
 import { fetchHotels, fetchSelectedHotelById } from "./hotel.thunks";
 import { hotelInitialState } from "./hotel.initialState";
 

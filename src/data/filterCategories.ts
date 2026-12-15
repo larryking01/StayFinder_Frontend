@@ -1,4 +1,4 @@
-import type { FilterCategory } from "../types/filterCategory.model";
+import type { FilterCategory } from "../types/filterCategory.type";
 
 
 export const filterCategory: FilterCategory[] = [

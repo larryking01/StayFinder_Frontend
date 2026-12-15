@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { roomsInitialState } from "./rooms.initialState";
 import { fetchRooms, fetchRoomsByHotelId, fetchRoomById } from "./rooms.thunk";
-import type { Room } from "../../../types/room.model";
+import type { Room } from "../../../types/room.type";
 
 
 

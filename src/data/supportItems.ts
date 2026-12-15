@@ -7,7 +7,7 @@ import { CircleUser,
          BanknoteArrowDown
 } from 'lucide-react'
 
-import type { SupportItem } from '../types/supportItem.model'
+import type { SupportItem } from '../types/supportItem.type'
 
 
 

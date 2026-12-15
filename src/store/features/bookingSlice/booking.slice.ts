@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { initialBookingState } from "./booking.initialState";
 import { addNewBooking, fetchUserBookings, cancelBooking, deleteBooking, findBookingById } from "./booking.thunks";
-import type { Booking } from "../../../types/booking.model";
+import type { Booking } from "../../../types/booking.type";
 
 
 

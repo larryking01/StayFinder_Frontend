@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Booking } from "../../../types/booking.model";
+import type { Booking } from "../../../types/booking.type";
 import { authenticatedAxios } from "../../../api/axios.auth.instance";
 import { isAxiosError } from "axios";
 

@@ -1,6 +1,6 @@
 import styles from './toast.module.scss'
 import { useEffect } from 'react'
-import { X } from 'lucide-react'
+import { X, Check, Info, Ban } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../hooks/useStore'
 import { clearToast } from '../../store/features/toastSlice/toast.slice'
 import { getToastTitle, getToastType, getToastDescription } from '../../store/features/toastSlice/toast.selectors'
@@ -41,9 +41,11 @@ const Toast = () => {
     return (
         <main className={ `${ styles.toast } ${ styles[`toast--${ type }`]} `}>
             <section className={styles.toast__contentContainer}>
-                {/* <div className={ `${ styles.toast__iconWrapper } ${ styles[`toast__iconWrapper--${ type }`]}`}>
-                    <Check />
-                </div> */}
+                <div className={ `${ styles.toast__iconWrapper } ${ styles[`toast__iconWrapper--${ type }`]}`}>
+                    { type === "success" ? 
+                      <Check color="white" /> : type === 'info' ?
+                      <Info color="white" /> : <Ban color="white" /> }
+                </div>
 
                 <div className={ styles.toast__content }>
                     <h3>{ title }</h3>

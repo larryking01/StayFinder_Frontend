@@ -2,7 +2,7 @@ import styles from './listHotel.module.scss'
 import { useState, type FormEvent } from 'react'
 import { useAppSelector } from '../../../hooks/useStore'
 import { selectAppName } from '../../../store/features/hotelSlice/hotel.selectors'
-import type { CreateHotelPayload } from '../../../types/hotel.model'
+import type { CreateHotelPayload } from '../../../types/hotel.type'
 import { paymentOptions } from '../../../data/paymentOptions'
 
 

@@ -1,4 +1,4 @@
-import type { Review } from "../review.model"; 
+import type { Review } from "../review.type"; 
 
 
 

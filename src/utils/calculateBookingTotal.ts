@@ -1,4 +1,4 @@
-import type { BookingTotalWithTax } from "../types/bookingTotal.model"
+import type { BookingTotalWithTax } from "../types/bookingTotal.type"
 
 
 
