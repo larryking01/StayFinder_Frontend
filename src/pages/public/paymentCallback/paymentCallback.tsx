@@ -37,10 +37,10 @@ const PaymentCallbackPage = () => {
                 </p>
 
                 <div className={styles.paymentCallback__actions}>
-                    <Link to="/my-bookings" className={styles.paymentCallback__primaryBtn}>
+                    <Link to="/my-bookings" className={styles.paymentCallback__primaryBtn} replace={true}>
                         View my bookings
                     </Link>
-                    <Link to="/" className={styles.paymentCallback__secondaryBtn}>
+                    <Link to="/" className={styles.paymentCallback__secondaryBtn} replace={true}>
                         Back to home
                     </Link>
                 </div>
