@@ -320,7 +320,7 @@ const HotelCheckout = () => {
                                     isSubmittingBooking ?
                                         <LoadingSpinner />
                                         :
-                                        <p>Complete booking</p>
+                                        <p>Make Payment</p>
                                 }
                             </button>
                         </article>
