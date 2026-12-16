@@ -1,6 +1,6 @@
 import styles from './paymentCallback.module.scss'
 import { Link } from 'react-router'
-import { CheckCircle2 } from 'lucide-react'
+import { CircleCheckBig } from 'lucide-react'
 
 
 
@@ -19,7 +19,7 @@ const PaymentCallbackPage = () => {
                     className={`${styles.paymentCallback__icon} ${styles['paymentCallback__icon--success']}`}
                     aria-hidden
                 >
-                    <CheckCircle2 size={32} />
+                    <CircleCheckBig size={36} />
                 </div>
 
                 <h1 className={styles.paymentCallback__title}>Payment confirmed</h1>
