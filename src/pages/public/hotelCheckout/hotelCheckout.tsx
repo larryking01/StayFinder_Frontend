@@ -165,22 +165,23 @@ const HotelCheckout = () => {
                 pricePerNight: selectedRoom!.price,
                 totalPrice: selectedRoom!.price,
                 currency: 'GHS',
-                status: 'confirmed',
-                paymentStatus: 'paid',
+                status: 'pending',
+                paymentStatus: 'pending',
             }
 
+            console.log("booking payload = ", bookingPayload)
 
+            await dispatch(addNewBooking(bookingPayload)).unwrap()
 
 
             // initiate payment flow
 
-            await dispatch(addNewBooking(bookingPayload)).unwrap()
-            dispatch(showToast({
-                type: 'success',
-                title: "You're All Booked! 🎉",
-                description: 'Your reservation has been confirmed successfully. We look forward to hosting you!'
-            }))
-            navigate("/my-bookings")
+            // dispatch(showToast({
+            //     type: 'success',
+            //     title: "You're All Booked! 🎉",
+            //     description: 'Your reservation has been confirmed successfully. We look forward to hosting you!'
+            // }))
+            // navigate("/my-bookings")
 
         }
         catch(error) {
@@ -398,11 +399,14 @@ const HotelCheckout = () => {
                                     <p onClick={() => setShowCouponForm( true )}>
                                         Use a coupon or promotion code
                                     </p>
+
+                                    {
+                                        showCouponForm && <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>   
+                                    }
                                 </div>
 
                                 { showCouponForm &&
                                     <div className={ styles.couponControls }>
-                                        <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>
                                         <input id="couponCode" name="couponCode" type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
                                         <button type="button">Apply</button>
                                     </div>
@@ -410,24 +414,21 @@ const HotelCheckout = () => {
                             </article>
                         </article>
 
-
-                        <article className={ styles.termsAndConditions }>
-                            <p>
-                                By clicking the button below, I confirm that I have read and understood the Privacy Statement
-                                and that I accept the Terms of Service
-                            </p>
-                        </article>
-
-
                         <article className={ styles.submitBtnContainer }>
                             <button type="submit" disabled={ isSubmittingBooking }>
                                 {
                                     isSubmittingBooking ?
                                         <LoadingSpinner />
                                         :
-                                        <p>Make Payment</p>
+                                        <p>Pay and Submit Booking</p>
                                 }
                             </button>
+                        </article>
+
+                        <article className={ styles.termsAndConditions }>
+                            <p>
+                                Your booking will automatically be submitted after you complete payment.
+                            </p>
                         </article>
                     </form>
                 </section>
