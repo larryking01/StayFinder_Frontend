@@ -1,7 +1,8 @@
 import styles from './paymentCallback.module.scss'
 import { Link } from 'react-router'
 import { CircleCheckBig } from 'lucide-react'
-
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 
 
 
@@ -12,6 +13,19 @@ import { CircleCheckBig } from 'lucide-react'
 
 
 const PaymentCallbackPage = () => {
+
+    const location = useLocation()
+    const searchParams = new URLSearchParams(location.search)
+    const paymentReference = searchParams.get("trxref") || searchParams.get("reference")
+
+
+    useEffect(() => {
+        console.log("location = ", location)
+        console.log("payment reference = ", paymentReference)
+
+    }, [ paymentReference ])
+
+
     return (
         <main className={styles.paymentCallback}>
             <article className={styles.paymentCallback__card}>
@@ -29,11 +43,11 @@ const PaymentCallbackPage = () => {
                 </p>
 
                 <p className={styles.paymentCallback__message}>
-                    Amount paid: <strong>—</strong>
+                    Amount paid: <strong>{ paymentReference }</strong>
                 </p>
 
                 <p className={styles.paymentCallback__reference}>
-                    Reference: <strong>—</strong>
+                    Reference: <strong>{ paymentReference }</strong>
                 </p>
 
                 <div className={styles.paymentCallback__actions}>

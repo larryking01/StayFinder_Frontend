@@ -130,6 +130,7 @@ const BookHotel = () => {
         }
 
         setTotalBookingFee(calculateBookingTotalWithTax( selectedRoom?.price!, numberOfNights, numberOfRooms ))
+        console.log("total booking fee = ", totalBookingFee)
 
     }, [ reservationDetails.startDate, reservationDetails.endDate, numberOfRooms, selectedRoom ])
 
@@ -165,7 +166,7 @@ const BookHotel = () => {
                 numberOfChildren: reservationDetails.childGuests,
                 numberOfRooms: reservationDetails.numberOfRooms,
                 pricePerNight: selectedRoom!.price,
-                totalPrice: selectedRoom!.price,
+                totalPrice: totalBookingFee.total,
                 currency: 'GHS',
                 status: 'pending',
                 paymentStatus: 'pending',
