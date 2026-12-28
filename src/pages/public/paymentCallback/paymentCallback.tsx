@@ -43,7 +43,7 @@ const PaymentCallbackPage = () => {
                 </p>
 
                 <p className={styles.paymentCallback__message}>
-                    Amount paid: <strong>{ paymentReference }</strong>
+                    Amount paid: <strong>GHS 3,984</strong>
                 </p>
 
                 <p className={styles.paymentCallback__reference}>
