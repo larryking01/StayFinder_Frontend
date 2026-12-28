@@ -30,7 +30,7 @@ export const bookingsSlice = createSlice({
             state.bookings = filteredBookings
         },
         setSelectedBookingSync(state, action: PayloadAction<Booking>) {
-            const booking = action.payload 
+            const booking = action.payload
             state.selectedBooking = booking
         }
     },

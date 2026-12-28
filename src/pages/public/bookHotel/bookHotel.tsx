@@ -1,7 +1,8 @@
-import styles from './hotelCheckout.module.scss'
+import styles from './bookHotel.module.scss'
 import { useState, useEffect } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { Check, TrendingUp, X, Info } from 'lucide-react'
+import { v4 as uuidv4 } from 'uuid'
 
 import { useAppSelector, useAppDispatch } from '../../../hooks/useStore'
 import { selectChosenHotel, selectHotelsLoadingState } from '../../../store/features/hotelSlice/hotel.selectors'
@@ -14,10 +15,10 @@ import Loading from '../../../components/loading/loading'
 import ReviewSummary from '../../../components/reviewSummary/reviewSummary'
 import { BookingFlowStepper } from '../../../components/bookingFlowStepper/bookingFlowStepper'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../../utils/formatTripDatesAndCalculateNumberOfNights'
-import type { Booking } from '../../../types/booking.type'
+import type { Booking, PaystackInitializationPayload } from '../../../types/booking.type'
 import { calculateNumberOfNights } from '../../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../../store/features/bookingSlice/booking.selectors'
-import { addNewBooking } from '../../../store/features/bookingSlice/booking.thunks'
+import { addNewBooking, payBookingFee } from '../../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner'
 import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../../store/features/reservationSlice/reservation.thunks'
 import { calculateBookingTotalWithTax } from '../../../utils/calculateBookingTotal'
@@ -34,12 +35,11 @@ import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 
 
-const HotelCheckout = () => {
+const BookHotel = () => {
 
 
     const { hotelId, roomId } = useParams()
     const [ showCouponForm, setShowCouponForm ] = useState( false )
-    const navigate = useNavigate()
     const dispatch = useAppDispatch()
     const selectedHotel = useAppSelector( selectChosenHotel )
     const selectedRoom = useAppSelector( selectChosenRoom )
@@ -138,15 +138,17 @@ const HotelCheckout = () => {
     const handleSubmitBooking = async (e: React.SubmitEvent) => {
         try {
             e.preventDefault()
-
             if(!authenticatedUser) {
                 dispatch(showToast({
                     type: 'info',
                     title: 'Login Required',
                     description: "Almost there! Please log in to continue with your booking. Once you're signed in, you'll be able to complete your reservation."
                 }))
+
                 return 
             }
+
+            let paymentReference = uuidv4()
 
             const bookingPayload: Booking = {
                 userId: authenticatedUser.id,
@@ -167,22 +169,20 @@ const HotelCheckout = () => {
                 currency: 'GHS',
                 status: 'pending',
                 paymentStatus: 'pending',
+                paymentReference
+                
             }
 
-            console.log("booking payload = ", bookingPayload)
+            const initializePaystackPayload: PaystackInitializationPayload = {
+                amount: bookingPayload.totalPrice,
+                currency: bookingPayload.currency,
+                email: bookingPayload.userEmail,
+                paymentReference
+            }
 
-            await dispatch(addNewBooking(bookingPayload)).unwrap()
-
-
-            // initiate payment flow
-
-            // dispatch(showToast({
-            //     type: 'success',
-            //     title: "You're All Booked! 🎉",
-            //     description: 'Your reservation has been confirmed successfully. We look forward to hosting you!'
-            // }))
-            // navigate("/my-bookings")
-
+            await dispatch(addNewBooking(bookingPayload))
+            const paystackResponse = await dispatch(payBookingFee(initializePaystackPayload)).unwrap()
+            window.location.assign(paystackResponse.authorization_url)
         }
         catch(error) {
             dispatch(showToast({
@@ -192,10 +192,7 @@ const HotelCheckout = () => {
             }))
         }
     }
-
-
-
-
+    
 
     if( isLoadingHotel || isLoadingRoom ) {
         return (
@@ -439,4 +436,4 @@ const HotelCheckout = () => {
 
 
 
-export default HotelCheckout
+export default BookHotel

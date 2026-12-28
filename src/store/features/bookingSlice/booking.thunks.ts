@@ -1,7 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Booking } from "../../../types/booking.type";
+import type { Booking, PaystackInitializationPayload } from "../../../types/booking.type";
 import { authenticatedAxios } from "../../../api/axios.auth.instance";
 import { isAxiosError } from "axios";
+import { publicAxios } from "../../../api/axios.public.instance";
 
 
 
@@ -143,5 +144,32 @@ export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', 
         }
 
         return rejectWithValue("An unexpected error occurred")
+    }
+})
+
+
+
+export const payBookingFee = createAsyncThunk('bookings/payBookingFee', async (initializePaystackPayload: PaystackInitializationPayload, { rejectWithValue }) => {
+    const endpoint = '/payments/initialize'
+
+    try {
+        let response = await publicAxios.post(endpoint, initializePaystackPayload, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        return response.data.data
+    }
+    catch(error) {
+        if(isAxiosError(error)) {
+            console.error("INITIALIZE/PAYSTACK AXIOS ERROR: ", error)
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
+            return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
+        }
+
+        return rejectWithValue("An unexpected error occurred. Try again later.")
     }
 })

@@ -25,6 +25,7 @@ export interface Booking {
 
     status: BookingStatus
     paymentStatus: PaymentStatus
+    paymentReference: string
 
     createdAt?: Date
     updatedAt?: Date
@@ -42,10 +43,14 @@ export interface BookingFormData {
     email: string,
     countryCode: string,
     phoneNumber: string,
-    cardHolderName: string,
-    cardNumber: string,
-    expiryDate: string,
-    securityCode: string,
     specialRequests?: string,
     couponCode?: string
+}
+
+
+export interface PaystackInitializationPayload {
+    amount: number,
+    currency: string,
+    email: string,
+    paymentReference: string
 }
