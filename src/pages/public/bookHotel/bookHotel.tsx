@@ -170,7 +170,6 @@ const BookHotel = () => {
                 status: 'pending',
                 paymentStatus: 'pending',
                 paymentReference
-                
             }
 
             const initializePaystackPayload: PaystackInitializationPayload = {
@@ -271,13 +270,13 @@ const BookHotel = () => {
 
                         <div className={ styles.priceItem }>
                             <p className={ styles.bookingSummary }>
-                                <span>${ selectedRoom?.price }</span>
+                                <span>GHS { selectedRoom?.price }</span>
                                 <span>x</span>
                                 <span>{ formatNumberOfRoomsText( numberOfRooms )}</span>
                                 <span>x</span>
                                 <span>{ calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate)} { numbeOfNightsText }</span>
                             </p>
-                            <p>${ totalBookingFee.totalBeforeTax }</p>
+                            <p>GHS { totalBookingFee.totalBeforeTax }</p>
                         </div>
 
                         <div className={ styles.priceItem }>
@@ -286,32 +285,32 @@ const BookHotel = () => {
 
                         <div className={ styles.taxItem }>
                             <p>15% VAT</p>
-                            <p>${ totalBookingFee.vat }</p>
+                            <p>GHS { totalBookingFee.vat }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>2.5% NHIL</p>
-                            <p>${ totalBookingFee.nhil }</p>
+                            <p>GHS { totalBookingFee.nhil }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>2.5% GETFUND</p>
-                            <p>${ totalBookingFee.nhil }</p>
+                            <p>GHS { totalBookingFee.nhil }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>Total Tax</p>
-                            <p>${ totalBookingFee.totalTax }</p>
+                            <p>GHS { totalBookingFee.totalTax }</p>
                         </div>
                         
 
                         <div className={ styles.priceItem }>
                             <p className={ styles.total }>SUM Total</p>
-                            <p className={ styles.total }>${ totalBookingFee.total }</p>
+                            <p className={ styles.total }>GHS { totalBookingFee.total }</p>
                         </div>
 
                         <div className={ styles.priceItem }>
-                            <p>Rates are quoted in USD ($).</p>
+                            <p>Rates are quoted in GHS</p>
                         </div>
 
                         <div className={ `${ styles.priceItem } ${ styles.priceIncrementWarning }` }>
@@ -364,6 +363,7 @@ const BookHotel = () => {
 
                             <article className={ styles.inputContainer }>
                                 <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
+                                <p className={ styles.confirmationText }>Confirmation email will be sent to this address</p>
                             </article>
 
 

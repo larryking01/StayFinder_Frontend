@@ -2,6 +2,8 @@
 @use 'sass:color';
 
 
+$brand-primary: #0f766e;
+$brand-secondary: #beecc6;  
 
 
 @mixin element-border-radius {
@@ -32,7 +34,7 @@
 
 
     &:hover {
-        opacity: 0.8;
+        background-color: color.adjust($brand-primary, $lightness: -7%)
     }
 }
 
@@ -48,9 +50,8 @@
     transition: all 0.3s ease;
 
 
-
     &:hover {
-        opacity: 0.8;
+        background-color: color.adjust($brand-secondary, $lightness: -7%);
     }
 }
 
