@@ -36,15 +36,15 @@ const reservationSlice = createSlice({
             state.openTravellersMenu = false
         },
         setsearchDestination(state, action: PayloadAction<string>) {
-            let selectedDestination = action.payload
+            const selectedDestination = action.payload
             state.searchDestination = selectedDestination
         },
         setStartDate(state, action: PayloadAction<Date | undefined>) {
-            let selectedStartDate = action.payload 
+            const selectedStartDate = action.payload 
             state.startDate = selectedStartDate
         },
         setEndDate(state, action: PayloadAction<Date | undefined>) {
-            let selectedEndDate = action.payload 
+            const selectedEndDate = action.payload 
             state.endDate = selectedEndDate
         },
         setNumberOfChildGuests(state, action: PayloadAction<number>) {
@@ -54,7 +54,7 @@ const reservationSlice = createSlice({
             state.childGuests++ 
         },
         decreaseChildGuests(state) {
-            let childGuests = state.childGuests 
+            const childGuests = state.childGuests 
             if(childGuests === 0) {
                 return
             }
@@ -68,7 +68,7 @@ const reservationSlice = createSlice({
             state.adultGuests++
         },
         decreaseAdultGuests(state) {
-            let adultGuests = state.adultGuests 
+            const adultGuests = state.adultGuests 
             if(adultGuests === 1) {
                 return
             }
@@ -82,7 +82,7 @@ const reservationSlice = createSlice({
             state.numberOfRooms++
         },
         decreaseRooms(state) {
-            let numberOfRooms = state.numberOfRooms 
+            const numberOfRooms = state.numberOfRooms 
             if(numberOfRooms === 1) {
                 return
             }

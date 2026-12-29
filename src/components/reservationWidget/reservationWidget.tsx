@@ -81,7 +81,7 @@ const ReservationWidget = () => {
         dispatch(initializeAdultGuests())
         dispatch(initializeChildGuests())
         dispatch(initializeRooms())
-    },[])
+    },[ dispatch ])
 
 
 
@@ -128,7 +128,7 @@ const ReservationWidget = () => {
             roomsText = 'room'
         }
 
-        let renderedText = `${ numberOfRooms } ${ roomsText }, ${ adultGuests } ${ adultTravellersText }, ${ childGuests } ${ childTravellersText }`
+        const renderedText = `${ numberOfRooms } ${ roomsText }, ${ adultGuests } ${ adultTravellersText }, ${ childGuests } ${ childTravellersText }`
         return renderedText
     }
 

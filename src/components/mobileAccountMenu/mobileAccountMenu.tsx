@@ -75,7 +75,7 @@ const MobileAccountMenu = ({ toggleVisibility }: MobileNavMenuProps) => {
                 <ul>
                     {
                         accountMenuItems.map(item => {
-                            let Icon = item.icon
+                            const Icon = item.icon
 
                             return (
                             <li 

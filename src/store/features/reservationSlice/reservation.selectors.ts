@@ -36,7 +36,7 @@ export const selectReservationDetails = createSelector(
      selectNumberOfRooms
     ],
     ((searchDestination, startDate, endDate, adultGuests, childGuests, numberOfRooms) => {
-        let reservationDetails = {
+        const reservationDetails = {
             searchDestination,
             startDate,
             endDate,

@@ -15,7 +15,7 @@ export const addNewBooking = createAsyncThunk('bookings/addNewBooking', async (b
     const endpoint = '/bookings/add-new'
 
     try {
-        let response = await authenticatedAxios.post(endpoint, bookingPayload)
+        const response = await authenticatedAxios.post(endpoint, bookingPayload)
         return response.data.data[0]
     }
     catch( error ) {
@@ -38,7 +38,7 @@ export const fetchUserBookings = createAsyncThunk('bookings/fetchUserBookings', 
     const endpoint = `/bookings/find-by-user/${ userId }`
 
     try {
-        let response = await authenticatedAxios.get(endpoint)
+        const response = await authenticatedAxios.get(endpoint)
         return response.data.data
     }
     catch( error ) {
@@ -61,7 +61,7 @@ export const findBookingById = createAsyncThunk('bookings/findBookingById', asyn
     const endpoint = `/bookings/find-by-id/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.get(endpoint)
+        const response = await authenticatedAxios.get(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -84,7 +84,7 @@ export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (b
     const endpoint = `/bookings/cancel/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.patch(endpoint)
+        const response = await authenticatedAxios.patch(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -107,7 +107,7 @@ export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (b
     const endpoint = `/bookings/delete/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.delete(endpoint)
+        const response = await authenticatedAxios.delete(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -130,7 +130,7 @@ export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', 
     const endpoint = `/bookings/delete-all/${ userId }`
 
     try {
-        let response = await authenticatedAxios.delete(endpoint)
+        const response = await authenticatedAxios.delete(endpoint)
         return response.data.data
     }
     catch( error ) {
@@ -153,7 +153,7 @@ export const payBookingFee = createAsyncThunk('bookings/payBookingFee', async (i
     const endpoint = '/payments/initialize'
 
     try {
-        let response = await publicAxios.post(endpoint, initializePaystackPayload, {
+        const response = await publicAxios.post(endpoint, initializePaystackPayload, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -180,7 +180,7 @@ export const verifyBookingPayment = createAsyncThunk('bookings/verifyBookingPaym
     const endpoint = `/payments/verify/${ reference }`
 
     try {
-        let response = await publicAxios.get(endpoint, {
+        const response = await publicAxios.get(endpoint, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -208,7 +208,7 @@ export const confirmUserBooking = createAsyncThunk('bookings/confirmUserBooking'
     const endpoint = `/bookings/confirm/${ reference }`
 
     try {
-        let response = await authenticatedAxios.patch(endpoint) 
+        const response = await authenticatedAxios.patch(endpoint) 
         return response.data
     }
     catch( error ) {

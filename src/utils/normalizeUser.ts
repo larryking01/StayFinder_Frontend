@@ -6,7 +6,7 @@ import type { User } from "../types/user.type";
 
 export const normalizeUser = (supabaseUser: any) => {
 
-    let user: User = {
+    const user: User = {
         id: supabaseUser.id,
         email: supabaseUser.email,
         firstName: supabaseUser.user_metadata.firstName,

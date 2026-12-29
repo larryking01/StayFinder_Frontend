@@ -16,7 +16,7 @@ export const bookingsSlice = createSlice({
     reducers: {
         cancelBookingSync(state, action: PayloadAction<string>) {
             const bookingId = action.payload 
-            let matchedBooking = state.bookings.find( booking => booking.id === bookingId)
+            const matchedBooking = state.bookings.find( booking => booking.id === bookingId)
 
             if(!matchedBooking) {
                 return
@@ -26,7 +26,7 @@ export const bookingsSlice = createSlice({
         },
         deleteBookingSync(state, action: PayloadAction<string>) {
             const bookingId = action.payload 
-            let filteredBookings = state.bookings.filter( booking => booking.id !== bookingId )
+            const filteredBookings = state.bookings.filter( booking => booking.id !== bookingId )
             state.bookings = filteredBookings
         },
         setSelectedBookingSync(state, action: PayloadAction<Booking>) {
@@ -51,7 +51,7 @@ export const bookingsSlice = createSlice({
                 state.loading = true 
             })
             .addCase(fetchUserBookings.fulfilled, (state, action) => {
-                let userBookings = action.payload
+                const userBookings = action.payload
                 state.loading = false 
                 state.bookings = userBookings 
                 state.error = null

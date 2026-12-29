@@ -10,7 +10,7 @@ import { Trash } from 'lucide-react'
 const Modal = () => {
 
 
-    let type = 'info';
+    const type = 'info';
 
 
 

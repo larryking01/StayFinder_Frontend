@@ -43,7 +43,7 @@ const RoomCard = ({ roomItem }: RoomCardProp) => {
 
     // Updates the number of nights text on room card based on the selected start and end dates.
     useEffect(() => {
-        let numberOfNights = calculateNumberOfNights( startDate, endDate )
+        const numberOfNights = calculateNumberOfNights( startDate, endDate )
 
         if(!numberOfNights) {
            return

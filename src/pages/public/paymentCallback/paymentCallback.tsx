@@ -38,9 +38,9 @@ const PaymentCallbackPage = () => {
                 return
             }
 
-            let result = await dispatch(verifyBookingPayment(reference)).unwrap() as VerifyTransactionResponse
+            const result = await dispatch(verifyBookingPayment(reference)).unwrap() as VerifyTransactionResponse
             // divide by 100 to get the cedi equivalent as paystack returns amounts in the smallest currency units
-            let normalizedAmount = (result.data.amount) / 100
+            const normalizedAmount = (result.data.amount) / 100
             setAmountPaid(normalizedAmount)
             setTransactionVerified(true)
             await dispatch(confirmUserBooking(reference))

@@ -14,7 +14,7 @@ export const fetchHotelReviewsById = createAsyncThunk('reviews/fetchHotelReviews
     const endpoint = `/reviews/find-by-hotel/${ hotelId }`
 
     try {
-        let response = await publicAxios.get( endpoint )
+        const response = await publicAxios.get( endpoint )
         console.error("hotel reviews = ", response.data.data)
         return response.data.data
     }

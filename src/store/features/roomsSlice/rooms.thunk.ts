@@ -12,10 +12,10 @@ import { isAxiosError } from "axios";
 
 export const fetchRooms = createAsyncThunk('rooms/fetchRooms', async(_, { rejectWithValue }) => {
 
-    let endpoint = '/rooms/all-rooms'
+    const endpoint = '/rooms/all-rooms'
 
     try {
-        let response = await publicAxios.get(endpoint)
+        const response = await publicAxios.get(endpoint)
         return response.data.data
     }
     catch(error) {
@@ -37,10 +37,10 @@ export const fetchRooms = createAsyncThunk('rooms/fetchRooms', async(_, { reject
 
 export const fetchRoomsByHotelId = createAsyncThunk('rooms/fetchHotelRooms', async(hotelId: string, { rejectWithValue }) => {
 
-    let endpoint = `/rooms/find-by-hotel/${ hotelId }`
+    const endpoint = `/rooms/find-by-hotel/${ hotelId }`
 
     try {
-        let response = await publicAxios.get(endpoint)
+        const response = await publicAxios.get(endpoint)
         return response.data.data
     }
     catch(error) {
@@ -62,10 +62,10 @@ export const fetchRoomsByHotelId = createAsyncThunk('rooms/fetchHotelRooms', asy
 
 export const fetchRoomById = createAsyncThunk('rooms/fetchRoomById', async(roomId: string, { rejectWithValue }) => {
 
-    let endpoint = `/rooms/find-by-id/${ roomId }`
+    const endpoint = `/rooms/find-by-id/${ roomId }`
 
     try {
-        let response = await publicAxios.get(endpoint)
+        const response = await publicAxios.get(endpoint)
         return response.data.data[0]
     }
     catch(error) {

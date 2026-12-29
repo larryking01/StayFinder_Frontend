@@ -24,7 +24,7 @@ const Toast = () => {
 
     // clear toast after 7 seconds and cleanup after unmount.
     useEffect(() => {
-        let timeoutId = window.setTimeout(() => {
+        const timeoutId = window.setTimeout(() => {
             dispatch(clearToast())
         }, 7000)
 

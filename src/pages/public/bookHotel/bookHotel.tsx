@@ -104,7 +104,7 @@ const BookHotel = () => {
 
     // Updates the night label to singular when the selected trip dates span exactly one night.
     useEffect(() => {
-        let numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
+        const numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
 
         if(!numberOfNights) {
            return
@@ -149,7 +149,7 @@ const BookHotel = () => {
                 return 
             }
 
-            let paymentReference = uuidv4()
+            const paymentReference = uuidv4()
 
             const bookingPayload: Booking = {
                 userId: authenticatedUser.id,

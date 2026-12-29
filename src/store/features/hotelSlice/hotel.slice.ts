@@ -20,7 +20,7 @@ const hotelSlice = createSlice({
     initialState: hotelInitialState,
     reducers: {
         updateSelectedHotel(state, action: PayloadAction<Hotel>) {
-            let selectedHotel = action.payload 
+            const selectedHotel = action.payload 
             state.selectedHotel = selectedHotel
         }
     },
@@ -44,7 +44,7 @@ const hotelSlice = createSlice({
                 state.loadingHotels = true
             })
             .addCase( fetchSelectedHotelById.fulfilled, (state, action) => {
-                let selectedHotel = action.payload
+                const selectedHotel = action.payload
                 state.loadingHotels = false
                 state.error = null 
                 state.selectedHotel = selectedHotel
