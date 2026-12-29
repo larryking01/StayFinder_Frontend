@@ -15,7 +15,7 @@ export const fetchHotels = createAsyncThunk('hotels/fetchHotels', async (_, { re
     const endpoint = '/hotels/all-hotels'
 
     try {
-        let response = await publicAxios.get(endpoint)
+        const response = await publicAxios.get(endpoint)
         return response.data.data
     }
     catch( error ) {
@@ -39,7 +39,7 @@ export const fetchSelectedHotelById = createAsyncThunk('hotels/fetchSelectedHote
     const endpoint = `/hotels/find-by-id/${ hotelId }`
 
     try {
-        let response = await publicAxios.get( endpoint)
+        const response = await publicAxios.get( endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -62,7 +62,7 @@ export const searchHotels = createAsyncThunk('hotels/searchHotels', async (query
     const endpoint = '/hotels/find-by-search-query'
 
     try {
-        let response = await publicAxios.get(endpoint, { 
+        const response = await publicAxios.get(endpoint, { 
             params: {
                 searchTerm: query
             }

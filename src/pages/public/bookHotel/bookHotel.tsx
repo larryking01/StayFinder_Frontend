@@ -1,7 +1,8 @@
-import styles from './hotelCheckout.module.scss'
+import styles from './bookHotel.module.scss'
 import { useState, useEffect } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { Check, TrendingUp, X, Info } from 'lucide-react'
+import { v4 as uuidv4 } from 'uuid'
 
 import { useAppSelector, useAppDispatch } from '../../../hooks/useStore'
 import { selectChosenHotel, selectHotelsLoadingState } from '../../../store/features/hotelSlice/hotel.selectors'
@@ -14,10 +15,10 @@ import Loading from '../../../components/loading/loading'
 import ReviewSummary from '../../../components/reviewSummary/reviewSummary'
 import { BookingFlowStepper } from '../../../components/bookingFlowStepper/bookingFlowStepper'
 import { formatTripDatesAndCalculateNumberOfNights } from '../../../utils/formatTripDatesAndCalculateNumberOfNights'
-import type { Booking } from '../../../types/booking.type'
+import type { Booking, PaystackInitializationPayload } from '../../../types/booking.type'
 import { calculateNumberOfNights } from '../../../utils/calculateNumberOfNights'
 import { selectIsSubmittingBooking } from '../../../store/features/bookingSlice/booking.selectors'
-import { addNewBooking } from '../../../store/features/bookingSlice/booking.thunks'
+import { addNewBooking, payBookingFee } from '../../../store/features/bookingSlice/booking.thunks'
 import LoadingSpinner from '../../../components/loadingSpinner/loadingSpinner'
 import { initializeTripDates, initializeAdultGuests, initializeChildGuests, initializeRooms } from '../../../store/features/reservationSlice/reservation.thunks'
 import { calculateBookingTotalWithTax } from '../../../utils/calculateBookingTotal'
@@ -34,12 +35,11 @@ import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 
 
-const HotelCheckout = () => {
+const BookHotel = () => {
 
 
     const { hotelId, roomId } = useParams()
     const [ showCouponForm, setShowCouponForm ] = useState( false )
-    const navigate = useNavigate()
     const dispatch = useAppDispatch()
     const selectedHotel = useAppSelector( selectChosenHotel )
     const selectedRoom = useAppSelector( selectChosenRoom )
@@ -59,10 +59,6 @@ const HotelCheckout = () => {
     const [ email, setEmail ] = useState<string>('')
     const [ countryCode, setCountryCode ] = useState<string>('')
     const [ phoneNumber, setPhoneNumber ] = useState<string>('')
-    const [ cardHolderName, setCardHolderName ] = useState<string>('')
-    const [ cardNumber, setCardNumber ] = useState<string>('')
-    const [ expiryDate, setExpiryDate ] = useState<string>('')
-    const [ securityCode, setSecurityCode ] = useState<string>('')
     const [ specialRequests, setSpecialRequests ] = useState<string>('') 
     const [ couponCode, setCouponCode ] = useState<string>('')
 
@@ -108,7 +104,7 @@ const HotelCheckout = () => {
 
     // Updates the night label to singular when the selected trip dates span exactly one night.
     useEffect(() => {
-        let numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
+        const numberOfNights = calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate )
 
         if(!numberOfNights) {
            return
@@ -134,6 +130,7 @@ const HotelCheckout = () => {
         }
 
         setTotalBookingFee(calculateBookingTotalWithTax( selectedRoom?.price!, numberOfNights, numberOfRooms ))
+        console.log("total booking fee = ", totalBookingFee)
 
     }, [ reservationDetails.startDate, reservationDetails.endDate, numberOfRooms, selectedRoom ])
 
@@ -142,15 +139,17 @@ const HotelCheckout = () => {
     const handleSubmitBooking = async (e: React.SubmitEvent) => {
         try {
             e.preventDefault()
-
             if(!authenticatedUser) {
                 dispatch(showToast({
                     type: 'info',
                     title: 'Login Required',
                     description: "Almost there! Please log in to continue with your booking. Once you're signed in, you'll be able to complete your reservation."
                 }))
+
                 return 
             }
+
+            const paymentReference = uuidv4()
 
             const bookingPayload: Booking = {
                 userId: authenticatedUser.id,
@@ -167,25 +166,23 @@ const HotelCheckout = () => {
                 numberOfChildren: reservationDetails.childGuests,
                 numberOfRooms: reservationDetails.numberOfRooms,
                 pricePerNight: selectedRoom!.price,
-                totalPrice: selectedRoom!.price,
+                totalPrice: totalBookingFee.total,
                 currency: 'GHS',
-                status: 'confirmed',
-                paymentStatus: 'paid',
+                status: 'pending',
+                paymentStatus: 'pending',
+                paymentReference
             }
 
+            const initializePaystackPayload: PaystackInitializationPayload = {
+                amount: bookingPayload.totalPrice,
+                currency: bookingPayload.currency,
+                email: bookingPayload.userEmail,
+                paymentReference
+            }
 
-
-
-            // initiate payment flow
-
-            await dispatch(addNewBooking(bookingPayload)).unwrap()
-            dispatch(showToast({
-                type: 'success',
-                title: "You're All Booked! 🎉",
-                description: 'Your reservation has been confirmed successfully. We look forward to hosting you!'
-            }))
-            navigate("/my-bookings")
-
+            await dispatch(addNewBooking(bookingPayload))
+            const paystackResponse = await dispatch(payBookingFee(initializePaystackPayload)).unwrap()
+            window.location.assign(paystackResponse.authorization_url)
         }
         catch(error) {
             dispatch(showToast({
@@ -195,10 +192,7 @@ const HotelCheckout = () => {
             }))
         }
     }
-
-
-
-
+    
 
     if( isLoadingHotel || isLoadingRoom ) {
         return (
@@ -214,121 +208,6 @@ const HotelCheckout = () => {
             </section>
 
             <section className={ styles.checkout }>            
-                <section className={ styles.checkout__paymentColumn }>
-                    <form onSubmit={ handleSubmitBooking }>
-                        <article className={ styles.formControlsContainer }>
-                            <h3>Who's checking in?</h3>
-                            <p className={ styles.nameRequirement }>Guest names must match the valid ID which will be used at check-in.</p>
-
-                            <article className={ styles.inputContainer }>
-                                <input id="firstName" name="firstName" type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
-                            </article>
-
-
-                            <article className={ styles.inputContainer }>
-                                <input id="lastName" name="lastName" type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
-                            </article>
-
-
-                            <article className={ styles.inputContainer }>
-                                <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
-                            </article>
-
-
-                            <article className={ styles.inputContainerFlex }>
-                                <div className={ styles.phoneRegionContainer }>
-                                    <input id="countryCode" name="countryCode" type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
-                                </div>
-
-                                <div className={ styles.phoneNumberContainer }>
-                                    <input id="phoneNumber" name="phoneNumber" type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
-                                </div>
-                            </article>
-
-
-                            <article className={ styles.notificationsContainer }>
-                                <input type='checkbox' className={ styles.checkBox } />
-                                <p>Get emails about deals, offers, and other info from Hotels.com. You can opt out anytime.</p>
-                            </article>
-
-
-                            <h3>Payment details</h3>
-
-                            <article className={ styles.inputContainer }>
-                                <input id="cardHolderName" name="cardHolderName" type="text" placeholder='Cardholder name' required onChange={(e) => setCardHolderName(e.target.value)} value={ cardHolderName } />
-                            </article>
-
-
-                            <article className={ styles.inputContainer }>
-                                <input id="cardNumber" name="cardNumber" type="text" placeholder='Card number' required onChange={(e) => setCardNumber(e.target.value)} value={ cardNumber } />
-                            </article>
-
-
-                            <article className={ styles.inputContainerFlex }>
-                                <div className={ styles.phoneRegionContainer }>
-                                    <input id="expiryDate" name="expiryDate" type="text" placeholder='Expiry date' required className={ styles.phoneRegionInput } onChange={(e) => setExpiryDate(e.target.value)} value={ expiryDate } />
-                                </div>
-
-                                <div className={ styles.phoneNumberContainer }>
-                                    <input id="securityCode" name="securityCode" type="text" placeholder='CVV/CVC' required className={ styles.phoneNumberInput } onChange={(e) => setSecurityCode(e.target.value)} value={ securityCode } />
-                                </div>
-                            </article>
-
-
-                            <article className={ styles.notificationsContainer }>
-                                <input type='checkbox' className={ styles.checkBox } />
-                                <p>Save this card for future use.</p>
-                            </article>
-
-
-                            <article className={ styles.inputContainer }>
-                                <h3>Special requests (optional)</h3>
-                                <p>The property will do its best, but cannot guarantee to fulfill all requests.</p>
-                                <textarea id="specialRequests" name="specialRequests" placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
-                            </article>
-
-
-                            <article className={ styles.couponContainer }>
-                                <div className={ styles.couponIntro }>
-                                    <p onClick={() => setShowCouponForm( true )}>
-                                        Use a coupon or promotion code
-                                    </p>
-                                </div>
-
-                                { showCouponForm &&
-                                    <div className={ styles.couponControls }>
-                                        <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>
-                                        <input id="couponCode" name="couponCode" type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
-                                        <button type="button">Apply</button>
-                                    </div>
-                                }
-                            </article>
-                        </article>
-
-
-                        <article className={ styles.termsAndConditions }>
-                            <p>
-                                By clicking the button below, I confirm that I have read and understood the Privacy Statement
-                                and that I accept the Terms of Service
-                            </p>
-                        </article>
-
-
-                        <article className={ styles.submitBtnContainer }>
-                            <button type="submit" disabled={ isSubmittingBooking }>
-                                {
-                                    isSubmittingBooking ?
-                                        <LoadingSpinner />
-                                        :
-                                        <p>Make Payment</p>
-                                }
-                            </button>
-                        </article>
-                    </form>
-                </section>
-
-
-
                 <section className={ styles.checkout__bookingConfirmation }>
                     <article className={ styles.hotelInfoSummary }>
                         <div className={ styles.coverImages }>
@@ -392,13 +271,13 @@ const HotelCheckout = () => {
 
                         <div className={ styles.priceItem }>
                             <p className={ styles.bookingSummary }>
-                                <span>${ selectedRoom?.price }</span>
+                                <span>GHS { selectedRoom?.price }</span>
                                 <span>x</span>
                                 <span>{ formatNumberOfRoomsText( numberOfRooms )}</span>
                                 <span>x</span>
                                 <span>{ calculateNumberOfNights( reservationDetails.startDate, reservationDetails.endDate)} { numbeOfNightsText }</span>
                             </p>
-                            <p>${ totalBookingFee.totalBeforeTax }</p>
+                            <p>GHS { totalBookingFee.totalBeforeTax }</p>
                         </div>
 
                         <div className={ styles.priceItem }>
@@ -407,32 +286,32 @@ const HotelCheckout = () => {
 
                         <div className={ styles.taxItem }>
                             <p>15% VAT</p>
-                            <p>${ totalBookingFee.vat }</p>
+                            <p>GHS { totalBookingFee.vat }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>2.5% NHIL</p>
-                            <p>${ totalBookingFee.nhil }</p>
+                            <p>GHS { totalBookingFee.nhil }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>2.5% GETFUND</p>
-                            <p>${ totalBookingFee.nhil }</p>
+                            <p>GHS { totalBookingFee.nhil }</p>
                         </div>
 
                         <div className={ styles.taxItem }>
                             <p>Total Tax</p>
-                            <p>${ totalBookingFee.totalTax }</p>
+                            <p>GHS { totalBookingFee.totalTax }</p>
                         </div>
                         
 
                         <div className={ styles.priceItem }>
                             <p className={ styles.total }>SUM Total</p>
-                            <p className={ styles.total }>${ totalBookingFee.total }</p>
+                            <p className={ styles.total }>GHS { totalBookingFee.total }</p>
                         </div>
 
                         <div className={ styles.priceItem }>
-                            <p>Rates are quoted in USD ($).</p>
+                            <p>Rates are quoted in GHS</p>
                         </div>
 
                         <div className={ `${ styles.priceItem } ${ styles.priceIncrementWarning }` }>
@@ -466,6 +345,91 @@ const HotelCheckout = () => {
                         </div>
                     </article>
                 </section>
+
+                <section className={ styles.checkout__paymentColumn }>
+                    <form onSubmit={ handleSubmitBooking }>
+                        <article className={ styles.formControlsContainer }>
+                            <h3>Who's checking in?</h3>
+                            <p className={ styles.nameRequirement }>Guest names must match the valid ID which will be used at check-in.</p>
+
+                            <article className={ styles.inputContainer }>
+                                <input id="firstName" name="firstName" type="text" placeholder='First name' required onChange={(e) => setFirstName(e.target.value)} value={ firstName } />
+                            </article>
+
+
+                            <article className={ styles.inputContainer }>
+                                <input id="lastName" name="lastName" type="text" placeholder='Last name' required onChange={(e) => setLastName(e.target.value)} value={ lastName } />
+                            </article>
+
+
+                            <article className={ styles.inputContainer }>
+                                <input id="email" name="email" type="email" placeholder='E-mail' required onChange={(e) => setEmail(e.target.value)} value={ email }  />
+                                <p className={ styles.confirmationText }>Confirmation email will be sent to this address</p>
+                            </article>
+
+
+                            <article className={ styles.inputContainerFlex }>
+                                <div className={ styles.phoneRegionContainer }>
+                                    <input id="countryCode" name="countryCode" type="text" placeholder='Country code' required className={ styles.phoneRegionInput } onChange={(e) => setCountryCode(e.target.value)} value={ countryCode } />
+                                </div>
+
+                                <div className={ styles.phoneNumberContainer }>
+                                    <input id="phoneNumber" name="phoneNumber" type="text" placeholder='Phone number' required className={ styles.phoneNumberInput } onChange={(e) => setPhoneNumber(e.target.value)} value={ phoneNumber } />
+                                </div>
+                            </article>
+
+
+                            <article className={ styles.notificationsContainer }>
+                                <input type='checkbox' className={ styles.checkBox } />
+                                <p>Get emails about deals, offers, and other info from Hotels.com. You can opt out anytime.</p>
+                            </article>
+
+
+                            <article className={ styles.inputContainer }>
+                                <h3>Special requests (optional)</h3>
+                                <p>The property will do its best, but cannot guarantee to fulfill all requests.</p>
+                                <textarea id="specialRequests" name="specialRequests" placeholder='Additional requests' onChange={(e) => setSpecialRequests(e.target.value)} value={ specialRequests }></textarea>
+                            </article>
+
+
+                            <article className={ styles.couponContainer }>
+                                <div className={ styles.couponIntro }>
+                                    <p onClick={() => setShowCouponForm( true )}>
+                                        Use a coupon or promotion code
+                                    </p>
+
+                                    {
+                                        showCouponForm && <X className={ styles.closeIcon } onClick={() => setShowCouponForm( false )}/>   
+                                    }
+                                </div>
+
+                                { showCouponForm &&
+                                    <div className={ styles.couponControls }>
+                                        <input id="couponCode" name="couponCode" type="text" placeholder='Coupon code' onChange={(e) => setCouponCode(e.target.value)} value={ couponCode }/>
+                                        <button type="button">Apply</button>
+                                    </div>
+                                }
+                            </article>
+                        </article>
+
+                        <article className={ styles.submitBtnContainer }>
+                            <button type="submit" disabled={ isSubmittingBooking }>
+                                {
+                                    isSubmittingBooking ?
+                                        <LoadingSpinner />
+                                        :
+                                        <p>Pay and Submit Booking</p>
+                                }
+                            </button>
+                        </article>
+
+                        <article className={ styles.termsAndConditions }>
+                            <p>
+                                Your booking will automatically be submitted after you complete payment.
+                            </p>
+                        </article>
+                    </form>
+                </section>
             </section>
         </main>
     )
@@ -473,4 +437,4 @@ const HotelCheckout = () => {
 
 
 
-export default HotelCheckout
+export default BookHotel

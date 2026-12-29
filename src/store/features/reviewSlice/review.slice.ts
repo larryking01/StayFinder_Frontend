@@ -20,7 +20,7 @@ export const reviewSlice = createSlice({
                 state.loadingReviews = true
             })
             .addCase( fetchHotelReviewsById.fulfilled, ( state, action) => {
-                let loadedReviews = action.payload
+                const loadedReviews = action.payload
                 state.loadingReviews = false 
                 state.error = null
                 state.hotelReviews = loadedReviews

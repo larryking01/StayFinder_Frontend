@@ -21,7 +21,7 @@ export const calculateBookingTotalWithTax = ( pricePerNight: number, numberOfNig
   const totalTax = vat + nhil + getFundLevy
   const total = totalBeforeTax + totalTax
 
-  let bookingTotal: BookingTotalWithTax = {
+  const bookingTotal: BookingTotalWithTax = {
     totalBeforeTax,
     vat,
     nhil,

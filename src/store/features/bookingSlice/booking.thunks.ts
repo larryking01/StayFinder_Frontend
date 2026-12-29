@@ -1,7 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { Booking } from "../../../types/booking.type";
+import type { Booking, PaystackInitializationPayload } from "../../../types/booking.type";
 import { authenticatedAxios } from "../../../api/axios.auth.instance";
 import { isAxiosError } from "axios";
+import { publicAxios } from "../../../api/axios.public.instance";
 
 
 
@@ -14,7 +15,7 @@ export const addNewBooking = createAsyncThunk('bookings/addNewBooking', async (b
     const endpoint = '/bookings/add-new'
 
     try {
-        let response = await authenticatedAxios.post(endpoint, bookingPayload)
+        const response = await authenticatedAxios.post(endpoint, bookingPayload)
         return response.data.data[0]
     }
     catch( error ) {
@@ -37,7 +38,7 @@ export const fetchUserBookings = createAsyncThunk('bookings/fetchUserBookings', 
     const endpoint = `/bookings/find-by-user/${ userId }`
 
     try {
-        let response = await authenticatedAxios.get(endpoint)
+        const response = await authenticatedAxios.get(endpoint)
         return response.data.data
     }
     catch( error ) {
@@ -60,7 +61,7 @@ export const findBookingById = createAsyncThunk('bookings/findBookingById', asyn
     const endpoint = `/bookings/find-by-id/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.get(endpoint)
+        const response = await authenticatedAxios.get(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -83,7 +84,7 @@ export const cancelBooking = createAsyncThunk('bookings/cancelBooking', async (b
     const endpoint = `/bookings/cancel/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.patch(endpoint)
+        const response = await authenticatedAxios.patch(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -106,7 +107,7 @@ export const deleteBooking = createAsyncThunk('bookings/deleteBooking', async (b
     const endpoint = `/bookings/delete/${ bookingId }`
 
     try {
-        let response = await authenticatedAxios.delete(endpoint)
+        const response = await authenticatedAxios.delete(endpoint)
         return response.data.data[0]
     }
     catch( error ) {
@@ -129,12 +130,90 @@ export const deleteAllBookings = createAsyncThunk('bookings/deleteAllBookings', 
     const endpoint = `/bookings/delete-all/${ userId }`
 
     try {
-        let response = await authenticatedAxios.delete(endpoint)
+        const response = await authenticatedAxios.delete(endpoint)
         return response.data.data
     }
     catch( error ) {
         if(isAxiosError(error)) {
             console.error("DELETE/ALL/BOOKINGS axios error: ", error)
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
+            return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
+        }
+
+        return rejectWithValue("An unexpected error occurred")
+    }
+})
+
+
+
+export const payBookingFee = createAsyncThunk('bookings/payBookingFee', async (initializePaystackPayload: PaystackInitializationPayload, { rejectWithValue }) => {
+    const endpoint = '/payments/initialize'
+
+    try {
+        const response = await publicAxios.post(endpoint, initializePaystackPayload, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        return response.data.data
+    }
+    catch(error) {
+        if(isAxiosError(error)) {
+            console.error("INITIALIZE/PAYSTACK AXIOS ERROR: ", error)
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
+            return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
+        }
+
+        return rejectWithValue("An unexpected error occurred. Try again later.")
+    }
+})
+
+
+
+export const verifyBookingPayment = createAsyncThunk('bookings/verifyBookingPayment', async (reference: string, { rejectWithValue }) => {
+    const endpoint = `/payments/verify/${ reference }`
+
+    try {
+        const response = await publicAxios.get(endpoint, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+
+        return response.data
+    }
+    catch(error) {
+        if(isAxiosError(error)) {
+            console.error("VERIFY TRANSACTION/PAYSTACK AXIOS ERROR: ", error)
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
+            return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
+        }
+
+        return rejectWithValue("An unexpected error occurred. Try again later.")
+    }
+})
+
+
+
+export const confirmUserBooking = createAsyncThunk('bookings/confirmUserBooking', async (reference: string, { rejectWithValue }) => {
+    const endpoint = `/bookings/confirm/${ reference }`
+
+    try {
+        const response = await authenticatedAxios.patch(endpoint) 
+        return response.data
+    }
+    catch( error ) {
+        if(isAxiosError(error)) {
+            console.error("CONFIRM BOOKING AXIOS ERROR: ", error)
             if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
                 return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
             }

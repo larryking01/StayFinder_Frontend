@@ -41,7 +41,7 @@ const Register = () => {
         try {
             e.preventDefault()
 
-            let user: CreateUserPayload = {
+            const user: CreateUserPayload = {
                 firstName,
                 lastName,
                 email,

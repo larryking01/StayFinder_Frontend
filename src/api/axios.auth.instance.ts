@@ -7,7 +7,7 @@ import { getSession } from "../services/supabase/supabaseAuthService";
 
 
 
-let api_base_url = import.meta.env.VITE_API_BASE_URL 
+const api_base_url = import.meta.env.VITE_API_BASE_URL 
 
 export const authenticatedAxios = axios.create({
     baseURL: api_base_url,

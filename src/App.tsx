@@ -10,7 +10,7 @@ import Layout from './layouts/layout/layout'
 import Home from './pages/public/home/home'
 import HotelInfo from './pages/public/hotelInfo/hotelInfo'
 import NotFound from './pages/public/notFound/notFound'
-import HotelCheckout from './pages/public/hotelCheckout/hotelCheckout'
+import BookHotel from './pages/public/bookHotel/bookHotel'
 import PaymentCallbackPage from './pages/public/paymentCallback/paymentCallback'
 import AboutUs from './pages/public/aboutUs/aboutUs'
 import Register from './pages/public/register/register'
@@ -85,7 +85,7 @@ function App() {
         <Route path='/' element={ <Layout /> }>
           <Route index element={ <Home /> } />
           <Route path='search-results' element={ <SearchResults /> } />
-          <Route path="checkout/:hotelName/:hotelId/:roomId" element={ <HotelCheckout /> } />
+          <Route path="checkout/:hotelName/:hotelId/:roomId" element={ <BookHotel /> } />
           <Route path="payment-callback" element={ <PaymentCallbackPage /> } />
           <Route path="about-us" element={ <AboutUs /> } />
           <Route path="support">

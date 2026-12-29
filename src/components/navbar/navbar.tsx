@@ -37,7 +37,7 @@ const Navbar = () => {
 
     // get the current route and apply the active styling to the corresponding nav link
     useEffect(() => {
-        let currentRoute = location.pathname 
+        const currentRoute = location.pathname 
         setActiveRoute(currentRoute)
 
     }, [ location ])
@@ -168,7 +168,7 @@ const Navbar = () => {
                 <div className={ styles.navbar__manageAccountDialog }>
                     {
                         accountMenuItems.map(item => {
-                            let Icon = item.icon 
+                            const Icon = item.icon 
 
                             return (
                                 <article 

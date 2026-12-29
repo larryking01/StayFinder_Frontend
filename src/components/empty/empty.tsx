@@ -11,8 +11,8 @@ import type { EmptyCardProps } from '../../types/componentProps/emptyCardProps'
 
 const Empty = ({ emptyCardInfo }: EmptyCardProps) => {
 
-    let title = emptyCardInfo.title ?? 'Nothing to show'
-    let content = emptyCardInfo.content ?? 'New content will appear here once added'
+    const title = emptyCardInfo.title ?? 'Nothing to show'
+    const content = emptyCardInfo.content ?? 'New content will appear here once added'
 
 
     

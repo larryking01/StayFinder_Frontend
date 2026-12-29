@@ -15,7 +15,7 @@ export const roomsSlice = createSlice({
     initialState: roomsInitialState,
     reducers: {
         setSelectedRoom(state, action: PayloadAction<Room>) {
-            let room = action.payload
+            const room = action.payload
             state.selectedRoom = room
         }
     },
@@ -25,7 +25,7 @@ export const roomsSlice = createSlice({
                 state.loadingRooms = true
             })
             .addCase(fetchRooms.fulfilled, (state, action) => {
-                let loadedRooms = action.payload 
+                const loadedRooms = action.payload 
                 state.rooms = loadedRooms 
                 state.loadingRooms = false 
                 state.roomsError = null
@@ -39,7 +39,7 @@ export const roomsSlice = createSlice({
                 state.loadingRooms = true
             })
             .addCase(fetchRoomsByHotelId.fulfilled, (state, action) => {
-                let loadedRooms = action.payload 
+                const loadedRooms = action.payload 
                 state.loadingRooms = false 
                 state.rooms = loadedRooms 
                 state.roomsError = null
@@ -53,7 +53,7 @@ export const roomsSlice = createSlice({
                 state.loadingRooms = true
             })
             .addCase(fetchRoomById.fulfilled, (state, action) => {
-                let loadedRoom = action.payload
+                const loadedRoom = action.payload
                 state.loadingRooms = false
                 state.selectedRoom = loadedRoom
                 state.roomsError = action.payload
