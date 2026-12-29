@@ -7,7 +7,7 @@ import { useAppDispatch } from '../../../hooks/useStore'
 import { verifyBookingPayment } from '../../../store/features/bookingSlice/booking.thunks'
 import type { VerifyTransactionResponse } from '../../../types/paystack.type'
 import { showToast } from '../../../store/features/toastSlice/toast.slice'
-
+import { confirmUserBooking } from '../../../store/features/bookingSlice/booking.thunks'
 
 
 
@@ -43,9 +43,11 @@ const PaymentCallbackPage = () => {
             let normalizedAmount = (result.data.amount) / 100
             setAmountPaid(normalizedAmount)
             setTransactionVerified(true)
+            await dispatch(confirmUserBooking(reference))
+            // setBookingConfirmed( true )
             // dispatch(showToast({
             //     type: 'success',
-            //     title: 'Payment successful!',
+            //     title: 'Booking Confirmed!',
             //     description: 'Your payment has been verified successfully. Your booking is now confirmed. 🎉'
             // }))
         }
@@ -77,7 +79,7 @@ const PaymentCallbackPage = () => {
                 <p className={styles.paymentCallback__message}>
                     {
                         transactionVerified ? 
-                            'Your payment was successful. Your booking will be updated shortly.'
+                            'Your payment was successful. Your booking will be confirmed shortly.'
                             :
                             'Please wait while we confirm your transaction. This should only take a moment.'
                     }

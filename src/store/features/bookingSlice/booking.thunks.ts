@@ -201,3 +201,26 @@ export const verifyBookingPayment = createAsyncThunk('bookings/verifyBookingPaym
         return rejectWithValue("An unexpected error occurred. Try again later.")
     }
 })
+
+
+
+export const confirmUserBooking = createAsyncThunk('bookings/confirmUserBooking', async (reference: string, { rejectWithValue }) => {
+    const endpoint = `/bookings/confirm/${ reference }`
+
+    try {
+        let response = await authenticatedAxios.patch(endpoint) 
+        return response.data
+    }
+    catch( error ) {
+        if(isAxiosError(error)) {
+            console.error("CONFIRM BOOKING AXIOS ERROR: ", error)
+            if(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+                return rejectWithValue("The server is taking longer than expected to respond. Please try again in a moment.")
+            }
+            
+            return rejectWithValue("We could not establish a connection to the server. Please try again in a few minutes.")
+        }
+
+        return rejectWithValue("An unexpected error occurred")
+    }
+})
