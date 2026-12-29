@@ -6,6 +6,7 @@ import { useLocation } from 'react-router'
 import { useAppDispatch } from '../../../hooks/useStore'
 import { verifyBookingPayment } from '../../../store/features/bookingSlice/booking.thunks'
 import type { VerifyTransactionResponse } from '../../../types/paystack.type'
+import { showToast } from '../../../store/features/toastSlice/toast.slice'
 
 
 
@@ -32,15 +33,30 @@ const PaymentCallbackPage = () => {
 
 
     async function verifyPaymentReference(reference: string | null) {
-        if(!reference) {
-            return
-        }
+        try {
+            if(!reference) {
+                return
+            }
 
-        let result = await dispatch(verifyBookingPayment(reference)).unwrap() as VerifyTransactionResponse
-        // divide by 100 to get the cedi equivalent as paystack returns amounts in the smallest currency units
-        let normalizedAmount = (result.data.amount) / 100
-        setAmountPaid(normalizedAmount)
-        setTransactionVerified(true)
+            let result = await dispatch(verifyBookingPayment(reference)).unwrap() as VerifyTransactionResponse
+            // divide by 100 to get the cedi equivalent as paystack returns amounts in the smallest currency units
+            let normalizedAmount = (result.data.amount) / 100
+            setAmountPaid(normalizedAmount)
+            setTransactionVerified(true)
+            // dispatch(showToast({
+            //     type: 'success',
+            //     title: 'Payment successful!',
+            //     description: 'Your payment has been verified successfully. Your booking is now confirmed. 🎉'
+            // }))
+        }
+        catch(error) {
+            console.error(error)
+            dispatch(showToast({
+                type: 'error',
+                title: 'Payment verification failed',
+                description: "We couldn't confirm your payment. Please try again or contact support if you believe you've been charged."
+            }))
+        }
     }
 
 
