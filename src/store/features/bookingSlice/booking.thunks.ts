@@ -186,7 +186,7 @@ export const verifyBookingPayment = createAsyncThunk('bookings/verifyBookingPaym
             }
         })
 
-        return response.data.data
+        return response.data
     }
     catch(error) {
         if(isAxiosError(error)) {

@@ -1,8 +1,11 @@
 import styles from './paymentCallback.module.scss'
 import { Link } from 'react-router'
-import { CircleCheckBig } from 'lucide-react'
-import { useEffect } from 'react'
+import { CircleCheckBig, Loader } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
+import { useAppDispatch } from '../../../hooks/useStore'
+import { verifyBookingPayment } from '../../../store/features/bookingSlice/booking.thunks'
+import type { VerifyTransactionResponse } from '../../../types/paystack.type'
 
 
 
@@ -14,16 +17,31 @@ import { useLocation } from 'react-router'
 
 const PaymentCallbackPage = () => {
 
+    const [ amountPaid, setAmountPaid ] = useState(0)
+    const [ transactionVerified, setTransactionVerified ] = useState( false )
+    const dispatch = useAppDispatch()
     const location = useLocation()
     const searchParams = new URLSearchParams(location.search)
     const paymentReference = searchParams.get("trxref") || searchParams.get("reference")
 
 
     useEffect(() => {
-        console.log("location = ", location)
-        console.log("payment reference = ", paymentReference)
+        verifyPaymentReference(paymentReference)
+    
+    }, [ paymentReference, dispatch ])
 
-    }, [ paymentReference ])
+
+    async function verifyPaymentReference(reference: string | null) {
+        if(!reference) {
+            return
+        }
+
+        let result = await dispatch(verifyBookingPayment(reference)).unwrap() as VerifyTransactionResponse
+        // divide by 100 to get the cedi equivalent as paystack returns amounts in the smallest currency units
+        let normalizedAmount = (result.data.amount) / 100
+        setAmountPaid(normalizedAmount)
+        setTransactionVerified(true)
+    }
 
 
     return (
@@ -33,31 +51,47 @@ const PaymentCallbackPage = () => {
                     className={`${styles.paymentCallback__icon} ${styles['paymentCallback__icon--success']}`}
                     aria-hidden
                 >
-                    <CircleCheckBig size={36} />
+                    { transactionVerified ? <CircleCheckBig size={36} /> : <Loader size={ 36 } />}
                 </div>
 
-                <h1 className={styles.paymentCallback__title}>Payment confirmed</h1>
+                <h1 className={styles.paymentCallback__title}>
+                    { transactionVerified ? 'Payment Confirmed' : 'Verifying your payment...' }
+                </h1>
 
                 <p className={styles.paymentCallback__message}>
-                    Your payment was successful. Your booking will be updated shortly.
+                    {
+                        transactionVerified ? 
+                            'Your payment was successful. Your booking will be updated shortly.'
+                            :
+                            'Please wait while we confirm your transaction. This should only take a moment.'
+                    }
                 </p>
 
-                <p className={styles.paymentCallback__message}>
-                    Amount paid: <strong>GHS 3,984</strong>
-                </p>
+                {
+                    transactionVerified &&  
+                        <p className={styles.paymentCallback__message}>
+                            Amount paid: <strong>GHS { amountPaid }</strong>
+                        </p>
+                }
 
-                <p className={styles.paymentCallback__reference}>
-                    Reference: <strong>{ paymentReference }</strong>
-                </p>
+                {
+                    transactionVerified && 
+                        <p className={styles.paymentCallback__reference}>
+                            Reference: <strong>{ paymentReference }</strong>
+                        </p>
+                }
 
-                <div className={styles.paymentCallback__actions}>
-                    <Link to="/my-bookings" className={styles.paymentCallback__primaryBtn} replace={true}>
-                        View my bookings
-                    </Link>
-                    <Link to="/" className={styles.paymentCallback__secondaryBtn} replace={true}>
-                        Back to home
-                    </Link>
-                </div>
+                {
+                    transactionVerified && 
+                        <div className={styles.paymentCallback__actions}>
+                            <Link to="/my-bookings" className={styles.paymentCallback__primaryBtn} replace={true}>
+                                View my bookings
+                            </Link>
+                            <Link to="/" className={styles.paymentCallback__secondaryBtn} replace={true}>
+                                Back to home
+                            </Link>
+                        </div>
+                }
             </article>
         </main>
     )
